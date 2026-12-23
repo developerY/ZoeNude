@@ -53,7 +53,6 @@ export const Header: React.FC<HeaderProps> = ({
     { label: 'COMPLEXION STUDIO', to: '/complexion-studio', isHighlight: true, hasDropdown: true },
     { label: 'ARTICLES & TIPS', to: '/journal', hasDropdown: true },
     { label: 'ABOUT', to: '/about', hasDropdown: true },
-    { label: 'CONTACT', to: '/contact' },
   ];
 
   const shopCategories = [
@@ -194,7 +193,7 @@ export const Header: React.FC<HeaderProps> = ({
         },
         {
           title: 'Contact the Atelier',
-          to: '/contact',
+          to: '/about/contact',
           kind: 'Page',
           description: 'Direct inquiries to our California labs & concierge',
         },
@@ -343,7 +342,9 @@ export const Header: React.FC<HeaderProps> = ({
               {navLinks.map((link) => {
                 const isAboutActive =
                   link.to === '/about' &&
-                  (location.pathname.startsWith('/about') || location.pathname === '/manifesto');
+                  (location.pathname.startsWith('/about') ||
+                    location.pathname === '/manifesto' ||
+                    location.pathname === '/contact');
                 const isStudioActive =
                   link.to === '/complexion-studio' &&
                   (location.pathname === '/complexion-studio' ||

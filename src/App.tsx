@@ -182,6 +182,7 @@ export default function App() {
             <Route path="/about/tech/packaging" element={<TechPackagingPage />} />
             <Route path="/about/tech/packaging/engineering" element={<TechPackagingEngineeringPage />} />
             <Route path="/about/tech/distribution" element={<TechDistributionPage />} />
+            <Route path="/about/contact" element={<ContactPage />} />
             <Route path="/manifesto" element={<ManifestoPage />} />
             <Route
               path="/shop"

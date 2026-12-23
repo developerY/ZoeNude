@@ -184,6 +184,13 @@ export const AboutPage: React.FC = () => {
                 >
                   Find Your Match
                 </Link>
+                <Link
+                  to="/about/contact"
+                  className="text-xs font-sans font-semibold tracking-[0.14em] uppercase text-[#85513f] hover:text-[#2B211E] transition-colors inline-flex items-center space-x-1.5 whitespace-nowrap shrink-0 px-2 py-2"
+                >
+                  <span>Contact Us</span>
+                  <ArrowRight size={14} />
+                </Link>
               </div>
             </div>
 
@@ -635,6 +642,24 @@ export const AboutPage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          <div className="mt-10 pt-8 border-t border-[#E8DFD5] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-center sm:text-left space-y-1">
+              <h3 className="font-serif text-xl text-[#2B211E] font-normal">
+                Have a question for our Los Angeles or San Francisco laboratories?
+              </h3>
+              <p className="text-xs sm:text-sm font-sans text-[#6E625D]">
+                Send a message directly to our concierge, press, or distribution team via our Contact Form.
+              </p>
+            </div>
+            <Link
+              to="/about/contact"
+              className="bg-[#2B211E] hover:bg-[#433430] text-white text-xs font-sans font-semibold tracking-[0.14em] uppercase px-7 py-3.5 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
+            >
+              <span>Open Contact Form</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -782,6 +807,12 @@ export const AboutPage: React.FC = () => {
               className="bg-transparent hover:bg-white/10 text-white border border-[#807571] text-xs font-semibold px-8 py-3.5 rounded tracking-wider uppercase transition-colors"
             >
               Browse Shop
+            </Link>
+            <Link
+              to="/about/contact"
+              className="bg-transparent hover:bg-white/10 text-[#FAF6F0] border border-[#d8a48f]/60 text-xs font-semibold px-8 py-3.5 rounded tracking-wider uppercase transition-colors"
+            >
+              Contact Us
             </Link>
           </div>
         </div>

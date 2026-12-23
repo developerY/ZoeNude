@@ -192,10 +192,11 @@ export const Header: React.FC<HeaderProps> = ({
           description: 'Unretouched client portraits & shade stories',
         },
         {
-          title: 'Contact the Atelier',
+          title: 'Contact Us',
           to: '/about/contact',
-          kind: 'Page',
-          description: 'Direct inquiries to our California labs & concierge',
+          kind: 'Contact Form',
+          isHighlight: true,
+          description: 'Send a direct message to our California labs & concierge',
         },
       ],
     },
@@ -666,6 +667,26 @@ export const Header: React.FC<HeaderProps> = ({
                               ))}
                             </div>
                           </div>
+
+                          {/* Direct Contact Footer Bar inside About Dropdown */}
+                          <Link
+                            to="/about/contact"
+                            onClick={() => setAboutDropdownOpen(false)}
+                            className="mt-3 pt-3 border-t border-[#EFE6DC] flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#FAF5EE] hover:bg-[#F2E8DC] transition-colors group"
+                          >
+                            <div className="flex items-center space-x-2">
+                              <span className="text-xs font-sans font-semibold text-[#2B211E] group-hover:text-[#85513f] transition-colors">
+                                Contact Us
+                              </span>
+                              <span className="text-[10px] font-sans text-[#6E625D]">
+                                · Open Contact Form (contact@zoenude.com)
+                              </span>
+                            </div>
+                            <ArrowRight
+                              size={14}
+                              className="text-[#85513f] group-hover:translate-x-0.5 transition-transform shrink-0"
+                            />
+                          </Link>
                         </div>
                       )}
                     </div>

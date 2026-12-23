@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/community" className="hover:text-[#2B211E] transition-colors">
+                  <Link to="/contact" className="hover:text-[#2B211E] transition-colors font-medium text-[#2B211E]">
                     Contact California Labs
                   </Link>
                 </li>
@@ -177,6 +177,11 @@ export const Footer: React.FC = () => {
                 <li>
                   <Link to="/manifesto" className="hover:text-[#2B211E] transition-colors">
                     Private Salons
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="hover:text-[#2B211E] transition-colors font-medium text-[#85513f]">
+                    Contact the Atelier
                   </Link>
                 </li>
               </ul>

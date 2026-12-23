@@ -25,6 +25,7 @@ import { TransformationsPage } from './pages/TransformationsPage';
 import { ComplexionStudioPage } from './pages/ComplexionStudioPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { JournalPage } from './pages/JournalPage';
+import { ContactPage } from './pages/ContactPage';
 import { PRODUCTS, ALL_SHADES } from './data/cosmeticsData';
 import { Product, Shade, CartItem } from './types';
 import { Check } from 'lucide-react';
@@ -226,6 +227,7 @@ export default function App() {
             />
             <Route path="/beauty-tips" element={<Navigate to="/journal" replace />} />
             <Route path="/editorial" element={<Navigate to="/journal" replace />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

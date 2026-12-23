@@ -53,6 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
     { label: 'COMPLEXION STUDIO', to: '/complexion-studio', isHighlight: true, hasDropdown: true },
     { label: 'ARTICLES & TIPS', to: '/journal', hasDropdown: true },
     { label: 'ABOUT', to: '/about', hasDropdown: true },
+    { label: 'CONTACT', to: '/contact' },
   ];
 
   const shopCategories = [
@@ -190,6 +191,12 @@ export const Header: React.FC<HeaderProps> = ({
           to: '/community',
           kind: 'Page',
           description: 'Unretouched client portraits & shade stories',
+        },
+        {
+          title: 'Contact the Atelier',
+          to: '/contact',
+          kind: 'Page',
+          description: 'Direct inquiries to our California labs & concierge',
         },
       ],
     },
@@ -668,7 +675,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <Link
                     key={link.label}
                     to={link.to}
-                    className={`text-[11px] font-sans font-semibold tracking-[0.14em] uppercase transition-all duration-200 py-1 relative ${
+                    className={`text-[11px] font-sans font-semibold tracking-[0.14em] uppercase transition-all duration-200 py-1 relative whitespace-nowrap shrink-0 ${
                       link.isHighlight
                         ? 'text-[#85513f] hover:text-[#2B211E] font-bold'
                         : isActive

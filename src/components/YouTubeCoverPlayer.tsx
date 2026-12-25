@@ -5,12 +5,14 @@ interface YouTubeCoverPlayerProps {
   videoId: string;
   title: string;
   quote: string;
+  className?: string;
 }
 
 export const YouTubeCoverPlayer: React.FC<YouTubeCoverPlayerProps> = ({
   videoId,
   title,
   quote,
+  className,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const iframeLoadedRef = useRef(false);
@@ -167,7 +169,12 @@ export const YouTubeCoverPlayer: React.FC<YouTubeCoverPlayerProps> = ({
   };
 
   return (
-    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-xl border border-[#3A2A23] group">
+    <div
+      className={
+        className ??
+        'relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-xl border border-[#3A2A23] group'
+      }
+    >
       <iframe
         ref={iframeRef}
         src={embedUrl}

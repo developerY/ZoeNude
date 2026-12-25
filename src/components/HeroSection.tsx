@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, Maximize2, Sparkles, Check, X, Info } from 'lucide-react';
+import { ArrowRight, Maximize2, Check, X, Info } from 'lucide-react';
 import { Product } from '../types';
+import { YouTubeCoverPlayer } from './YouTubeCoverPlayer';
 
 interface HeroSectionProps {
   onExploreComplexion: () => void;
@@ -15,7 +16,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onQuickViewProduct,
   featuredProduct,
 }) => {
-  const [heroView, setHeroView] = useState<'cover' | 'model'>('cover');
+  const [heroView, setHeroView] = useState<'cover' | 'video'>('video');
   const [isBadgeVisible, setIsBadgeVisible] = useState(true);
 
   return (
@@ -59,14 +60,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={onExploreComplexion}
-                className="bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-8 py-4 rounded-[4px] shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
+                className="bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-8 py-4 rounded-[4px] shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
                 EXPLORE COMPLEXION
               </button>
 
               <button
                 onClick={onOpenQuiz}
-                className="group inline-flex items-center space-x-2 text-xs font-sans font-semibold tracking-[0.14em] uppercase text-[#2B211E] hover:text-[#85513f] px-4 py-4 transition-colors"
+                className="group inline-flex items-center space-x-2 text-xs font-sans font-semibold tracking-[0.14em] uppercase text-[#2B211E] hover:text-[#85513f] px-4 py-4 transition-colors cursor-pointer"
               >
                 <span>FIND YOUR MATCH</span>
                 <ArrowRight
@@ -90,33 +91,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Hero Cover Art & Portrait + Floating Formulation Badge */}
+          {/* Right Column: Hero Video & Cover Art + Formulation Note */}
           <div className="lg:col-span-6 relative">
             <div className="relative mx-auto max-w-lg lg:max-w-none">
               {/* Decorative Frame */}
               <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(43,33,30,0.12)] border border-[#E8DFD5] bg-[#FAF6F0]">
-                {/* Main Hero Visual: Official Cover Art or Living Skin */}
-                <div className="aspect-[16/11] sm:aspect-[4/3.8] lg:aspect-[4/4.2] w-full overflow-hidden bg-[#e8dfd5] relative">
-                  {heroView === 'cover' ? (
+                {/* Main Hero Visual: Video (Default) or Official Cover Art */}
+                {heroView === 'video' ? (
+                  <YouTubeCoverPlayer
+                    videoId="ew34AkQr5XM"
+                    title="ZoeNude Cosmetics — Official Brand Film"
+                    quote="“Beauty, without the evidence.”"
+                    className="relative w-full aspect-video overflow-hidden bg-black group"
+                  />
+                ) : (
+                  <div className="aspect-[16/11] sm:aspect-[4/3.8] lg:aspect-[4/4.2] w-full overflow-hidden bg-[#e8dfd5] relative">
                     <img
                       src={`${import.meta.env.BASE_URL}assets/aistudio/image_3527ead4.png`}
                       alt="ZOE · Nude Cosmetics Official Cover Art - Beauty, Without The Evidence"
                       className="w-full h-full object-cover object-center filter contrast-[1.02] transform hover:scale-[1.02] transition-transform duration-700"
                     />
-                  ) : (
-                    <img
-                      src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=85"
-                      alt="Radiant bare skin with ZOE Skin Veil"
-                      className="w-full h-full object-cover object-center filter saturate-[0.98] contrast-[1.02] transform hover:scale-[1.02] transition-transform duration-700"
-                    />
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* View Switcher Controls on Top Right */}
-                <div className="absolute top-4 right-4 bg-[#FCF9F3]/90 backdrop-blur-md p-1 rounded-full border border-[#E8DFD5] flex items-center space-x-1 shadow-sm">
+                <div className="absolute top-4 right-4 z-30 bg-[#FCF9F3]/95 backdrop-blur-md p-1 rounded-full border border-[#E8DFD5] flex items-center space-x-1 shadow-sm">
                   <button
+                    type="button"
                     onClick={() => setHeroView('cover')}
-                    className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-wider uppercase transition-all ${
+                    className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-wider uppercase transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       heroView === 'cover'
                         ? 'bg-[#2B211E] text-white shadow-xs'
                         : 'text-[#6E625D] hover:text-[#2B211E]'
@@ -125,40 +128,46 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     Cover Art
                   </button>
                   <button
-                    onClick={() => setHeroView('model')}
-                    className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-wider uppercase transition-all ${
-                      heroView === 'model'
+                    type="button"
+                    onClick={() => setHeroView('video')}
+                    className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-wider uppercase transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                      heroView === 'video'
                         ? 'bg-[#2B211E] text-white shadow-xs'
                         : 'text-[#6E625D] hover:text-[#2B211E]'
                     }`}
                   >
-                    Living Skin
+                    Video
                   </button>
                 </div>
 
-                {/* Subtitle bottom banner inside photo */}
-                <div className="absolute bottom-4 right-6 text-right pointer-events-none hidden sm:block">
-                  <span className="text-[#2B211E]/80 bg-[#FCF9F3]/80 backdrop-blur-xs px-2.5 py-0.5 rounded font-serif text-[11px] italic tracking-widest border border-[#E8DFD5]">
-                    {heroView === 'cover'
-                      ? 'OFFICIAL ATELIER COVER ART'
-                      : 'WARM BEIGE · Luminous Tint'}
-                  </span>
-                </div>
+                {/* Subtitle bottom banner inside Cover Art view */}
+                {heroView === 'cover' && (
+                  <div className="absolute bottom-4 right-6 text-right pointer-events-none hidden sm:block">
+                    <span className="text-[#2B211E]/80 bg-[#FCF9F3]/80 backdrop-blur-xs px-2.5 py-0.5 rounded font-serif text-[11px] italic tracking-widest border border-[#E8DFD5]">
+                      OFFICIAL ATELIER COVER ART
+                    </span>
+                  </div>
+                )}
               </div>
 
-              {/* Floating Formulation Badge Card with Close / Dismiss capability */}
+              {/* Formulation Badge Card: sits below frame on Video view so Play controls stay 100% unobstructed */}
               {isBadgeVisible ? (
                 <div
                   onClick={() => onQuickViewProduct(featuredProduct)}
-                  className="cursor-pointer group absolute -bottom-6 left-2 sm:-left-6 bg-[#FFFFFF] rounded-xl p-3 sm:p-4 shadow-[0_12px_36px_-4px_rgba(43,33,30,0.12),0_4px_12px_-2px_rgba(43,33,30,0.06)] border border-[#E8DFD5] max-w-[280px] sm:max-w-[310px] transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fadeIn"
+                  className={`cursor-pointer group bg-[#FFFFFF] rounded-xl p-3 sm:p-4 shadow-[0_12px_36px_-4px_rgba(43,33,30,0.12),0_4px_12px_-2px_rgba(43,33,30,0.06)] border border-[#E8DFD5] max-w-[280px] sm:max-w-[310px] transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fadeIn ${
+                    heroView === 'video'
+                      ? 'relative mt-4'
+                      : 'absolute -bottom-6 left-2 sm:-left-6 z-20'
+                  }`}
                 >
                   {/* Close / Dismiss Button */}
                   <button
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setIsBadgeVisible(false);
                     }}
-                    className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#FAF6F0] hover:bg-[#2B211E] text-[#6E625D] hover:text-white border border-[#E8DFD5] flex items-center justify-center transition-colors shadow-xs z-20 focus:outline-none"
+                    className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#FAF6F0] hover:bg-[#2B211E] text-[#6E625D] hover:text-white border border-[#E8DFD5] flex items-center justify-center transition-colors shadow-xs z-20 focus:outline-none cursor-pointer"
                     title="Close formulation note"
                     aria-label="Close formulation note"
                   >
@@ -204,8 +213,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
               ) : (
                 <button
+                  type="button"
                   onClick={() => setIsBadgeVisible(true)}
-                  className="absolute -bottom-4 left-2 sm:-left-4 bg-[#FFFFFF]/95 hover:bg-[#2B211E] text-[#6E625D] hover:text-white border border-[#E8DFD5] px-3 py-1.5 rounded-full text-[10px] font-sans font-medium tracking-wider uppercase transition-all shadow-sm flex items-center space-x-1.5 backdrop-blur-sm z-10"
+                  className={`bg-[#FFFFFF]/95 hover:bg-[#2B211E] text-[#6E625D] hover:text-white border border-[#E8DFD5] px-3 py-1.5 rounded-full text-[10px] font-sans font-medium tracking-wider uppercase transition-all shadow-sm flex items-center space-x-1.5 backdrop-blur-sm z-10 cursor-pointer ${
+                    heroView === 'video'
+                      ? 'relative mt-4'
+                      : 'absolute -bottom-4 left-2 sm:-left-4'
+                  }`}
                   title="Show formulation card"
                   aria-label="Show formulation card"
                 >

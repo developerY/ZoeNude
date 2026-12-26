@@ -1,0 +1,423 @@
+import React, { useState, useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  ArrowRight,
+  Check,
+  Droplets,
+  FlaskConical,
+  Leaf,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Star,
+} from 'lucide-react';
+import { PRODUCTS } from '../data/cosmeticsData';
+import { INGREDIENT_CODEX, JOURNAL_ARTICLES } from '../data/journalData';
+import { Product, Shade } from '../types';
+import { SectionSubNav } from '../components/navigation/SectionSubNav';
+import {
+  SHOP_CATEGORIES,
+  getShopCategoryByValue,
+} from '../utils/navigation';
+import { ProductCard } from '../components/ProductCard';
+import { NotFoundPage } from './NotFoundPage';
+
+interface ProductDetailPageProps {
+  onAddToCart: (product: Product, shade: Shade) => void;
+  onQuickView: (product: Product) => void;
+}
+
+export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
+  onAddToCart,
+  onQuickView,
+}) => {
+  const { productId } = useParams<{ productId: string }>();
+  const product = PRODUCTS.find((p) => p.id === productId);
+
+  const [selectedShade, setSelectedShade] = useState<Shade | null>(
+    product?.shades[0] || null
+  );
+  const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    if (product) {
+      setSelectedShade(product.shades[0] || null);
+      setAdded(false);
+    }
+  }, [product?.id]);
+
+  if (!product) {
+    return (
+      <NotFoundPage
+        title="Formulation not found"
+        description="That atelier product URL does not exist in our current collection."
+      />
+    );
+  }
+
+  const activeShade = selectedShade || product.shades[0];
+  const categoryMeta = getShopCategoryByValue(product.category);
+  const relatedProducts = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+  const relatedCodex = INGREDIENT_CODEX.filter((entry) =>
+    entry.featuredInProducts.some(
+      (title) => title.toLowerCase() === product.title.toLowerCase()
+    )
+  );
+  const relatedGuides = JOURNAL_ARTICLES.filter((art) =>
+    art.relatedProductIds.includes(product.id)
+  ).slice(0, 2);
+
+  const shopSubNav = SHOP_CATEGORIES.map((cat) => ({
+    label: cat.shortLabel,
+    to: cat.to,
+    end: cat.slug === 'all',
+  }));
+
+  const handleAddToBag = () => {
+    if (!activeShade) return;
+    onAddToCart(product, activeShade);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2200);
+  };
+
+  return (
+    <div className="bg-[#FCF9F3] min-h-screen pb-24 text-[#2B211E]">
+      <SectionSubNav
+        ariaLabel="Shop categories"
+        breadcrumbs={[
+          { label: 'Home', to: '/' },
+          { label: 'Shop', to: '/shop' },
+          { label: categoryMeta.label, to: categoryMeta.to },
+          { label: product.title },
+        ]}
+        items={shopSubNav}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-20">
+        {/* Primary Product Architectural Showcase */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left: Product Gallery */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="aspect-[4/4] sm:aspect-[16/14] rounded-2xl overflow-hidden bg-[#F2EAE0] border border-[#E6DACF]">
+              <img
+                src={product.image}
+                alt={product.title}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-4 pt-1">
+              <div className="p-4 rounded-xl bg-white border border-[#E8DDD2] space-y-1">
+                <Droplets size={15} className="text-[#85513f]" />
+                <div className="text-xs font-sans font-semibold text-[#2B211E]">
+                  94% Bio-Lipids
+                </div>
+                <p className="text-[11px] font-sans text-[#6E625D]">
+                  Zero cyclic silicones or talc
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-white border border-[#E8DDD2] space-y-1">
+                <Leaf size={15} className="text-[#55715E]" />
+                <div className="text-xs font-sans font-semibold text-[#2B211E]">
+                  Refillable Vessel
+                </div>
+                <p className="text-[11px] font-sans text-[#6E625D]">
+                  Modular glass &amp; bamboo hardware
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-white border border-[#E8DDD2] space-y-1">
+                <ShieldCheck size={15} className="text-[#85513f]" />
+                <div className="text-xs font-sans font-semibold text-[#2B211E]">
+                  Shade Guarantee
+                </div>
+                <p className="text-[11px] font-sans text-[#6E625D]">
+                  3-shade sample card included
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Sticky Purchase Module */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+            <div className="space-y-3 border-b border-[#E8DDD2] pb-6">
+              <div className="flex items-center justify-between gap-3 text-xs font-sans text-[#6E625D]">
+                <Link
+                  to={categoryMeta.to}
+                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#85513f] hover:text-[#2B211E] transition-colors"
+                >
+                  {product.category}
+                </Link>
+                <div className="flex items-center gap-1 text-[#2B211E]">
+                  <Star size={13} className="fill-[#85513f] text-[#85513f]" />
+                  <span className="font-semibold tabular-nums">{product.rating}</span>
+                  <span className="text-[#7D6E68] tabular-nums">
+                    ({product.reviewsCount} reviews)
+                  </span>
+                </div>
+              </div>
+
+              <h1 className="font-serif text-3xl sm:text-4xl text-[#2B211E] font-normal leading-tight text-balance">
+                {product.title}
+              </h1>
+
+              <p className="font-sans text-sm text-[#5C4D47] font-light">
+                {product.subtitle}
+              </p>
+
+              <div className="flex items-baseline justify-between pt-2">
+                <span className="font-serif text-3xl text-[#2B211E] tabular-nums">
+                  ${product.price}
+                </span>
+                {product.volume && (
+                  <span className="font-mono text-xs text-[#7D6E68] tabular-nums">
+                    {product.volume}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Shade Selector */}
+            {activeShade && (
+              <div className="space-y-3.5">
+                <div className="flex items-baseline justify-between gap-2 text-xs font-sans">
+                  <span className="font-semibold text-[#2B211E]">
+                    Shade {activeShade.code} · {activeShade.name}
+                  </span>
+                  <span className="text-[#7D6E68]">
+                    {activeShade.spectrum} · {activeShade.undertone}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {product.shades.map((shade) => {
+                    const isSelected = shade.id === activeShade.id;
+                    return (
+                      <button
+                        key={shade.id}
+                        type="button"
+                        onClick={() => setSelectedShade(shade)}
+                        title={`${shade.code} — ${shade.name}`}
+                        aria-label={`Select shade ${shade.code} ${shade.name}`}
+                        aria-pressed={isSelected}
+                        className={`w-9 h-9 rounded-full transition-all border ${
+                          isSelected
+                            ? 'ring-2 ring-[#2B211E] ring-offset-2 ring-offset-[#FCF9F3] border-[#2B211E] scale-105'
+                            : 'border-black/15 hover:scale-105'
+                        }`}
+                        style={{ backgroundColor: shade.hex }}
+                      />
+                    );
+                  })}
+                </div>
+
+                <p className="text-xs font-sans text-[#6E625D] leading-relaxed">
+                  {activeShade.description}
+                </p>
+              </div>
+            )}
+
+            {/* Primary Add to Bag CTA */}
+            <div className="space-y-3 pt-1">
+              <button
+                type="button"
+                onClick={handleAddToBag}
+                className={`w-full py-4 px-6 rounded-xl text-xs font-sans font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-2.5 ${
+                  added
+                    ? 'bg-[#2F6B43] text-white'
+                    : 'bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3]'
+                }`}
+              >
+                {added ? <Check size={15} /> : <ShoppingBag size={15} />}
+                <span>
+                  {added
+                    ? `Added ${activeShade?.name} to Bag`
+                    : `Add to Bag · $${product.price}`}
+                </span>
+              </button>
+
+              <Link
+                to="/studio/shade-finder"
+                className="w-full py-3 px-5 rounded-xl bg-white border border-[#E2D6CA] hover:border-[#85513f] text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] transition-colors flex items-center justify-center gap-2"
+              >
+                <Sparkles size={14} className="text-[#85513f]" />
+                <span>Not sure of your undertone? Open Shade Finder</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+
+            {/* Formulation Narrative */}
+            <div className="pt-4 border-t border-[#E8DDD2] space-y-4">
+              <p className="font-sans text-sm text-[#362C29] leading-[1.78]">
+                {product.longDescription}
+              </p>
+
+              <div className="space-y-2">
+                <h2 className="text-[11px] font-sans font-semibold tracking-[0.16em] uppercase text-[#85513f]">
+                  Atelier Benefits
+                </h2>
+                <ul className="space-y-1.5">
+                  {product.benefits.map((benefit) => (
+                    <li
+                      key={benefit}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm font-sans text-[#4E4542]"
+                    >
+                      <Check size={14} className="text-[#55715E] mt-0.5 shrink-0" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Key Biomimetic Ingredients & Codex Cross-Links */}
+        <section className="pt-14 border-t border-[#E8DDD2] grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4 space-y-2.5">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#55715E]">
+              Formulation Architecture
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#2B211E] font-normal leading-snug">
+              Key Bio-Lipid Actives
+            </h2>
+            <p className="font-sans text-sm text-[#5C4D47] leading-relaxed font-light">
+              Every pigment and emollient in {product.title} is calibrated to move with the living lipid mantle rather than suffocating it.
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/editorial/codex"
+                className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#55715E] hover:text-[#2B211E] transition-colors"
+              >
+                <FlaskConical size={14} />
+                <span>Inspect Full Biomimetic INCI Codex</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {product.keyIngredients.map((ing) => (
+                <div
+                  key={ing}
+                  className="bg-white border border-[#E8DDD2] rounded-xl p-5 space-y-1.5"
+                >
+                  <div className="font-serif text-lg text-[#2B211E]">{ing}</div>
+                  <p className="text-xs font-sans text-[#6E625D]">
+                    Biomimetic active calibrated for 37°C epidermal melt and breathable wear.
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {relatedCodex.length > 0 && (
+              <div className="bg-[#FAF4EC] border border-[#E8DDD2] rounded-2xl p-5 sm:p-6 space-y-3">
+                <div className="text-[11px] font-sans font-semibold tracking-[0.14em] uppercase text-[#55715E]">
+                  Verified INCI Codex Dossiers for This Formula
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {relatedCodex.map((entry) => (
+                    <Link
+                      key={entry.id}
+                      to={`/editorial/codex?ingredient=${encodeURIComponent(entry.id)}`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#E2D6CA] hover:border-[#55715E] text-xs font-sans font-medium text-[#2B211E] hover:text-[#55715E] transition-colors"
+                    >
+                      <span>{entry.commonName}</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Companion Atelier Monographs */}
+        {relatedGuides.length > 0 && (
+          <section className="pt-14 border-t border-[#E8DDD2] space-y-6">
+            <div className="flex items-end justify-between gap-4">
+              <div className="space-y-1">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#85513f]">
+                  Application Craft
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#2B211E] font-normal">
+                  Featured in The ZOE Editorial
+                </h2>
+              </div>
+              <Link
+                to="/editorial"
+                className="text-xs font-sans font-semibold text-[#85513f] hover:text-[#2B211E] inline-flex items-center gap-1.5"
+              >
+                <span>All Guides</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.id}
+                  to={`/editorial/articles/${guide.slug}`}
+                  className="bg-white border border-[#E8DDD2] hover:border-[#85513f] rounded-2xl p-5 flex items-center gap-5 transition-colors group"
+                >
+                  <div className="w-24 h-24 rounded-xl overflow-hidden bg-[#EFE6DC] shrink-0">
+                    <img
+                      src={guide.heroImage}
+                      alt={guide.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="font-mono text-[10px] text-[#85513f] tabular-nums">
+                      Monograph {guide.monographNumber} · {guide.readTime}
+                    </div>
+                    <h3 className="font-serif text-lg text-[#2B211E] group-hover:text-[#85513f] leading-snug">
+                      {guide.title}
+                    </h3>
+                    <p className="text-xs font-sans text-[#6E625D] line-clamp-2">
+                      {guide.excerpt}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Complete Your Ritual: Related Formulations */}
+        <section className="pt-14 border-t border-[#E8DDD2] space-y-6">
+          <div className="flex items-end justify-between gap-4">
+            <div className="space-y-1">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#85513f]">
+                Complete Your Ritual
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#2B211E] font-normal">
+                Pairs Effortlessly With
+              </h2>
+            </div>
+            <Link
+              to="/shop"
+              className="text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] inline-flex items-center gap-1.5"
+            >
+              <span>Shop All Formulations</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {relatedProducts.map((rel) => (
+              <ProductCard
+                key={rel.id}
+                product={rel}
+                onAddToCart={onAddToCart}
+                onQuickView={onQuickView}
+              />
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};

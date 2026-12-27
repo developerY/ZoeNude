@@ -595,15 +595,17 @@ export const AboutPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-2xl overflow-hidden border border-[#E8DFD5] aspect-square bg-[#FAF6F0]">
                 <img
-                  src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
-                  alt="Glass Cosmetic Formulation Flacon"
+                  src="/assets/products/zoe-skin-veil-vial.jpg"
+                  alt="ZoeNude Skin Veil Luminous Tint refillable frosted glass formulation flacon"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="rounded-2xl overflow-hidden border border-[#E8DFD5] aspect-square bg-[#FAF6F0] mt-6">
                 <img
-                  src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80"
-                  alt="Botanical Ingredients and Oils"
+                  src="/assets/products/zoe-biolipid-primer-serum.jpg"
+                  alt="ZoeNude Bio-Lipid Restorative Primer botanical serum flacon"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -56,6 +56,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   }
 
   const activeShade = selectedShade || product.shades[0];
+  const isTool = product.category === 'BRUSHES & TOOLS';
   const categoryMeta = getShopCategoryByValue(product.category);
   const relatedProducts = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
   const relatedCodex = INGREDIENT_CODEX.filter((entry) =>
@@ -93,6 +94,30 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         items={shopSubNav}
       />
 
+      {/* Open Testing & Formulation Phase Notice */}
+      <div
+        role="status"
+        aria-label="Open testing and formulation development notice"
+        className="bg-[#F5E8DC] border-b border-[#DFCBB8]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-start sm:items-center gap-2.5 text-xs font-sans text-[#2B211E]">
+            <FlaskConical size={15} aria-hidden="true" className="text-[#85513f] shrink-0 mt-0.5 sm:mt-0" />
+            <span>
+              <strong className="font-semibold text-[#85513f]">Formulation Phase · Open Testing:</strong>{' '}
+              This ZoeNude formulation is in open testing and active laboratory development prior to general release.
+            </span>
+          </div>
+          <Link
+            to="/about/contact"
+            className="text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] inline-flex items-center gap-1 whitespace-nowrap shrink-0 underline underline-offset-4 decoration-[#C8B29F]"
+          >
+            <span>Tester Inquiries</span>
+            <ArrowRight size={12} />
+          </Link>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-20">
         {/* Primary Product Architectural Showcase */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -111,28 +136,28 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <div className="p-4 rounded-xl bg-white border border-[#E8DDD2] space-y-1">
                 <Droplets size={15} className="text-[#85513f]" />
                 <div className="text-xs font-sans font-semibold text-[#2B211E]">
-                  94% Bio-Lipids
+                  {isTool ? 'Vegan Micro-Fibers' : '94% Bio-Lipids'}
                 </div>
                 <p className="text-[11px] font-sans text-[#6E625D]">
-                  Zero cyclic silicones or talc
+                  {isTool ? 'Cloud-soft cruelty-free bristles' : 'Zero cyclic silicones or talc'}
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-white border border-[#E8DDD2] space-y-1">
                 <Leaf size={15} className="text-[#55715E]" />
                 <div className="text-xs font-sans font-semibold text-[#2B211E]">
-                  Refillable Vessel
+                  {isTool ? '100% Bamboo Handles' : 'Refillable Vessel'}
                 </div>
                 <p className="text-[11px] font-sans text-[#6E625D]">
-                  Modular glass &amp; bamboo hardware
+                  {isTool ? 'Warm brushed brass & linen roll' : 'Modular glass & bamboo hardware'}
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-white border border-[#E8DDD2] space-y-1">
                 <ShieldCheck size={15} className="text-[#85513f]" />
                 <div className="text-xs font-sans font-semibold text-[#2B211E]">
-                  Shade Guarantee
+                  {isTool ? 'Zero-Drag Design' : 'Shade Guarantee'}
                 </div>
                 <p className="text-[11px] font-sans text-[#6E625D]">
-                  3-shade sample card included
+                  {isTool ? 'Calibrated for bio-lipid formulas' : '3-shade sample card included'}
                 </p>
               </div>
             </div>
@@ -182,11 +207,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <div className="space-y-3.5">
                 <div className="flex items-baseline justify-between gap-2 text-xs font-sans">
                   <span className="font-semibold text-[#2B211E]">
-                    Shade {activeShade.code} · {activeShade.name}
+                    {isTool
+                      ? `Edition ${activeShade.code} · ${activeShade.name}`
+                      : `Shade ${activeShade.code} · ${activeShade.name}`}
                   </span>
-                  <span className="text-[#7D6E68]">
-                    {activeShade.spectrum} · {activeShade.undertone}
-                  </span>
+                  {!isTool && (
+                    <span className="text-[#7D6E68]">
+                      {activeShade.spectrum} · {activeShade.undertone}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -272,25 +301,31 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
         </section>
 
-        {/* Key Biomimetic Ingredients & Codex Cross-Links */}
+        {/* Key Biomimetic Ingredients / Tool Craftsmanship */}
         <section className="pt-14 border-t border-[#E8DDD2] grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-2.5">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#55715E]">
-              Formulation Architecture
+              {isTool ? 'Tool Craftsmanship' : 'Formulation Architecture'}
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#2B211E] font-normal leading-snug">
-              Key Bio-Lipid Actives
+              {isTool ? 'Materials & Ergonomics' : 'Key Bio-Lipid Actives'}
             </h2>
             <p className="font-sans text-sm text-[#5C4D47] leading-relaxed font-light">
-              Every pigment and emollient in {product.title} is calibrated to move with the living lipid mantle rather than suffocating it.
+              {isTool
+                ? `Every handle, ferrule, and bristle density in ${product.title} is calibrated to apply ZoeNude bio-lipid formulas smoothly without disrupting delicate skin texture.`
+                : `Every pigment and emollient in ${product.title} is calibrated to move with the living lipid mantle rather than suffocating it.`}
             </p>
             <div className="pt-2">
               <Link
-                to="/editorial/codex"
+                to={isTool ? '/about/tech/packaging' : '/editorial/codex'}
                 className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#55715E] hover:text-[#2B211E] transition-colors"
               >
                 <FlaskConical size={14} />
-                <span>Inspect Full Biomimetic INCI Codex</span>
+                <span>
+                  {isTool
+                    ? 'Explore Bamboo Hardware Engineering'
+                    : 'Inspect Full Biomimetic INCI Codex'}
+                </span>
                 <ArrowRight size={13} />
               </Link>
             </div>
@@ -305,7 +340,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 >
                   <div className="font-serif text-lg text-[#2B211E]">{ing}</div>
                   <p className="text-xs font-sans text-[#6E625D]">
-                    Biomimetic active calibrated for 37°C epidermal melt and breathable wear.
+                    {isTool
+                      ? 'Sustainably sourced atelier hardware engineered for balanced grip and zero-drag blending.'
+                      : 'Biomimetic active calibrated for 37°C epidermal melt and breathable wear.'}
                   </p>
                 </div>
               ))}

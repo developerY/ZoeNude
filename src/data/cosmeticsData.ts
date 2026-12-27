@@ -169,15 +169,15 @@ export const PRODUCTS: Product[] = [
     title: 'Skin Veil Luminous Tint',
     subtitle: '94% Bio-Lipid Serum Base Foundation',
     category: 'COMPLEXION VEIL',
-    badge: 'CULT FAVORITE',
+    badge: 'OPEN TESTING',
     price: 48,
     rating: 4.9,
     reviewsCount: 482,
     description: 'Weightless serum foundation that melts onto skin with 24 breathable true-skin shades.',
     longDescription: 'Engineered with bio-identical squalane, plant phytosterols, and micro-dispersed mineral pigments, Skin Veil dissolves seamlessly upon contact. Rather than masking skin under heavy titanium polymers, it mimics the living lipid mantle, neutralizing redness and hyperpigmentation while letting natural freckles and expressions breathe through.',
     keyIngredients: ['Organic Botanical Squalane', 'Tri-Ceramide Complex', 'Micro-Dispersed Mineral Oxides', 'Fermented Camellia Seed Oil'],
-    benefits: ['Zero cakiness or creasing', 'Undetectable 16-hour breathable wear', 'Refillable frosted glass vial', 'Dermatologist tested & non-comedogenic'],
-    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80',
+    benefits: ['Zero cakiness or creasing', 'Undetectable 16-hour breathable wear', 'Refillable frosted glass vial with bamboo pump', 'Dermatologist tested & non-comedogenic'],
+    image: '/assets/products/zoe-skin-veil-vial.jpg',
     volume: '30 ml / 1.0 fl oz',
     isBestSeller: true,
     shades: [
@@ -195,15 +195,15 @@ export const PRODUCTS: Product[] = [
     title: 'Lip Cashmere Satin Lipstick',
     subtitle: 'Ceramide-Infused Conditioning Nude',
     category: 'LIP CARE · SATIN',
-    badge: 'NEW HUE',
+    badge: 'OPEN TESTING',
     price: 36,
     rating: 4.8,
     reviewsCount: 312,
     description: 'Ultra-emollient botanical waxes and plant ceramides deliver plush, non-drying nude pigment.',
     longDescription: 'Formulated to honor the natural lip architecture. Infused with cold-pressed moringa butter, meadowfoam seed oil, and skin-softening ceramides. Provides a cushiony, satin-sheen veil of nude colour that enhances lip volume without tackiness or heavy silicone.',
     keyIngredients: ['Moringa Seed Butter', 'Barrier-Repair Ceramide NP', 'Organic Jojoba Esters', 'Vitamin E Acetate'],
-    benefits: ['Plumping cushion feel without tingling', 'Never bleeds into fine lines', 'Refillable magnetic brass casing', 'Clean vegan wax matrix'],
-    image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80',
+    benefits: ['Plumping cushion feel without tingling', 'Never bleeds into fine lines', 'Refillable 100% bamboo resin casing', 'Clean vegan wax matrix'],
+    image: '/assets/products/zoe-lip-cashmere-bamboo.jpg',
     volume: '3.8 g / 0.13 oz',
     isBestSeller: true,
     shades: [
@@ -218,14 +218,15 @@ export const PRODUCTS: Product[] = [
     title: 'Radiant Glaze Dew Multi-Stick',
     subtitle: 'Universal Luminous Tint for Cheeks & Lips',
     category: 'CHEEK & LIP',
+    badge: 'OPEN TESTING',
     price: 38,
     rating: 5.0,
     reviewsCount: 189,
     description: 'Universal skin glaze infused with cold-pressed moringa oil for effortless lit-from-within flush.',
     longDescription: 'A multi-use balm stick that melts into the cheeks, high points, and lips for a fresh, transparent wash of color. Packed with antioxidant botanicals and luminous pearl reflect that captures ambient light without visible glitter.',
     keyIngredients: ['Cold-Pressed Moringa Oil', 'Kalahari Melon Seed Oil', 'Mica (Ethically Sourced)', 'Rosehip Fruit Extract'],
-    benefits: ['One-swipe flush', 'Seamless finger-blend application', 'Non-sticky glass skin sheen', 'Multi-zone adaptability'],
-    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80',
+    benefits: ['One-swipe flush', 'Seamless finger-blend application', 'Non-sticky glass skin sheen', 'Refillable 100% bamboo resin twist-up stick'],
+    image: '/assets/products/zoe-radiant-glaze-stick.jpg',
     volume: '7.5 g / 0.26 oz',
     shades: [
       { id: 'glaze-01', name: 'Golden Aura', code: 'G-01', hex: '#D8A07A', undertone: 'Warm', spectrum: 'Fair', description: 'Champagne dewy glaze' },
@@ -238,15 +239,15 @@ export const PRODUCTS: Product[] = [
     title: 'Alabaster Silk Finishing Powder',
     subtitle: 'Micro-Milled Squalane Diffusing Veil',
     category: 'SETTING ESSENCE',
-    badge: 'REFILLABLE',
+    badge: 'REFILLABLE · BETA',
     price: 44,
     rating: 4.9,
     reviewsCount: 244,
     description: 'Micro-milled rice starch and squalane blur texture and absorb shine without flattening dimension.',
     longDescription: 'A revolutionary baked finishing powder that dispels the flatness of traditional talc powders. Micro-spherical rice starches gently absorb excess midday sebum while squalane-coated minerals preserve the vital, luminous reflection of fresh skin.',
     keyIngredients: ['Japanese Micro-Rice Starch', 'Plant Squalane Coating', 'Colloidal Oat Flour', 'Silk Amino Complex'],
-    benefits: ['Zero flashback or white cast', 'Blurs pores invisibly', 'Does not cling to dry patches', 'Magnetic refillable compact'],
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+    benefits: ['Zero flashback or white cast', 'Blurs pores invisibly', 'Does not cling to dry patches', 'Magnetic refillable bamboo & brass compact'],
+    image: '/assets/products/zoe-alabaster-silk-powder.jpg',
     volume: '9 g / 0.31 oz',
     shades: [
       { id: 'pow-01', name: 'Translucent Light', code: 'P-01', hex: '#F9F1E6', undertone: 'Neutral', spectrum: 'Fair', description: 'Invisible veil for fair to medium skin' },
@@ -258,15 +259,15 @@ export const PRODUCTS: Product[] = [
     title: 'Bio-Lipid Restorative Primer',
     subtitle: 'Epidermal Smoothing Serum Concentrate',
     category: 'COMPLEXION VEIL',
-    badge: 'ATELIER EXCLUSIVE',
+    badge: 'OPEN TESTING',
     price: 46,
     rating: 4.9,
     reviewsCount: 167,
     description: 'Silicone-free botanical primer that locks in moisture and creates an adhesive skin-identical canvas.',
     longDescription: 'Created as the essential prelude to Skin Veil. Harnessing fermented alpine botanicals and hyaluronic crosspolymers to plump micro-crevices and smooth skin texture without plastic silicones.',
     keyIngredients: ['Hyaluronic Acid Crosspolymer', 'Alpine Willowherb', 'Niacinamide (3%)', 'Snow Mushroom Extract'],
-    benefits: ['All-day moisture retention', 'Silicone-free breathability', 'Grip without stickiness'],
-    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80',
+    benefits: ['All-day moisture retention', 'Silicone-free breathability', 'Refillable frosted glass dropper vial', 'Grip without stickiness'],
+    image: '/assets/products/zoe-biolipid-primer-serum.jpg',
     volume: '30 ml / 1.0 fl oz',
     shades: [
       { id: 'pri-01', name: 'Luminous Alabaster', code: 'PR-01', hex: '#FDFBF7', undertone: 'Neutral', spectrum: 'Fair', description: 'Universal sheer glow' }
@@ -277,19 +278,47 @@ export const PRODUCTS: Product[] = [
     title: 'Arch Sculpt Feather Brow',
     subtitle: 'Micro-Fiber Tinted Brow Glaze',
     category: 'EYES & BROWS',
+    badge: 'OPEN TESTING',
     price: 32,
     rating: 4.8,
     reviewsCount: 142,
     description: 'Flexible conditioning waxes that tint, groom, and hold hair naturally without stiffness.',
     longDescription: 'Formulated with castor seed oil and organic peptides to nurture brow health while sculpting each hair with undetectable hold and feathery dimension.',
     keyIngredients: ['Organic Castor Oil', 'Peptide Lash/Brow Complex', 'Carnauba Wax', 'Panthenol'],
-    benefits: ['Never flakes or turns crunch', 'Hair-by-hair definition', 'Conditioning peptide nourishment'],
-    image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80',
+    benefits: ['Never flakes or turns crunchy', 'Hair-by-hair definition', 'Refillable bamboo tube with precision micro-spoolie', 'Conditioning peptide nourishment'],
+    image: '/assets/products/zoe-arch-sculpt-brow.jpg',
     volume: '4.5 ml / 0.15 fl oz',
     shades: [
       { id: 'br-01', name: 'Ash Blonde', code: 'B-01', hex: '#8B7B6B', undertone: 'Cool', spectrum: 'Fair', description: 'Soft cool blonde' },
       { id: 'br-02', name: 'Taupe Brunette', code: 'B-02', hex: '#5A463B', undertone: 'Neutral', spectrum: 'Light-Med', description: 'Universal soft brown' },
       { id: 'br-03', name: 'Deep Espresso', code: 'B-03', hex: '#2F231D', undertone: 'Warm', spectrum: 'Deep', description: 'Rich deep black-brown' }
+    ]
+  },
+  {
+    id: 'zoenude-atelier-brush-set',
+    title: 'ZoeNude Atelier Brush Set',
+    subtitle: '5-Piece Natural Bamboo & Vegan Micro-Fiber Kit',
+    category: 'BRUSHES & TOOLS',
+    badge: 'OPEN TESTING',
+    price: 68,
+    rating: 4.9,
+    reviewsCount: 128,
+    description: 'Five featherlight vegan micro-fiber brushes with natural bamboo handles calibrated for serum tints and silk powders.',
+    longDescription: 'Engineered specifically for ZoeNude bio-lipid emulsions and micro-milled rice starch powders. Each precision-turned 100% natural bamboo handle is balanced with a warm brushed brass ferrule and cloud-soft, cruelty-free synthetic fibers that glide across living skin without dragging dry patches or absorbing excess serum pigment.',
+    keyIngredients: ['100% Natural Bamboo Handles', 'Brushed Warm Brass Ferrules', 'Ultra-Fine Vegan Micro-Fibers', 'Unbleached Organic Linen Roll'],
+    benefits: ['Zero-drag blending calibrated for bio-lipid formulas', 'Includes Complexion, Powder, Cheek, Detail & Dual Brow brushes', '100% cruelty-free synthetic vegan fibers', 'Stored in a washable unbleached linen roll'],
+    image: '/assets/products/zoe-atelier-brush-set.jpg',
+    volume: '5 Brushes + Linen Roll',
+    shades: [
+      {
+        id: 'brush-01',
+        name: 'Natural Bamboo · 5-Piece Set',
+        code: 'SET-01',
+        hex: '#C8A379',
+        undertone: 'Neutral',
+        spectrum: 'Light-Med',
+        description: 'Complete 5-brush set with precision-turned bamboo handles, warm brushed brass ferrules, and organic linen travel roll'
+      }
     ]
   }
 ];
@@ -302,7 +331,7 @@ export const PILLARS: Pillar[] = [
     title: 'Beautifully You. Naturally Free.',
     description: 'Cosmetics should never make someone feel that their natural self isn\'t enough. They should make you feel even more comfortable, confident, and free to be yourself.',
     extendedStory: 'The foundational ethos of Zoe Nude Cosmetics. Cosmetics should never make someone feel that their natural self isn\'t enough. They should make someone feel even more comfortable, confident, and free to be themselves. Confidence begins in your own skin: enhance your beauty, never hide it.',
-    image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80'
+    image: '/assets/products/zoe-skin-veil-vial.jpg'
   },
   {
     number: '02',
@@ -311,7 +340,7 @@ export const PILLARS: Pillar[] = [
     title: 'Nothing to Hide. Everything to Love.',
     description: 'Enhance your beauty. Never hide it. Beauty that feels like you—celebrating every natural nuance, contour, and expression.',
     extendedStory: 'Your beauty. Your way. Reveal your natural beauty. Simply you. Naturally beautiful. Let your natural beauty shine. Be beautiful. Be authentic. Be you.',
-    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80'
+    image: '/assets/products/zoe-lip-cashmere-bamboo.jpg'
   },
   {
     number: '03',
@@ -319,7 +348,7 @@ export const PILLARS: Pillar[] = [
     title: 'Feel Free & Comfortable in Your Own Skin.',
     description: 'Feel free. Feel beautiful. Feel like you. Featherweight second-skin wear formulated with bio-lipids that move in harmony with your natural lipid barrier.',
     extendedStory: 'Love your skin. Embrace your beauty. Confidence begins in your own skin. Beautifully you. Naturally free. When you are comfortable in your own skin, your genuine radiance commands the room.',
-    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80'
+    image: '/assets/products/zoe-biolipid-primer-serum.jpg'
   },
   {
     number: '04',
@@ -327,7 +356,7 @@ export const PILLARS: Pillar[] = [
     title: 'Less Hiding. More Shining.',
     description: 'Beauty begins with being yourself. Beauty, without pretending. Uncover confidence and embrace effortless, unmasked grace.',
     extendedStory: 'Be comfortable. Be confident. Be beautiful. Your skin. Your beauty. Your freedom. Own your beauty. Own your confidence. Celebrate the beauty of being you. Feel good in the skin you\'re in.',
-    image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80'
+    image: '/assets/products/zoe-radiant-glaze-stick.jpg'
   },
   {
     number: '05',
@@ -335,7 +364,7 @@ export const PILLARS: Pillar[] = [
     title: 'Celebrate Your Natural Beauty.',
     description: 'Beauty without boundaries. Naturally beautiful. Unapologetically you. The freedom to be completely you.',
     extendedStory: 'Rooted in the ancient Greek Zoe (\'vital living force\'). Cosmetics designed for moving, dancing, sweating, hugging, and living fully. Beauty without boundaries. Simply beautiful. Completely you.',
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/products/zoe-alabaster-silk-powder.jpg',
     isDarkCard: true
   }
 ];
@@ -348,7 +377,7 @@ export const TESTIMONIALS: Testimonial[] = [
     shadeWorn: 'Shade 03 Bisque',
     quote: '"I spent twenty years trying to cover my hyperpigmentation. ZoeNude taught me to harmonize it. My friends keep asking what facialist I go to—not what makeup I wear."',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+    avatar: '/assets/products/zoe-skin-veil-vial.jpg',
     skinType: 'Combination / Sensitive'
   },
   {
@@ -358,7 +387,7 @@ export const TESTIMONIALS: Testimonial[] = [
     shadeWorn: 'Shade 18 Cocoa',
     quote: '"The Lip Cashmere in \'Raw Sand\' is the holy grail. It doesn\'t bleed, never clings to dry patches, and makes my lips look naturally fuller without aggressive gloss."',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=200&q=80',
+    avatar: '/assets/products/zoe-lip-cashmere-bamboo.jpg',
     skinType: 'Normal / Dry'
   },
   {
@@ -368,7 +397,7 @@ export const TESTIMONIALS: Testimonial[] = [
     shadeWorn: 'Shade 08 Sand',
     quote: '"I was skeptical of online shade matching, but the Trio Sample card nailed it on day one. The finish stays dewy through a 12-hour surgical shift."',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80',
+    avatar: '/assets/products/zoe-biolipid-primer-serum.jpg',
     skinType: 'Barrier Compromised'
   }
 ];
@@ -377,33 +406,33 @@ export const COMMUNITY_POSTS: CommunityPost[] = [
   {
     id: 'c-01',
     title: 'Morning Ritual with Skin Veil',
-    author: '@matildadjerf_atelier',
-    image: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=600&q=80',
+    author: 'ZoeNude Lab',
+    image: '/assets/products/zoe-skin-veil-vial.jpg',
     tag: 'Beauty, Without the Evidence',
-    likes: 2420
+    likes: 0
   },
   {
     id: 'c-02',
-    title: '94% Bio-Lipid Essence on marble vanity',
-    author: '@editorialskinjournal',
-    image: 'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80',
+    title: '94% Bio-Lipid Essence',
+    author: 'ZoeNude Lab',
+    image: '/assets/products/zoe-biolipid-primer-serum.jpg',
     tag: 'Atelier Staples',
-    likes: 1890
+    likes: 0
   },
   {
     id: 'c-03',
-    title: 'Warm noon golden hour glow',
-    author: '@claire_v_skin',
-    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+    title: 'Radiant Glaze Dew Multi-Stick Study',
+    author: 'ZoeNude Lab',
+    image: '/assets/products/zoe-radiant-glaze-stick.jpg',
     tag: 'ZoeNude Glow',
-    likes: 3105
+    likes: 0
   },
   {
     id: 'c-04',
-    title: 'Cashmere texture swatch study',
-    author: '@monochrome_beauty',
-    image: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80',
+    title: 'Lip Cashmere Bamboo Vessel Study',
+    author: 'ZoeNude Lab',
+    image: '/assets/products/zoe-lip-cashmere-bamboo.jpg',
     tag: 'Lip Cashmere In Raw Sand',
-    likes: 2780
+    likes: 0
   }
 ];

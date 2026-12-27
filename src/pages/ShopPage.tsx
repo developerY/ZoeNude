@@ -10,7 +10,7 @@ import {
   getShopCategoryBySlug,
   getShopCategoryByValue,
 } from '../utils/navigation';
-import { Search, ArrowUpDown, ArrowRight, Smartphone, Zap, RotateCw, PackageCheck, Leaf, Recycle } from 'lucide-react';
+import { Search, ArrowUpDown, ArrowRight, Smartphone, Zap, RotateCw, PackageCheck, Leaf, Recycle, FlaskConical } from 'lucide-react';
 
 interface ShopPageProps {
   onAddToCart: (product: Product, shade: Shade) => void;
@@ -94,6 +94,42 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         }
         items={shopSubNav}
       />
+
+      {/* Open Testing & Formulation Phase Alert */}
+      <section
+        role="status"
+        aria-label="Open testing and formulation development notice"
+        className="bg-[#F5E8DC] border-b border-[#DFCBB8]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-6">
+            <div className="flex items-start gap-3 max-w-4xl">
+              <FlaskConical
+                size={18}
+                aria-hidden="true"
+                className="text-[#85513f] mt-0.5 shrink-0"
+              />
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2 text-[11px] font-sans font-semibold tracking-[0.14em] uppercase text-[#85513f]">
+                  <span>Formulation Phase</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Open Testing &amp; Active Development</span>
+                </div>
+                <p className="font-sans text-xs sm:text-sm text-[#2B211E] leading-relaxed">
+                  All ZoeNude products shown here are currently in open testing and still in development at our California bio-cosmetology labs. Formulas, shade calibrations, and refillable bamboo-and-glass vessels are being refined with early testers ahead of general release.
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/about/contact"
+              className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] transition-colors whitespace-nowrap shrink-0 self-start md:self-center underline underline-offset-4 decoration-[#C8B29F] hover:decoration-[#85513f]"
+            >
+              <span>Join Open Testing</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {activeCategoryMeta.slug !== 'all' ? (
         <section className="bg-gradient-to-b from-[#FAF2EB] to-[#FCF9F3] py-12 sm:py-16 border-b border-[#EADED5]">

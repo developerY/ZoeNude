@@ -26,6 +26,7 @@ export const EssentialsSection: React.FC<EssentialsSectionProps> = ({
     { label: 'Cheek & Lip', value: 'CHEEK & LIP' },
     { label: 'Setting Essence', value: 'SETTING ESSENCE' },
     { label: 'Eyes & Brows', value: 'EYES & BROWS' },
+    { label: 'Brushes & Tools', value: 'BRUSHES & TOOLS' },
   ];
 
   const filteredProducts = activeCategory === 'ALL'
@@ -62,7 +63,7 @@ export const EssentialsSection: React.FC<EssentialsSectionProps> = ({
               <span>
                 {showAllFormulations
                   ? 'SHOW FEATURED 4 FORMULATIONS'
-                  : 'VIEW ALL 18 FORMULATIONS'}
+                  : `VIEW ALL ${PRODUCTS.length} FORMULATIONS`}
               </span>
               <ArrowRight
                 size={14}

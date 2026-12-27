@@ -178,8 +178,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     {/* Small Product Dropper Bottle Thumbnail */}
                     <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-[#FAF6F0] flex-shrink-0 border border-[#E8DFD5]">
                       <img
-                        src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=300&q=80"
-                        alt="Skin Veil Formulation"
+                        src={featuredProduct.image}
+                        alt={featuredProduct.title}
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>

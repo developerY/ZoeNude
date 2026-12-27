@@ -39,8 +39,8 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       accentGradient: 'from-[#E27D86] to-[#F2A3AB]',
       description: 'Replicates natural capillary micro-circulation at the highest cheek curve.',
       biologicalRole: 'Vascular flush & capillary vitality without chalky pink mask',
-      featuredProductId: 'botanical-cheek-flush',
-      badge: 'Bestseller Flush',
+      featuredProductId: 'radiant-glaze-dew-multi-stick',
+      badge: 'Cheek & Lip Dew',
     },
     {
       id: 'hue-coral',
@@ -50,8 +50,8 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       hex: '#F08060',
       accentGradient: 'from-[#F08060] to-[#F7B09A]',
       description: 'Infuses warm peach-apricot lipids into parched lip and cheek contours.',
-      biologicalRole: 'Cellular lipid warmth & collagen elasticity booster',
-      featuredProductId: 'satin-lip-conditioning-oil',
+      biologicalRole: 'Cellular lipid warmth & conditioning satin softness',
+      featuredProductId: 'lip-cashmere-satin-lipstick',
       badge: 'Living Lip Satin',
     },
     {
@@ -73,8 +73,8 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       category: 'Redness Neutralizer',
       hex: '#689775',
       accentGradient: 'from-[#689775] to-[#9BC4A6]',
-      description: 'Brittany coast micro-algae that cancels facial erythema and rosacea flare.',
-      biologicalRole: 'Optic color-wheel redness balancing & anti-inflammatory shield',
+      description: 'Brittany coast micro-algae that softens facial redness and surface flush.',
+      biologicalRole: 'Optic color-wheel redness balancing & barrier-supporting prep',
       featuredProductId: 'bio-lipid-restorative-primer',
       badge: 'Barrier Prep',
     },
@@ -85,10 +85,10 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       category: 'Atmospheric Undertone',
       hex: '#5E8DB8',
       accentGradient: 'from-[#5E8DB8] to-[#99BFE0]',
-      description: 'Cool blue micro-prisms neutralizing ashy oxidation and yellow dullness.',
-      biologicalRole: 'Atmospheric light refractor & blue-light oxidation defender',
-      featuredProductId: 'multi-use-sculpt-eye-balm',
-      badge: 'Multi-Prism',
+      description: 'Cool mineral micro-prisms balancing ashy oxidation and sallow dullness.',
+      biologicalRole: 'Atmospheric light refraction & second-skin tone clarity',
+      featuredProductId: 'skin-veil-luminous-tint',
+      badge: 'Complexion Veil',
     },
     {
       id: 'hue-iris',
@@ -97,8 +97,8 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       category: 'Radiance Reset',
       hex: '#8F79B2',
       accentGradient: 'from-[#8F79B2] to-[#BFB2DA]',
-      description: 'Nocturnal botanical orchid pigments eliminating fatigue and sallowness.',
-      biologicalRole: 'Cellular vitality reset and evening tone brightening',
+      description: 'Translucent optical brightening minerals that soften dullness without chalkiness.',
+      biologicalRole: 'Weightless shine diffusion and luminous tone brightening',
       featuredProductId: 'alabaster-silk-finishing-powder',
       badge: 'Silk Powder',
     },
@@ -109,10 +109,10 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       category: 'Warm Sculpt',
       hex: '#C85A3E',
       accentGradient: 'from-[#C85A3E] to-[#E38A73]',
-      description: 'Rich Mediterranean earthenware that sculpts cheekbone anatomy naturally.',
-      biologicalRole: 'Melanin ground definition and sun-warmed cheek contour',
-      featuredProductId: 'radiant-glaze-dew-multi-stick',
-      badge: 'Sculpt & Bronze',
+      description: 'Rich mineral earth tones that softly define brow and cheekbone architecture.',
+      biologicalRole: 'Melanin-harmonious framing and flexible conditioning hold',
+      featuredProductId: 'arch-sculpt-brow-pomade',
+      badge: 'Feather Brow',
     },
     {
       id: 'hue-plum',
@@ -121,9 +121,9 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       category: 'Deep Dimension',
       hex: '#4A2033',
       accentGradient: 'from-[#4A2033] to-[#804060]',
-      description: 'Concentrated berry anthocyanins delivering decadent, sheer lip depth.',
-      biologicalRole: 'Deep melanin harmonization and sheer vamp luxury',
-      featuredProductId: 'satin-lip-conditioning-oil',
+      description: 'Concentrated berry-chestnut pigments delivering rich, sheer conditioning lip depth.',
+      biologicalRole: 'Deep melanin harmonization and ceramide satin comfort',
+      featuredProductId: 'lip-cashmere-satin-lipstick',
       badge: 'Statement Lip',
     },
   ];
@@ -142,11 +142,8 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-[#E8DFD5] shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#E27D86] via-[#E9B858] to-[#689775] animate-pulse" />
-            <span className="text-[10px] font-sans font-bold tracking-[0.22em] uppercase text-[#85513f]">
-              KOCOLOR · ZOEWEAR · ZOEWAVE
-            </span>
+          <div className="inline-flex items-center space-x-2 text-[10px] font-sans font-bold tracking-[0.22em] uppercase text-[#85513f]">
+            <span>ZOENUDE · CHROMATIC SPECTRUM</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-5xl text-[#2B211E] font-normal leading-tight">
@@ -154,7 +151,7 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
           </h2>
 
           <p className="font-sans text-xs sm:text-sm text-[#5C504A] leading-relaxed max-w-2xl mx-auto">
-            Living skin is never a monochrome beige. It is a biological prism pulsing with vascular rose, solar amber, olive balancing greens, and rich earthen depth. Explore the full chromatic spectrum engineered by KoColor.
+            Living skin is never a monochrome beige. It is a biological prism pulsing with vascular rose, solar amber, olive balancing greens, and rich earthen depth. Explore the full chromatic spectrum engineered by ZoeNude.
           </p>
 
           {/* Tab Switcher: Botanical Rainbow vs 24 Nude Depths */}

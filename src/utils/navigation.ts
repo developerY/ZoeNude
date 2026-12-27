@@ -64,6 +64,14 @@ export const SHOP_CATEGORIES: ShopCategoryMeta[] = [
     description: 'Peptide-conditioned waxes for flexible, feathery architectural hold.',
     to: '/shop/eyes-brows',
   },
+  {
+    slug: 'brushes-tools',
+    value: 'BRUSHES & TOOLS',
+    label: 'Brushes & Tools',
+    shortLabel: 'Brush Set',
+    description: 'Precision-turned 100% natural bamboo handles paired with ultra-soft vegan micro-fibers.',
+    to: '/shop/brushes-tools',
+  },
 ];
 
 export function getShopCategoryBySlug(slug?: string): ShopCategoryMeta {

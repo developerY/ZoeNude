@@ -164,3 +164,26 @@ test('searchSiteIndex returns curated defaults on empty query and grouped matche
     assert.ok(page.to.startsWith('/'), `Page ${page.id} route must start with /`);
   }
 });
+
+test('All ZoeNude catalog products use local ZoeNude product photography with no Unsplash stock URLs', () => {
+  assert.equal(PRODUCTS.length, 7);
+  assert.ok(
+    PRODUCTS.some((p) => p.id === 'zoenude-atelier-brush-set' && p.category === 'BRUSHES & TOOLS'),
+    'Catalog should include the single ZoeNude Atelier Brush Set'
+  );
+  const ids = new Set<string>();
+  for (const product of PRODUCTS) {
+    assert.ok(!ids.has(product.id), `Duplicate product id ${product.id}`);
+    ids.add(product.id);
+    assert.ok(
+      product.image.startsWith('/assets/products/zoe-'),
+      `Product "${product.title}" must use a local ZoeNude image, got: ${product.image}`
+    );
+    assert.ok(
+      !product.image.includes('unsplash.com'),
+      `Product "${product.title}" must not reference Unsplash stock imagery`
+    );
+    assert.ok(product.shades.length > 0, `Product "${product.title}" must have at least one shade`);
+  }
+});
+

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product, Shade } from '../types';
-import { X, Star, Check, Sparkles, Droplets, ShieldCheck, Plus } from 'lucide-react';
+import { X, Star, Check, Plus, FlaskConical } from 'lucide-react';
 
 interface ProductQuickViewModalProps {
   product: Product | null;
@@ -52,6 +52,7 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
             <img
               src={product.image}
               alt={product.title}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </div>
@@ -91,6 +92,16 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
                 {product.volume}
               </span>
             )}
+          </div>
+
+          <div
+            role="status"
+            className="rounded-lg bg-[#F7ECE1] border border-[#E4D3C3] px-3.5 py-2.5 flex items-start gap-2 text-[11px] font-sans text-[#3E322E] leading-relaxed"
+          >
+            <FlaskConical size={13} aria-hidden="true" className="text-[#85513f] shrink-0 mt-0.5" />
+            <span>
+              <strong className="font-semibold text-[#85513f]">Open Testing:</strong> This ZoeNude formula is currently in active development.
+            </span>
           </div>
 
           <p className="font-sans text-xs leading-relaxed text-[#4E4542]">

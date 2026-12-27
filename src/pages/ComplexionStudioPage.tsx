@@ -84,7 +84,7 @@ const TRANSFORMATION_CASES: TransformationCase[] = [
     shadeName: 'Cocoa Living',
     undertone: 'Cool Cocoa',
     quote: 'Most cosmetic lines turn ashy or grey on deep skin. ZoeNude uses micro-ground iron oxides suspended in bio-squalane that honor rich skin depths with pure luminescence.',
-    routine: ['Skin Veil N-18 Cocoa Living', 'Lip Cashmere in Sienna Living', 'Dual Sculpt & Eye in Espresso Ember'],
+    routine: ['Skin Veil N-18 Cocoa Living', 'Lip Cashmere in Sienna Living', 'Arch Sculpt Feather Brow in Deep Espresso'],
     beforeImage: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=80',
     afterImage: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=700&q=80',
     stats: 'Zero ash or white cast; 16-hour biomimetic color fidelity'

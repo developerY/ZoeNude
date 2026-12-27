@@ -3,6 +3,17 @@ import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SectionSubNav } from '../components/navigation/SectionSubNav';
 import { HOUSE_SUB_NAV } from '../utils/navigation';
+import imgCheekWarmth from '../assets/images/usecase_cheek_warmth_1798330585267.jpg';
+import imgOliveGolden from '../assets/images/usecase_olive_golden_daylight_1798330586052.jpg';
+import imgDryHvac from '../assets/images/usecase_dry_hvac_wear_1798330586236.jpg';
+import imgDeepTone from '../assets/images/usecase_deep_tone_harmony_1798330587586.jpg';
+import imgMatureLuminosity from '../assets/images/usecase_mature_luminosity_1798330587780.jpg';
+import imgSilkPowder from '../assets/images/article_silk_powder_1798256208940.jpg';
+import imgHumidClimate from '../assets/images/usecase_humid_climate_wear_1798330588164.jpg';
+import imgBarrierRecovery from '../assets/images/tip_overnight_barrier_seal_1798258898507.jpg';
+import imgMorningRitual from '../assets/images/article_morning_ritual_1798256207184.jpg';
+import imgUvReapply from '../assets/images/tip_uv_cushion_reapply_1798258897201.jpg';
+import imgMistPalmRevive from '../assets/images/tip_mist_palm_revive_1798258896314.jpg';
 
 type SkinFocusKey =
   | 'all'
@@ -32,6 +43,8 @@ interface FormulationUseCase {
   applicationNote: string;
   suggestedFormulations: { label: string; to: string }[];
   relatedGuide: { label: string; to: string };
+  image: string;
+  imageAlt: string;
 }
 
 const USE_CASES: FormulationUseCase[] = [
@@ -57,6 +70,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Read Vascular Undertone Guide',
       to: '/editorial/articles/vascular-undertone-vs-surface-flush',
     },
+    image: imgCheekWarmth,
+    imageAlt:
+      'Translucent bio-lipid skin tint swatch and clear botanical squalane droplets beside a frosted glass dropper bottle with bamboo cap on travertine in soft morning window light',
   },
   {
     id: 'uc-02',
@@ -80,6 +96,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Open 24-Shade Finder',
       to: '/studio/shade-finder',
     },
+    image: imgOliveGolden,
+    imageAlt:
+      'Three adjacent warm olive, golden sand, and neutral honey bio-lipid mineral tint swatches brushed side-by-side on sunlit cream travertine stone',
   },
   {
     id: 'uc-03',
@@ -104,6 +123,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Read 3-Minute Morning Ritual',
       to: '/editorial/articles/three-minute-second-skin-ritual',
     },
+    image: imgDryHvac,
+    imageAlt:
+      'Frosted glass bio-lipid primer pump bottle with bamboo collar beside a glossy ribbon of sugarcane squalane and meadowfoam serum on honed stone in architectural indoor daylight',
   },
   {
     id: 'uc-04',
@@ -128,6 +150,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Read Fingertip Melt Protocol',
       to: '/editorial/articles/art-of-epidermal-melt',
     },
+    image: imgDeepTone,
+    imageAlt:
+      'Three rich luminous mineral bio-lipid tint ribbons in warm mocha, deep cocoa, and espresso alongside a natural bamboo lipstick tube on travertine stone in daylight',
   },
   {
     id: 'uc-05',
@@ -152,6 +177,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Read Fine Lines & Powder Guide',
       to: '/editorial/articles/fine-lines-and-setting-powders',
     },
+    image: imgMatureLuminosity,
+    imageAlt:
+      'Natural bamboo multi-use cheek balm stick with translucent warm terracotta-peach bullet next to a dewy champagne-peach glaze streak in soft golden-hour light',
   },
   {
     id: 'uc-06',
@@ -176,6 +204,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Read 12-Rule Beauty Tips Playbook',
       to: '/editorial/tips',
     },
+    image: imgSilkPowder,
+    imageAlt:
+      'Ultra-fine squalane-coated translucent rice starch silk finishing powder texture styled for targeted T-zone shine diffusion',
   },
   {
     id: 'uc-07',
@@ -200,6 +231,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Read Bio-Lipids vs. Silicones',
       to: '/editorial/articles/micro-algae-vs-synthetic-silicones',
     },
+    image: imgHumidClimate,
+    imageAlt:
+      'Sheer bio-lipid skin tint swirl paired with a clean unbleached linen blotting sheet and fine mist droplets on coastal sunlit limestone',
   },
   {
     id: 'uc-08',
@@ -224,6 +258,9 @@ const USE_CASES: FormulationUseCase[] = [
       label: 'Read Night-Before Lipid Reset',
       to: '/editorial/articles/night-before-prep-lipid-reset',
     },
+    image: imgBarrierRecovery,
+    imageAlt:
+      'Rich ceramide-compatible botanical bio-lipid balm and restorative skincare vessels prepared for barrier-recovery mornings',
   },
 ];
 
@@ -245,6 +282,9 @@ const DAILY_SCENARIOS = [
       'Designed for mornings when speed and bare-skin comfort matter most. Press half a pump of tinted bio-lipid veil with fingertips, add a single swipe of cheek-and-lip color along the high cheekbone, and comb brows into place.',
     linkLabel: 'View 3-Minute Ritual Guide',
     to: '/editorial/articles/three-minute-second-skin-ritual',
+    image: imgMorningRitual,
+    imageAlt:
+      'Minimalist morning bio-lipid skincare and tinted veil setup bathed in natural early-day window light',
   },
   {
     index: '02',
@@ -254,6 +294,9 @@ const DAILY_SCENARIOS = [
       'Built for schedules moving between office lighting and direct sun. Let broad-spectrum sunscreen set into an even film for 10 minutes before pressing tint on top, and use vertical cushion stamping for midday UV top-ups without disturbing pigment.',
     linkLabel: 'Read Level 05 UV Photobiology',
     to: '/editorial/science/why-korean-sunscreens-feel-like-serums',
+    image: imgUvReapply,
+    imageAlt:
+      'Lightweight serum sunscreen and cushion reapplication ritual arranged on warm travertine stone in bright daylight',
   },
   {
     index: '03',
@@ -263,8 +306,42 @@ const DAILY_SCENARIOS = [
       'Rather than adding chalky powder layers over end-of-day sebum, blot the T-zone once, mist lightly with a humectant essence, press clean warm palms over the cheeks for five seconds to re-level the lipids, and add satin lip color.',
     linkLabel: 'Explore Beauty Tips Playbook',
     to: '/editorial/tips',
+    image: imgMistPalmRevive,
+    imageAlt:
+      'Fine humectant botanical mist bottle and warm afternoon refresh setup for re-melting bio-lipid complexion wear',
   },
 ];
+
+const UseCaseMedia: React.FC<{
+  src: string;
+  alt: string;
+  fallbackLabel: string;
+  borderClassName?: string;
+}> = ({ src, alt, fallbackLabel, borderClassName = 'border-b border-[#EFE6DC]' }) => {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div
+      className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#F3ECE2] via-[#ECE2D6] to-[#E2D4C4] ${borderClassName}`}
+    >
+      {!failed ? (
+        <img
+          src={src}
+          alt={alt}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#7D6E68]">
+          <span className="font-serif text-lg text-[#4E4542]">{fallbackLabel}</span>
+          <span className="mt-1 text-xs font-sans text-[#7D6E68]">ZOE Formulation Visual</span>
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const UseCasesPage: React.FC = () => {
   const [focusFilter, setFocusFilter] = useState<SkinFocusKey>('all');
@@ -423,83 +500,91 @@ export const UseCasesPage: React.FC = () => {
               {filteredUseCases.map((uc) => (
                 <article
                   key={uc.id}
-                  className="bg-white rounded-2xl border border-[#E8DDD2] p-6 sm:p-8 flex flex-col justify-between space-y-6"
+                  className="group bg-white rounded-2xl border border-[#E8DDD2] overflow-hidden flex flex-col"
                 >
-                  <div className="space-y-4">
-                    {/* Clean Unboxed Metadata Line */}
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-sans text-[#6E625D]">
-                      <span className="font-mono text-[11px] font-semibold text-[#85513f] tabular-nums">
-                        Use Case {uc.number}
-                      </span>
-                      <span aria-hidden="true" className="text-[#D4C5B9]">
-                        ·
-                      </span>
-                      <span>{uc.focusLabel}</span>
-                      <span aria-hidden="true" className="text-[#D4C5B9]">
-                        ·
-                      </span>
-                      <span>{uc.environment}</span>
+                  <UseCaseMedia
+                    src={uc.image}
+                    alt={uc.imageAlt}
+                    fallbackLabel={uc.focusLabel}
+                  />
+
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                    <div className="space-y-4">
+                      {/* Clean Unboxed Metadata Line */}
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-sans text-[#6E625D]">
+                        <span className="font-mono text-[11px] font-semibold text-[#85513f] tabular-nums whitespace-nowrap">
+                          Use Case {uc.number}
+                        </span>
+                        <span aria-hidden="true" className="text-[#D4C5B9]">
+                          ·
+                        </span>
+                        <span>{uc.focusLabel}</span>
+                        <span aria-hidden="true" className="text-[#D4C5B9]">
+                          ·
+                        </span>
+                        <span className="whitespace-nowrap">{uc.environment}</span>
+                      </div>
+
+                      <h2 className="font-serif text-2xl text-[#2B211E] font-normal leading-snug text-balance">
+                        {uc.title}
+                      </h2>
+
+                      <p className="font-sans text-sm text-[#4E4542] leading-relaxed">
+                        {uc.scenario}
+                      </p>
+
+                      {/* Structured Breakdown */}
+                      <dl className="pt-4 border-t border-[#EFE6DC] space-y-3 text-xs font-sans leading-relaxed">
+                        <div>
+                          <dt className="font-semibold text-[#2B211E] mb-0.5">
+                            Why conventional formulas struggle
+                          </dt>
+                          <dd className="text-[#5C504A]">{uc.challenge}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold text-[#2B211E] mb-0.5">
+                            Bio-lipid formulation approach
+                          </dt>
+                          <dd className="text-[#5C504A]">{uc.bioLipidApproach}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold text-[#85513f] mb-0.5">
+                            Recommended application
+                          </dt>
+                          <dd className="text-[#4E4542]">{uc.applicationNote}</dd>
+                        </div>
+                      </dl>
                     </div>
 
-                    <h2 className="font-serif text-2xl text-[#2B211E] font-normal leading-snug text-balance">
-                      {uc.title}
-                    </h2>
-
-                    <p className="font-sans text-sm text-[#4E4542] leading-relaxed">
-                      {uc.scenario}
-                    </p>
-
-                    {/* Structured Breakdown */}
-                    <dl className="pt-4 border-t border-[#EFE6DC] space-y-3 text-xs font-sans leading-relaxed">
-                      <div>
-                        <dt className="font-semibold text-[#2B211E] mb-0.5">
-                          Why conventional formulas struggle
-                        </dt>
-                        <dd className="text-[#5C504A]">{uc.challenge}</dd>
+                    {/* Footer Actions */}
+                    <div className="pt-4 border-t border-[#EFE6DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="text-[#7D6E68]">Suggested:</span>
+                        {uc.suggestedFormulations.map((prod, idx) => (
+                          <React.Fragment key={prod.to}>
+                            {idx > 0 && (
+                              <span aria-hidden="true" className="text-[#D4C5B9]">
+                                ·
+                              </span>
+                            )}
+                            <Link
+                              to={prod.to}
+                              className="font-medium text-[#2B211E] hover:text-[#85513f] underline underline-offset-4 decoration-[#D4C5B9] hover:decoration-[#85513f] transition-colors"
+                            >
+                              {prod.label}
+                            </Link>
+                          </React.Fragment>
+                        ))}
                       </div>
-                      <div>
-                        <dt className="font-semibold text-[#2B211E] mb-0.5">
-                          Bio-lipid formulation approach
-                        </dt>
-                        <dd className="text-[#5C504A]">{uc.bioLipidApproach}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-semibold text-[#85513f] mb-0.5">
-                          Recommended application
-                        </dt>
-                        <dd className="text-[#4E4542]">{uc.applicationNote}</dd>
-                      </div>
-                    </dl>
-                  </div>
 
-                  {/* Footer Actions */}
-                  <div className="pt-4 border-t border-[#EFE6DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="text-[#7D6E68]">Suggested:</span>
-                      {uc.suggestedFormulations.map((prod, idx) => (
-                        <React.Fragment key={prod.to}>
-                          {idx > 0 && (
-                            <span aria-hidden="true" className="text-[#D4C5B9]">
-                              ·
-                            </span>
-                          )}
-                          <Link
-                            to={prod.to}
-                            className="font-medium text-[#2B211E] hover:text-[#85513f] underline underline-offset-4 decoration-[#D4C5B9] hover:decoration-[#85513f] transition-colors"
-                          >
-                            {prod.label}
-                          </Link>
-                        </React.Fragment>
-                      ))}
+                      <Link
+                        to={uc.relatedGuide.to}
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#85513f] hover:text-[#2B211E] transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>{uc.relatedGuide.label}</span>
+                        <ArrowRight size={13} />
+                      </Link>
                     </div>
-
-                    <Link
-                      to={uc.relatedGuide.to}
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#85513f] hover:text-[#2B211E] transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <span>{uc.relatedGuide.label}</span>
-                      <ArrowRight size={13} />
-                    </Link>
                   </div>
                 </article>
               ))}
@@ -528,34 +613,43 @@ export const UseCasesPage: React.FC = () => {
             {DAILY_SCENARIOS.map((item) => (
               <div
                 key={item.index}
-                className="bg-[#FAF5EE] rounded-2xl p-6 sm:p-7 border border-[#E8DDD2] flex flex-col justify-between space-y-5"
+                className="group bg-[#FAF5EE] rounded-2xl border border-[#E8DDD2] overflow-hidden flex flex-col"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-sans text-[#6E625D]">
-                    <span className="font-mono text-[11px] font-semibold text-[#85513f] tabular-nums">
-                      {item.index}
-                    </span>
-                    <span aria-hidden="true" className="text-[#D4C5B9]">
-                      ·
-                    </span>
-                    <span>{item.context}</span>
-                  </div>
-                  <h3 className="font-serif text-xl text-[#2B211E] font-normal leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-[13px] text-[#4E4542] leading-relaxed">
-                    {item.summary}
-                  </p>
-                </div>
+                <UseCaseMedia
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fallbackLabel={item.context}
+                  borderClassName="border-b border-[#E8DDD2]"
+                />
 
-                <div className="pt-4 border-t border-[#E8DDD2]">
-                  <Link
-                    to={item.to}
-                    className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] transition-colors"
-                  >
-                    <span>{item.linkLabel}</span>
-                    <ArrowRight size={13} />
-                  </Link>
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-sans text-[#6E625D]">
+                      <span className="font-mono text-[11px] font-semibold text-[#85513f] tabular-nums">
+                        {item.index}
+                      </span>
+                      <span aria-hidden="true" className="text-[#D4C5B9]">
+                        ·
+                      </span>
+                      <span>{item.context}</span>
+                    </div>
+                    <h3 className="font-serif text-xl text-[#2B211E] font-normal leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="font-sans text-xs sm:text-[13px] text-[#4E4542] leading-relaxed">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E8DDD2]">
+                    <Link
+                      to={item.to}
+                      className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] transition-colors"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

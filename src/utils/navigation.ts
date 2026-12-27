@@ -106,7 +106,7 @@ export interface SectionNavItem {
 export const STUDIO_SUB_NAV: SectionNavItem[] = [
   { label: 'Studio Overview', to: '/studio', end: true, meta: 'Hub' },
   { label: 'Shade Finder', to: '/studio/shade-finder', meta: '24 Shades' },
-  { label: 'Transformations', to: '/studio/transformations', meta: 'Real Skin' },
+  { label: 'How It Helps', to: '/studio/transformations', meta: 'Guides' },
 ];
 
 export const HOUSE_SUB_NAV: SectionNavItem[] = [
@@ -233,10 +233,10 @@ export const SITE_PAGES: SitePageEntry[] = [
   },
   {
     id: 'page-transformations',
-    title: 'Real Skin Transformations',
-    subtitle: 'Unretouched client results and clinical biomimetic comparisons',
+    title: 'How ZoeNude Formulations Help',
+    subtitle: 'Illustrative skin-need examples and biomimetic formulation comparisons',
     to: '/studio/transformations',
-    keywords: ['before', 'after', 'transformations', 'reviews', 'results'],
+    keywords: ['before', 'after', 'transformations', 'how it helps', 'guides', 'skin needs'],
     meta: 'Studio',
   },
   {

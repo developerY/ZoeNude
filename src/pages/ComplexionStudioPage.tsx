@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ALL_SHADES, PRODUCTS, TESTIMONIALS } from '../data/cosmeticsData';
+import { ALL_SHADES, PRODUCTS } from '../data/cosmeticsData';
+import {
+  SKIN_CONCERN_GUIDES,
+  STUDIO_PRACTICAL_BENEFITS,
+  SkinConcernGuide,
+} from '../data/studioGuidanceData';
+import { STUDIO_GUIDE_IMAGES } from '../data/studioGuidanceImages';
 import { Shade, Product } from '../types';
 import { YouTubeCoverPlayer } from '../components/YouTubeCoverPlayer';
 import { SectionSubNav } from '../components/navigation/SectionSubNav';
@@ -12,13 +18,12 @@ import {
   Droplets,
   Check,
   ArrowRight,
-  SlidersHorizontal,
-  Star,
   Info,
   Sparkle,
   Leaf,
   Recycle,
-  PackageCheck
+  PackageCheck,
+  FlaskConical
 } from 'lucide-react';
 
 interface ComplexionStudioPageProps {
@@ -27,84 +32,56 @@ interface ComplexionStudioPageProps {
   onQuickView?: (product: Product) => void;
 }
 
-interface TransformationCase {
-  id: string;
-  name: string;
-  age: number;
-  concern: string;
-  category: 'Redness & Rosacea' | 'Hyperpigmentation' | 'Mature & Texture' | 'Deep Tone Radiance';
-  shadeCode: string;
-  shadeName: string;
-  undertone: string;
-  quote: string;
-  routine: string[];
-  beforeImage: string;
-  afterImage: string;
-  stats: string;
-}
+const GUIDE_ACCENT_STYLES: Record<
+  SkinConcernGuide['accentTheme'],
+  { panel: string; badge: string; eyebrow: string; stepBadge: string }
+> = {
+  blush: {
+    panel: 'bg-[#FDF1F5] border-[#EED8E1]',
+    badge: 'bg-[#FDF1F5] text-[#8C4B5E] border-[#EED8E1]',
+    eyebrow: 'text-[#8C4B5E]',
+    stepBadge: 'bg-[#FDF1F5] text-[#8C4B5E] border-[#EED8E1]',
+  },
+  peach: {
+    panel: 'bg-[#FEF4EC] border-[#EEDAC9]',
+    badge: 'bg-[#FEF4EC] text-[#8E5240] border-[#EEDAC9]',
+    eyebrow: 'text-[#8E5240]',
+    stepBadge: 'bg-[#FEF4EC] text-[#8E5240] border-[#EEDAC9]',
+  },
+  lavender: {
+    panel: 'bg-[#F5F0FA] border-[#E2D6EE]',
+    badge: 'bg-[#F5F0FA] text-[#5D4B7A] border-[#E2D6EE]',
+    eyebrow: 'text-[#5D4B7A]',
+    stepBadge: 'bg-[#F5F0FA] text-[#5D4B7A] border-[#E2D6EE]',
+  },
+  sage: {
+    panel: 'bg-[#EDF6F0] border-[#D4E7DA]',
+    badge: 'bg-[#EDF6F0] text-[#3F6451] border-[#D4E7DA]',
+    eyebrow: 'text-[#3F6451]',
+    stepBadge: 'bg-[#EDF6F0] text-[#3F6451] border-[#D4E7DA]',
+  },
+};
 
-const TRANSFORMATION_CASES: TransformationCase[] = [
-  {
-    id: 'case-rosacea',
-    name: 'Chloe V.',
-    age: 32,
-    concern: 'Vascular Flushing & Rosacea',
-    category: 'Redness & Rosacea',
-    shadeCode: '02',
-    shadeName: 'Opal Ivory',
-    undertone: 'Cool Rose',
-    quote: 'Traditional makeup gave me that pasty white mask that looked separated after two hours. Skin Veil melts directly into my skin, neutralizing persistent redness without suffocation.',
-    routine: ['Bio-Lipid Restorative Primer', 'Skin Veil N-02 Opal Ivory (1.5 pumps)', 'Radiant Glaze Dew Stick in Golden Aura'],
-    beforeImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80',
-    stats: '96% reduction in visible redness without titanium chalkiness'
+const BENEFIT_CARD_STYLES: Record<
+  'blush' | 'lavender' | 'sage',
+  { card: string; badge: string; accent: string }
+> = {
+  blush: {
+    card: 'bg-gradient-to-b from-white to-[#FDF4F7] border-[#EED8E1]',
+    badge: 'bg-[#FDF1F5] text-[#8C4B5E] border-[#EED8E1]',
+    accent: 'text-[#8C4B5E]',
   },
-  {
-    id: 'case-melasma',
-    name: 'Elena R.',
-    age: 41,
-    concern: 'Post-Sun Melasma & Hyperpigmentation',
-    category: 'Hyperpigmentation',
-    shadeCode: '03',
-    shadeName: 'Bisque Light',
-    undertone: 'Warm Golden',
-    quote: 'I spent twenty years attempting to paste over my melasma. ZoeNude taught me to harmonize it with living light. My peers ask what holistic clinic I frequent—not what makeup I wear.',
-    routine: ['Bio-Lipid Restorative Primer', 'Skin Veil N-03 Bisque Light', 'Alabaster Silk Finishing Powder'],
-    beforeImage: 'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=700&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80',
-    stats: '100% natural dermal harmony with true-to-skin light reflection'
+  lavender: {
+    card: 'bg-gradient-to-b from-white to-[#F7F3FB] border-[#E2D6EE]',
+    badge: 'bg-[#F5F0FA] text-[#5D4B7A] border-[#E2D6EE]',
+    accent: 'text-[#5D4B7A]',
   },
-  {
-    id: 'case-deep',
-    name: 'Amara K.',
-    age: 29,
-    concern: 'Dullness & Ashy Undertones in Traditional Formulas',
-    category: 'Deep Tone Radiance',
-    shadeCode: '18',
-    shadeName: 'Cocoa Living',
-    undertone: 'Cool Cocoa',
-    quote: 'Most cosmetic lines turn ashy or grey on deep skin. ZoeNude uses micro-ground iron oxides suspended in bio-squalane that honor rich skin depths with pure luminescence.',
-    routine: ['Skin Veil N-18 Cocoa Living', 'Lip Cashmere in Sienna Living', 'Arch Sculpt Feather Brow in Deep Espresso'],
-    beforeImage: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=700&q=80',
-    stats: 'Zero ash or white cast; 16-hour biomimetic color fidelity'
+  sage: {
+    card: 'bg-gradient-to-b from-white to-[#F1F8F3] border-[#D4E7DA]',
+    badge: 'bg-[#EDF6F0] text-[#3F6451] border-[#D4E7DA]',
+    accent: 'text-[#3F6451]',
   },
-  {
-    id: 'case-mature',
-    name: 'Sylvia M.',
-    age: 58,
-    concern: 'Dehydration, Smile Lines & Creasing',
-    category: 'Mature & Texture',
-    shadeCode: '06',
-    shadeName: 'Nude Cashmere',
-    undertone: 'Neutral Balanced',
-    quote: 'As your skin matures, heavy powder foundations age you by a decade. This formula stretches dynamically with every expression, laugh, and smile without clinging to fine lines.',
-    routine: ['Bio-Lipid Restorative Primer', 'Skin Veil N-06 Nude Cashmere', 'Lip Cashmere in Cashmere Petal'],
-    beforeImage: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80',
-    stats: 'Zero settling in fine lines; continuous 16-hour hydration'
-  }
-];
+};
 
 export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
   onAddToCart,
@@ -120,9 +97,9 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
   const [addedToast, setAddedToast] = useState(false);
   const [sampleTrioToast, setSampleTrioToast] = useState(false);
 
-  // Before / After Interactive Slider State
+  // Product Guidance Example State
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
-  const [sliderPosition, setSliderPosition] = useState(50); // percentage 0 - 100
+  const [guideAddedShadeCode, setGuideAddedShadeCode] = useState<string | null>(null);
 
   // Routine Matrix Step Selections
   const [selectedPrimer] = useState(PRODUCTS[4]); // Primer
@@ -195,7 +172,26 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
     setTimeout(() => setRoutineAddedToast(false), 2600);
   };
 
-  const currentCase = TRANSFORMATION_CASES[activeCaseIndex];
+  const currentGuide = SKIN_CONCERN_GUIDES[activeCaseIndex];
+  const currentGuideShade =
+    ALL_SHADES.find((s) => s.code === currentGuide.shadeCode) || ALL_SHADES[0];
+  const currentGuideTheme = GUIDE_ACCENT_STYLES[currentGuide.accentTheme];
+
+  const handleAddGuideShade = () => {
+    onAddToCart(selectedFoundation, currentGuideShade);
+    setGuideAddedShadeCode(currentGuideShade.code);
+    setTimeout(() => setGuideAddedShadeCode(null), 2400);
+  };
+
+  const handleLoadGuideShadeInFinder = () => {
+    setSelectedSpectrum(currentGuideShade.spectrum);
+    setSelectedUndertone('ALL');
+    setSelectedShade(currentGuideShade);
+    const finderEl = document.getElementById('shade-finder-matrix');
+    if (finderEl) {
+      finderEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="bg-gradient-to-b from-[#FEF6F2] via-[#FCF8FA] to-[#F3F8F5] min-h-screen animate-fadeIn text-[#261E24] relative">
@@ -237,12 +233,12 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
               <span>THE ATELIER COMPLEXION STUDIO · 2027</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B211E] font-normal leading-[1.12]">
-              Shade Intelligence, Living Skin & Real Transformations
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#261E24] font-normal leading-[1.12]">
+              Shade Intelligence &amp; How ZoeNude Formulations Help
             </h1>
 
-            <p className="font-sans text-xs sm:text-sm text-[#4E4542] leading-relaxed max-w-2xl mx-auto">
-              Welcome to the ZOE Complexion Atelier. Discover our 24 biomimetic living skin shades across the discipline of Nude Cosmetics, inspect interactive before-and-after transformations, and customize your complimentary swatch trio.
+            <p className="font-sans text-xs sm:text-sm text-[#4E444B] leading-relaxed max-w-2xl mx-auto">
+              Welcome to the ZOE Complexion Atelier. Explore our 24 biomimetic living skin shades, see practical examples of how ZoeNude formulations support common skin needs, and build your home swatch trio.
             </p>
 
             {/* Quick studio action buttons */}
@@ -260,7 +256,7 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
                 href="#interactive-transformations"
                 className="bg-white/95 hover:bg-[#FAF0F4] text-[#261E24] border border-[#E7DAE2] text-xs font-semibold px-6 py-3.5 rounded-lg tracking-wider uppercase transition-colors shadow-xs"
               >
-                Inspect Transformations ↓
+                Explore How ZoeNude Helps ↓
               </a>
             </div>
 
@@ -297,10 +293,10 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
           <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto scrollbar-none py-0.5">
             {[
               { id: 'shade-finder-matrix', label: '01 · Shade Finder' },
-              { id: 'interactive-transformations', label: '02 · Transformations' },
+              { id: 'interactive-transformations', label: '02 · How It Helps' },
               { id: 'sample-trio-builder', label: '03 · Swatch Trio Builder' },
               { id: 'ritual-matrix', label: '04 · Living Skin Ritual' },
-              { id: 'clinical-study', label: '05 · Clinical Study' },
+              { id: 'clinical-study', label: '05 · Biomimetic Science' },
             ].map((item) => (
               <a
                 key={item.id}
@@ -554,161 +550,183 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
           </div>
         </section>
 
-        {/* SECTION 2: INTERACTIVE BEFORE & AFTER TRANSFORMATION STUDIO */}
+        {/* SECTION 2: HOW ZOENUDE FORMULATIONS HELP */}
         <section id="interactive-transformations" className="scroll-mt-24 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#85513f] block">
-              MODULE 02 · REAL SKINCASE STUDIES
+          <div className="text-center max-w-2xl mx-auto space-y-2.5">
+            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#8C4B5E] block">
+              MODULE 02 · HOW ZOENUDE FORMULATIONS HELP
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] text-[#2B211E] font-normal leading-tight">
-              Interactive Transformations Across Real Concerns
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] text-[#261E24] font-normal leading-tight">
+              Targeted Product Guidance Across Skin Needs
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#4E4542]">
-              Drag the interactive split-slider below to witness unedited epidermal transitions from bare skin to 1 sheer layer of Skin Veil.
+            <p className="font-sans text-xs sm:text-sm text-[#4E444B] leading-relaxed">
+              Every ZoeNude formula is currently in open formulation testing. Below are illustrative product-application examples showing how our bio-lipid textures are engineered to support four everyday skin concerns—without fabricated client claims.
             </p>
           </div>
 
           {/* Skin Concern Tab Switcher */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {TRANSFORMATION_CASES.map((c, index) => (
-              <button
-                key={c.id}
-                onClick={() => {
-                  setActiveCaseIndex(index);
-                  setSliderPosition(50);
-                }}
-                className={`px-4 py-2 rounded-full text-xs font-sans font-semibold transition-all border ${
-                  activeCaseIndex === index
-                    ? 'bg-[#2B211E] text-white border-[#2B211E] shadow-sm'
-                    : 'bg-white text-[#4E4542] border-[#E8DFD5] hover:border-[#85513f]'
-                }`}
-              >
-                {c.category}
-              </button>
-            ))}
+          <div
+            role="tablist"
+            aria-label="Skin concern product examples"
+            className="flex flex-wrap items-center justify-center gap-2.5"
+          >
+            {SKIN_CONCERN_GUIDES.map((guide, index) => {
+              const isSelected = activeCaseIndex === index;
+              return (
+                <button
+                  key={guide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveCaseIndex(index)}
+                  className={`px-4 py-2 rounded-full text-xs font-sans font-semibold transition-all border ${
+                    isSelected
+                      ? 'bg-[#3A2B35] text-[#FDF7FA] border-[#3A2B35] shadow-sm'
+                      : 'bg-white text-[#4E444B] border-[#E9DCE6] hover:border-[#C98DA0] hover:bg-[#FDF4F7]'
+                  }`}
+                >
+                  {guide.category}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Main Interactive Split-Screen Slider Card */}
-          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-[#E8DFD5] shadow-sm">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Column: Interactive Image Comparison Slider */}
-              <div className="lg:col-span-7">
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden select-none border border-[#E8DFD5] shadow-inner bg-[#2B211E]">
-                  {/* "After" Image (Full background) */}
+          {/* Main Product-Help Showcase Card */}
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-[#E9DCE6] shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left Column: Matching Bespoke Formulation Photography */}
+              <div className="lg:col-span-7 space-y-3">
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#E9DCE6] bg-[#FAF4F7] shadow-inner">
                   <img
-                    src={currentCase.afterImage}
-                    alt={`${currentCase.name} After Transformation`}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    src={STUDIO_GUIDE_IMAGES[currentGuide.imageKey]}
+                    alt={currentGuide.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-opacity duration-300"
                   />
-                  <div className="absolute top-4 right-4 bg-[#2B211E]/80 backdrop-blur-md text-white text-[10px] font-sans uppercase font-bold tracking-wider px-2.5 py-1 rounded shadow">
-                    After: 1 Layer Skin Veil
+                  <div className="absolute top-3.5 left-3.5 inline-flex items-center space-x-1.5 bg-white/92 backdrop-blur-md text-[#261E24] text-[10px] font-sans uppercase font-semibold tracking-wider px-3 py-1 rounded-full border border-[#E9DCE6] shadow-2xs">
+                    <FlaskConical size={11} className="text-[#8C4B5E]" />
+                    <span>Formulation Example {currentGuide.number}</span>
                   </div>
-
-                  {/* "Before" Image (Clipped on top with slider position) */}
-                  <div
-                    className="absolute inset-0 overflow-hidden"
-                    style={{ width: `${sliderPosition}%` }}
-                  >
-                    <img
-                      src={currentCase.beforeImage}
-                      alt={`${currentCase.name} Bare Skin Before`}
-                      className="absolute inset-0 w-full h-full object-cover"
-                      style={{
-                        width: '100%',
-                        maxWidth: 'none',
-                        height: '100%'
-                      }}
-                    />
-                    <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#2B211E] text-[10px] font-sans uppercase font-bold tracking-wider px-2.5 py-1 rounded shadow">
-                      Before: Bare Epidermis
-                    </div>
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-[#261E24]/82 backdrop-blur-md text-[#FDF7FA] text-[11px] font-sans px-3.5 py-2 rounded-lg flex items-center justify-between gap-3">
+                    <span className="truncate">{currentGuide.imageCaption}</span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#F0B8C7] font-semibold flex-shrink-0">
+                      Illustrative Guide
+                    </span>
                   </div>
-
-                  {/* Draggable Vertical Divider Bar */}
-                  <div
-                    className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize shadow-[0_0_10px_rgba(0,0,0,0.5)] z-20 flex items-center justify-center"
-                    style={{ left: `${sliderPosition}%` }}
-                  >
-                    <div className="w-8 h-8 rounded-full bg-[#2B211E] text-white border-2 border-white shadow-xl flex items-center justify-center text-[10px] font-bold">
-                      <SlidersHorizontal size={13} />
-                    </div>
-                  </div>
-
-                  {/* Range Slider for Accessible / Easy Touch Dragging */}
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value={sliderPosition}
-                    onChange={(e) => setSliderPosition(Number(e.target.value))}
-                    aria-label="Before and after transformation slider"
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
-                  />
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] font-sans text-[#6E625D] mt-3 px-1">
-                  <span>← Drag or click image to slide</span>
-                  <span className="font-medium text-[#85513f]">{sliderPosition}% Visible Reveal</span>
-                  <span>Unedited Natural Light</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-[#6B5B66] px-1">
+                  <span>ZoeNude Bio-Lipid Formulation Study</span>
+                  <span className="font-medium text-[#8C4B5E]">
+                    Focus: {currentGuide.concern}
+                  </span>
                 </div>
               </div>
 
-              {/* Right Column: Case Details & Clinical Observation */}
-              <div className="lg:col-span-5 space-y-6">
-                <div>
-                  <div className="flex items-center space-x-2 text-[10px] font-sans font-semibold tracking-wider uppercase text-[#85513f] mb-1">
-                    <span>CASE FILE #{activeCaseIndex + 1}</span>
+              {/* Right Column: How the Product Helps & Suggested ZoeNude Routine */}
+              <div className="lg:col-span-5 space-y-5">
+                <div className="space-y-1.5">
+                  <div className={`flex items-center space-x-2 text-[10px] font-sans font-semibold tracking-wider uppercase ${currentGuideTheme.eyebrow}`}>
+                    <span>EXAMPLE {currentGuide.number}</span>
                     <span>·</span>
-                    <span>{currentCase.category}</span>
+                    <span>{currentGuide.category}</span>
                   </div>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#2B211E]">
-                    {currentCase.name}, Age {currentCase.age}
+                  <h3 className="font-serif text-2xl sm:text-[28px] text-[#261E24] leading-snug">
+                    {currentGuide.title}
                   </h3>
-                  <p className="text-xs font-sans font-medium text-[#85513f] mt-0.5">
-                    Wears Shade {currentCase.shadeCode} ({currentCase.shadeName} · {currentCase.undertone})
-                  </p>
                 </div>
 
-                <blockquote className="font-sans text-xs sm:text-[13px] text-[#4E4542] italic leading-relaxed bg-[#FAF6F0] p-4 rounded-xl border border-[#E8DFD5]">
-                  &ldquo;{currentCase.quote}&rdquo;
-                </blockquote>
+                {/* Suggested Shade Example Badge */}
+                <div className="flex items-center space-x-3 p-3 rounded-xl bg-[#FCF8FA] border border-[#E9DCE6]">
+                  <span
+                    className="w-8 h-8 rounded-full border-2 border-white shadow-xs flex-shrink-0"
+                    style={{ backgroundColor: currentGuideShade.hex }}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#6B5B66] block">
+                      Example Shade Pairing
+                    </span>
+                    <span className="text-xs font-sans font-semibold text-[#261E24]">
+                      Shade {currentGuide.shadeCode} · {currentGuide.shadeName} ({currentGuide.undertone})
+                    </span>
+                  </div>
+                </div>
 
-                {/* Clinical Stat */}
-                <div className="p-3.5 rounded-xl bg-[#EAF2EC] border border-[#d2e3d7] text-xs flex items-center space-x-2.5">
-                  <Check size={16} className="text-[#2F6B43] flex-shrink-0" />
-                  <span className="text-[#2F6B43] font-medium text-[11px]">
-                    {currentCase.stats}
+                {/* Common Challenge & How ZoeNude Helps */}
+                <div className="space-y-3">
+                  <div className="p-4 rounded-xl bg-[#FCF8FA] border border-[#E9DCE6] space-y-1">
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#6B5B66] block">
+                      Common Challenge
+                    </span>
+                    <p className="font-sans text-xs text-[#4E444B] leading-relaxed">
+                      {currentGuide.challenge}
+                    </p>
+                  </div>
+
+                  <div className={`p-4 rounded-xl border space-y-1 ${currentGuideTheme.panel}`}>
+                    <span className={`text-[10px] font-sans font-bold uppercase tracking-wider block ${currentGuideTheme.eyebrow}`}>
+                      How ZoeNude Helps
+                    </span>
+                    <p className="font-sans text-xs text-[#261E24] leading-relaxed">
+                      {currentGuide.howProductHelps}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Formulation Design Highlight */}
+                <div className="p-3.5 rounded-xl bg-[#EDF6F0] border border-[#D4E7DA] text-xs flex items-start space-x-2.5">
+                  <Check size={16} className="text-[#3F6451] flex-shrink-0 mt-0.5" />
+                  <span className="text-[#3F6451] font-medium text-[11px] leading-relaxed">
+                    {currentGuide.keyBenefit}
                   </span>
                 </div>
 
-                {/* Applied Routine Pills */}
+                {/* Suggested ZoeNude Routine */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#6E625D] block">
-                    ATELIER FORMULATION STEPS USED:
+                  <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#6B5B66] block">
+                    SUGGESTED ZOENUDE ROUTINE:
                   </span>
-                  <div className="space-y-1.5">
-                    {currentCase.routine.map((step, idx) => (
-                      <div key={idx} className="flex items-center space-x-2 text-xs font-sans text-[#2B211E]">
-                        <span className="w-4 h-4 rounded-full bg-[#FAF0E6] text-[#85513f] text-[9px] font-bold flex items-center justify-center border border-[#d8a48f]/40">
+                  <ol className="space-y-2">
+                    {currentGuide.routine.map((step, idx) => (
+                      <li key={idx} className="flex items-start space-x-2.5 text-xs font-sans text-[#261E24]">
+                        <span
+                          className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center border flex-shrink-0 mt-0.5 ${currentGuideTheme.stepBadge}`}
+                        >
                           {idx + 1}
                         </span>
-                        <span>{step}</span>
-                      </div>
+                        <span className="leading-relaxed">{step}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ol>
                 </div>
 
-                {/* Quick Add This Wearer's Shade */}
-                <div className="pt-2">
+                {/* Interactive Actions */}
+                <div className="pt-1 space-y-2.5">
                   <button
-                    onClick={() => {
-                      const matched = ALL_SHADES.find((s) => s.code === currentCase.shadeCode) || ALL_SHADES[0];
-                      onAddToCart(selectedFoundation, matched);
-                    }}
-                    className="w-full bg-[#2B211E] hover:bg-[#433430] text-white text-xs font-semibold py-3 rounded tracking-wider uppercase transition-colors flex items-center justify-center space-x-2"
+                    type="button"
+                    onClick={handleAddGuideShade}
+                    className="w-full bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-semibold py-3.5 px-4 rounded-lg tracking-wider uppercase transition-colors flex items-center justify-center space-x-2 shadow-xs"
                   >
-                    <span>Adopt {currentCase.name}&rsquo;s Shade ({currentCase.shadeCode})</span>
-                    <ArrowRight size={13} />
+                    {guideAddedShadeCode === currentGuideShade.code ? (
+                      <>
+                        <Check size={14} className="text-[#F0B8C7]" />
+                        <span>Added Shade {currentGuideShade.code} to Bag</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Add Suggested Shade ({currentGuide.shadeCode}) to Bag</span>
+                        <ArrowRight size={13} />
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleLoadGuideShadeInFinder}
+                    className="w-full bg-white hover:bg-[#FDF4F7] text-[#261E24] border border-[#E9DCE6] text-xs font-semibold py-2.5 px-4 rounded-lg tracking-wider uppercase transition-colors"
+                  >
+                    Load Shade {currentGuide.shadeCode} in Finder
                   </button>
                 </div>
               </div>
@@ -1016,50 +1034,63 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
           </div>
         </section>
 
-        {/* SECTION 6: CLIENT COMMUNITY REVIEWS */}
+        {/* SECTION 6: FORMULATION DESIGN IN PRACTICE */}
         <section className="space-y-8">
-          <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#85513f] block">
-              VERIFIED ATELIER CLIENTS
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#5D4B7A] block">
+              FORMULATION DESIGN · OPEN TESTING
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2B211E]">
-              What Our Community Says
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#261E24]">
+              How ZoeNude Supports Everyday Skin
             </h2>
+            <p className="font-sans text-xs sm:text-sm text-[#4E444B]">
+              Because ZoeNude is still in open formulation development, we focus on clear product mechanics rather than invented customer reviews.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.id}
-                className="bg-white rounded-2xl p-7 border border-[#E8DFD5] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={13} className="fill-[#85513f] text-[#85513f]" />
-                    ))}
-                  </div>
-                  <p className="font-sans text-xs sm:text-[13px] leading-relaxed text-[#4E4542] italic">
-                    {t.quote}
-                  </p>
-                  {t.skinType && (
-                    <span className="inline-block text-[10px] font-sans font-semibold text-[#85513f] bg-[#FAF0E6] px-2 py-0.5 rounded border border-[#d8a48f]/40">
-                      Skin: {t.skinType}
-                    </span>
-                  )}
-                </div>
+            {STUDIO_PRACTICAL_BENEFITS.map((benefit) => {
+              const style = BENEFIT_CARD_STYLES[benefit.accentTheme];
+              return (
+                <div
+                  key={benefit.id}
+                  className={`rounded-2xl p-7 border shadow-xs hover:shadow-md transition-all flex flex-col justify-between ${style.card}`}
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center text-[10px] font-sans font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border ${style.badge}`}
+                      >
+                        {benefit.label}
+                      </span>
+                      <span className={`font-mono text-xs font-bold ${style.accent}`}>
+                        {benefit.number}
+                      </span>
+                    </div>
 
-                <div className="mt-6 pt-4 border-t border-[#F0EEE8] flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-full overflow-hidden border border-[#E8DFD5] flex-shrink-0">
-                    <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
+                    <h3 className="font-serif text-xl text-[#261E24] leading-snug">
+                      {benefit.title}
+                    </h3>
+
+                    <p className="font-sans text-xs sm:text-[13px] leading-relaxed text-[#4E444B]">
+                      {benefit.description}
+                    </p>
                   </div>
-                  <div>
-                    <h4 className="font-serif font-semibold text-xs text-[#2B211E]">{t.name}</h4>
-                    <p className="font-sans text-[11px] text-[#6E625D]">{t.role}</p>
+
+                  <div className="mt-6 pt-4 border-t border-[#E9DCE6]/80 space-y-1">
+                    <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#6B5B66] block">
+                      ZoeNude Focus
+                    </span>
+                    <p className={`font-serif font-semibold text-sm ${style.accent}`}>
+                      {benefit.productFocus}
+                    </p>
+                    <p className="font-sans text-[11px] text-[#6B5B66]">
+                      Best for: {benefit.skinNeed}
+                    </p>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

@@ -1,16 +1,61 @@
 import React, { useState } from 'react';
-import { Check } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Check, Loader2, AlertCircle } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { SHOP_CATEGORIES } from '../utils/navigation';
+import {
+  isValidNewsletterEmail,
+  normalizeNewsletterEmail,
+  NewsletterApiResponse,
+} from '../utils/newsletter';
 
 export const Footer: React.FC = () => {
+  const location = useLocation();
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [website, setWebsite] = useState('');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'subscribed' | 'already_subscribed'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setSubscribed(true);
+    setErrorMessage(null);
+
+    const normalized = normalizeNewsletterEmail(email);
+    if (!isValidNewsletterEmail(normalized)) {
+      setErrorMessage('Please enter a valid email address.');
+      return;
+    }
+
+    setStatus('submitting');
+    try {
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email: normalized,
+          source: `footer:${location.pathname}`,
+          website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as NewsletterApiResponse | null;
+
+      if (!response.ok || !data?.ok) {
+        setStatus('idle');
+        setErrorMessage(
+          data?.error || 'Unable to save your subscription right now. Please try again.'
+        );
+        return;
+      }
+
+      setEmail('');
+      setStatus(data.alreadySubscribed ? 'already_subscribed' : 'subscribed');
+    } catch {
+      setStatus('idle');
+      setErrorMessage('Network error. Please check your connection and try again.');
+    }
   };
 
   return (
@@ -33,30 +78,88 @@ export const Footer: React.FC = () => {
               first allocation to small-batch bio-lipid formulations.
             </p>
 
-            <form onSubmit={handleSubscribe} className="pt-2">
-              {subscribed ? (
-                <div className="p-3.5 bg-[#EAF4EE] rounded-lg border border-[#CBE1D3] flex items-center space-x-2 text-xs text-[#2F6346]">
-                  <Check size={16} />
-                  <span>Welcome to the Circle. Your bespoke atelier invitation is on its way.</span>
+            <form onSubmit={handleSubscribe} noValidate className="pt-2 space-y-2.5">
+              {/* Hidden honeypot field for automated bots */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="circle-website">Website</label>
+                <input
+                  id="circle-website"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
+              {status === 'subscribed' || status === 'already_subscribed' ? (
+                <div
+                  role="status"
+                  className="p-3.5 bg-[#EAF4EE] rounded-lg border border-[#CBE1D3] flex items-start space-x-2.5 text-xs text-[#2F6346]"
+                >
+                  <Check size={16} className="flex-shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="leading-relaxed">
+                      {status === 'already_subscribed'
+                        ? "This email is already on The Circle list—you're all set for updates."
+                        : "You're on The Circle list. We'll share living-skin monographs and open-testing updates as batches open."}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStatus('idle');
+                        setErrorMessage(null);
+                      }}
+                      className="text-[11px] font-semibold underline text-[#2F6346] hover:text-[#1F4731]"
+                    >
+                      Add another email
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    required
-                    aria-label="Email address for newsletter"
-                    className="flex-1 bg-white/95 border border-[#E3D5DF] rounded-lg px-4 py-3 text-xs font-sans placeholder-[#8B7B85] focus:outline-none focus:border-[#8C4B5E]"
-                  />
-                  <button
-                    type="submit"
-                    className="bg-[#3A2B35] hover:bg-[#523C4B] text-white text-xs font-sans font-semibold tracking-wider uppercase px-5 py-3 rounded-lg transition-colors whitespace-nowrap"
-                  >
-                    Subscribe
-                  </button>
-                </div>
+                <>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errorMessage) setErrorMessage(null);
+                      }}
+                      placeholder="Enter your email address"
+                      required
+                      disabled={status === 'submitting'}
+                      aria-label="Email address for newsletter"
+                      aria-invalid={Boolean(errorMessage)}
+                      className="flex-1 bg-white/95 border border-[#E3D5DF] rounded-lg px-4 py-3 text-xs font-sans placeholder-[#8B7B85] focus:outline-none focus:border-[#8C4B5E] disabled:opacity-60"
+                    />
+                    <button
+                      type="submit"
+                      disabled={status === 'submitting'}
+                      className="bg-[#3A2B35] hover:bg-[#523C4B] disabled:opacity-70 text-white text-xs font-sans font-semibold tracking-wider uppercase px-5 py-3 rounded-lg transition-colors whitespace-nowrap inline-flex items-center justify-center space-x-2"
+                    >
+                      {status === 'submitting' ? (
+                        <>
+                          <Loader2 size={14} className="animate-spin" />
+                          <span>Saving</span>
+                        </>
+                      ) : (
+                        <span>Subscribe</span>
+                      )}
+                    </button>
+                  </div>
+
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="flex items-center space-x-1.5 text-xs text-[#9C2F45] font-sans"
+                    >
+                      <AlertCircle size={14} className="flex-shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+                </>
               )}
             </form>
           </div>
@@ -100,7 +203,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <Link to="/studio/transformations" className="hover:text-[#85513f] transition-colors">
-                    Real Skin Transformations
+                    How ZoeNude Helps
                   </Link>
                 </li>
                 <li>

@@ -4,6 +4,7 @@ import type { Request, Response } from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer as createViteServer } from 'vite';
+import { validateNewsletterPayload } from './src/utils/newsletter.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -27,6 +28,12 @@ const ALLOWED_TOPICS = new Set([
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const rateLimitStore = new Map<string, number[]>();
+
+// Local preview store mirroring Cloudflare D1 deduplication during development
+const devNewsletterSubscribers = new Map<
+  string,
+  { email: string; source: string; createdAt: string }
+>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
@@ -288,6 +295,95 @@ async function startServer() {
       res.status(500).json({
         ok: false,
         error: 'An unexpected error occurred while sending your message. Please try again.',
+      });
+    }
+  });
+
+  app.post('/api/newsletter', async (req: Request, res: Response) => {
+    try {
+      const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+      if (isRateLimited(`newsletter:${clientIp}`)) {
+        res.status(429).json({
+          ok: false,
+          error: 'Too many signup attempts recently. Please wait a few minutes and try again.',
+        });
+        return;
+      }
+
+      const validation = validateNewsletterPayload(req.body);
+      if (!validation.ok) {
+        res.status(400).json({ ok: false, error: validation.error });
+        return;
+      }
+
+      if (validation.honeypot) {
+        res.status(200).json({ ok: true, status: 'accepted' });
+        return;
+      }
+
+      const { email, source } = validation;
+      const submittedAt = new Date().toISOString();
+
+      if (devNewsletterSubscribers.has(email)) {
+        res.status(200).json({
+          ok: true,
+          status: 'already_subscribed',
+          alreadySubscribed: true,
+          storage: 'dev_memory',
+        });
+        return;
+      }
+
+      devNewsletterSubscribers.set(email, { email, source, createdAt: submittedAt });
+
+      // Optional non-fatal notification via Cloudflare Email Service when configured
+      const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+      const apiToken = (process.env.CLOUDFLARE_API_TOKEN || '').trim();
+      if (accountId && apiToken && /^[a-zA-Z0-9_-]{16,64}$/.test(accountId)) {
+        const fromEmail = sanitizeHeaderValue(process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM_EMAIL);
+        const toEmail = sanitizeHeaderValue(process.env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL);
+        try {
+          await fetch(
+            `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/email/sending/send`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${apiToken}`,
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              body: JSON.stringify({
+                from: fromEmail,
+                to: toEmail,
+                reply_to: email,
+                subject: `[ZOE Circle] New subscriber: ${sanitizeHeaderValue(email)}`,
+                text: `New Circle Newsletter Subscriber\nEmail: ${email}\nSource: ${source}\nSubscribed At: ${submittedAt}`,
+                html: `<p><strong>New Join The Circle Subscriber</strong></p><p>Email: ${escapeHtml(email)}<br/>Source: ${escapeHtml(source)}<br/>Timestamp: ${escapeHtml(submittedAt)}</p>`,
+              }),
+            }
+          );
+        } catch (emailErr) {
+          console.error(
+            '[newsletter] Non-fatal notification error:',
+            emailErr instanceof Error ? emailErr.message : 'Unknown error'
+          );
+        }
+      }
+
+      res.status(200).json({
+        ok: true,
+        status: 'subscribed',
+        alreadySubscribed: false,
+        storage: 'dev_memory',
+      });
+    } catch (error) {
+      console.error(
+        '[newsletter] Unexpected error:',
+        error instanceof Error ? error.message : 'Unknown error'
+      );
+      res.status(500).json({
+        ok: false,
+        error: 'Unable to save your subscription right now. Please try again shortly.',
       });
     }
   });

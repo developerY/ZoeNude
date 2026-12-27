@@ -1,6 +1,18 @@
+import { validateNewsletterPayload } from './src/utils/newsletter.ts';
+
 const FROM_EMAIL = 'contact@zoenude.com';
 const TO_EMAIL = 'developer@ylabz.com';
 const MAX_BODY_BYTES = 16 * 1024;
+const MAX_NEWSLETTER_BODY_BYTES = 4 * 1024;
+
+const NEWSLETTER_SCHEMA_SQL = `
+  CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    source TEXT NOT NULL DEFAULT 'footer',
+    created_at TEXT NOT NULL
+  )
+`;
 
 const ALLOWED_TOPICS = new Set([
   'Client Concierge',
@@ -29,12 +41,28 @@ interface SendEmailBinding {
   send(message: EmailSendMessage): Promise<EmailSendResult | void>;
 }
 
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  run(): Promise<{
+    success?: boolean;
+    meta?: {
+      changes?: number;
+      last_row_id?: number;
+    };
+  }>;
+}
+
+interface D1DatabaseBinding {
+  prepare(query: string): D1PreparedStatement;
+}
+
 interface AssetsBinding {
   fetch(request: Request): Promise<Response>;
 }
 
 interface WorkerEnv {
   EMAIL?: SendEmailBinding;
+  DB?: D1DatabaseBinding;
   ASSETS?: AssetsBinding;
 }
 
@@ -248,6 +276,173 @@ async function handleContactPost(request: Request, env: WorkerEnv): Promise<Resp
   }
 }
 
+async function sendNewsletterNotificationEmail(
+  env: WorkerEnv,
+  email: string,
+  source: string,
+  submittedAt: string,
+  storageLabel: string
+): Promise<void> {
+  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') {
+    return;
+  }
+
+  const textLines = [
+    'New Circle Newsletter Subscriber — ZOE · Nude Cosmetics',
+    '======================================================',
+    `Email: ${email}`,
+    `Source: ${source}`,
+    `Storage: ${storageLabel}`,
+    `Subscribed At: ${submittedAt}`,
+  ];
+
+  const htmlBody = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px;background-color:#FCF8FA;color:#261E24;font-family:Georgia,serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #E9DCE6;border-radius:12px;overflow:hidden;">
+      <tr>
+        <td style="padding:22px 26px;background:#FDF1F5;border-bottom:1px solid #E9DCE6;">
+          <div style="font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8C4B5E;font-weight:600;">ZOE · NUDE COSMETICS</div>
+          <h1 style="margin:8px 0 0;font-size:20px;font-weight:normal;color:#261E24;">New &ldquo;Join The Circle&rdquo; Subscriber</h1>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:22px 26px;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#4E444B;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="6" style="border-collapse:collapse;">
+            <tr><td style="width:120px;color:#8C4B5E;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Email</td><td style="color:#261E24;font-weight:600;">${escapeHtml(email)}</td></tr>
+            <tr><td style="color:#8C4B5E;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Source</td><td style="color:#261E24;">${escapeHtml(source)}</td></tr>
+            <tr><td style="color:#8C4B5E;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Stored In</td><td style="color:#261E24;">${escapeHtml(storageLabel)}</td></tr>
+            <tr><td style="color:#8C4B5E;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Timestamp</td><td style="color:#261E24;">${escapeHtml(submittedAt)}</td></tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+
+  await env.EMAIL.send({
+    from: FROM_EMAIL,
+    to: TO_EMAIL,
+    replyTo: email,
+    subject: `[ZOE Circle] New subscriber: ${sanitizeHeaderValue(email)}`,
+    text: textLines.join('\n'),
+    html: htmlBody,
+  });
+}
+
+async function handleNewsletterPost(request: Request, env: WorkerEnv): Promise<Response> {
+  try {
+    const contentLengthHeader = request.headers.get('content-length');
+    if (contentLengthHeader) {
+      const declaredLength = Number(contentLengthHeader);
+      if (Number.isFinite(declaredLength) && declaredLength > MAX_NEWSLETTER_BODY_BYTES) {
+        return jsonResponse({ ok: false, error: 'Request payload is too large.' }, 413);
+      }
+    }
+
+    const rawText = await request.text();
+    if (new TextEncoder().encode(rawText).byteLength > MAX_NEWSLETTER_BODY_BYTES) {
+      return jsonResponse({ ok: false, error: 'Request payload is too large.' }, 413);
+    }
+
+    let parsedBody: unknown;
+    try {
+      parsedBody = JSON.parse(rawText);
+    } catch {
+      return jsonResponse({ ok: false, error: 'Invalid JSON body.' }, 400);
+    }
+
+    const validation = validateNewsletterPayload(parsedBody);
+    if (!validation.ok) {
+      return jsonResponse({ ok: false, error: validation.error }, 400);
+    }
+
+    if (validation.honeypot) {
+      return jsonResponse({ ok: true, status: 'accepted' }, 200);
+    }
+
+    const { email, source } = validation;
+    const submittedAt = new Date().toISOString();
+
+    // Primary path: Cloudflare D1 persistent storage
+    if (env.DB && typeof env.DB.prepare === 'function') {
+      await env.DB.prepare(NEWSLETTER_SCHEMA_SQL).run();
+
+      const insertResult = await env.DB.prepare(
+        'INSERT OR IGNORE INTO newsletter_subscribers (email, source, created_at) VALUES (?, ?, ?)'
+      )
+        .bind(email, source, submittedAt)
+        .run();
+
+      const changes = insertResult?.meta?.changes ?? 0;
+      const isNew = changes > 0;
+
+      // Best-effort notification to verified inbox for brand-new subscribers only
+      if (isNew && env.EMAIL && typeof env.EMAIL.send === 'function') {
+        try {
+          await sendNewsletterNotificationEmail(
+            env,
+            email,
+            source,
+            submittedAt,
+            'Cloudflare D1 (newsletter_subscribers)'
+          );
+        } catch (emailErr) {
+          console.error(
+            '[worker/newsletter] Non-fatal notification email error:',
+            emailErr instanceof Error ? emailErr.message : String(emailErr)
+          );
+        }
+      }
+
+      return jsonResponse({
+        ok: true,
+        status: isNew ? 'subscribed' : 'already_subscribed',
+        alreadySubscribed: !isNew,
+        storage: 'd1',
+      });
+    }
+
+    // Graceful fallback before D1 binding is attached in Cloudflare Dashboard
+    if (env.EMAIL && typeof env.EMAIL.send === 'function') {
+      await sendNewsletterNotificationEmail(
+        env,
+        email,
+        source,
+        submittedAt,
+        'Email Notification (bind Cloudflare D1 as DB to store rows)'
+      );
+      return jsonResponse({
+        ok: true,
+        status: 'subscribed',
+        alreadySubscribed: false,
+        storage: 'email_fallback',
+      });
+    }
+
+    return jsonResponse(
+      {
+        ok: false,
+        code: 'NEWSLETTER_BINDING_MISSING',
+        error: 'Cloudflare D1 binding (DB) is not configured on this Worker yet.',
+      },
+      503
+    );
+  } catch (error) {
+    console.error(
+      '[worker/newsletter] Unexpected error:',
+      error instanceof Error ? error.message : String(error)
+    );
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'Unable to save your subscription right now. Please try again shortly.',
+      },
+      502
+    );
+  }
+}
+
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
@@ -255,6 +450,17 @@ export default {
     if (url.pathname === '/api/contact') {
       if (request.method === 'POST') {
         return handleContactPost(request, env);
+      }
+      return jsonResponse(
+        { ok: false, error: 'Method not allowed.' },
+        405,
+        { Allow: 'POST' }
+      );
+    }
+
+    if (url.pathname === '/api/newsletter') {
+      if (request.method === 'POST') {
+        return handleNewsletterPost(request, env);
       }
       return jsonResponse(
         { ok: false, error: 'Method not allowed.' },

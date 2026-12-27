@@ -8,6 +8,13 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zoe-nude-newsletter",
+      "database_id": "c6bd55dc-c888-4b60-8f9e-0d1e1fae5fa2"
+    }
+  ],
   "send_email": [
     {
       "name": "EMAIL",

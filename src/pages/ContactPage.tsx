@@ -137,7 +137,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 animate-fadeIn">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 animate-fadeIn">
       <SectionSubNav
         ariaLabel="House & Labs navigation"
         breadcrumbs={[
@@ -148,22 +148,22 @@ export const ContactPage: React.FC = () => {
         items={HOUSE_SUB_NAV}
       />
       {/* Editorial Header */}
-      <section className="bg-[#FAF6F0] border-b border-[#EADED5] py-16 sm:py-20">
+      <section className="bg-gradient-to-b from-[#EFF5FB] via-[#FAF2F7] to-[#FCF8FA] border-b border-[#E9DCE6] py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-sans text-[#85513f]">
-              <Link to="/about" className="hover:text-[#2B211E] transition-colors">
+            <div className="flex items-center gap-2 text-xs font-sans text-[#3E5A75]">
+              <Link to="/about" className="hover:text-[#261E24] transition-colors">
                 About
               </Link>
-              <span aria-hidden="true" className="text-[#A69A95]">/</span>
-              <span className="text-[#2B211E] font-medium">Contact the Atelier</span>
+              <span aria-hidden="true" className="text-[#A89AA4]">/</span>
+              <span className="text-[#261E24] font-medium">Contact the Atelier</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] text-[#2B211E] font-normal leading-[1.1] text-balance">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] text-[#261E24] font-normal leading-[1.1] text-balance">
               Speak Directly With Our California Laboratories.
             </h1>
 
-            <p className="font-sans text-sm sm:text-base text-[#4E4542] leading-relaxed font-light max-w-2xl">
+            <p className="font-sans text-sm sm:text-base text-[#4E444B] leading-relaxed font-light max-w-2xl">
               Whether you need a private shade consultation, have a question about our biomimetic formulations, or are inquiring about press and distribution partnerships, your note goes straight to our team.
             </p>
           </div>
@@ -359,10 +359,10 @@ export const ContactPage: React.FC = () => {
                             type="button"
                             onClick={() => handleTopicSelect(topic)}
                             aria-pressed={isSelected}
-                            className={`px-3.5 py-2 text-xs font-sans rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                             className={`px-3.5 py-2 text-xs font-sans rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#2B211E] text-white border-[#2B211E] font-medium'
-                                : 'bg-[#FAF6F0] text-[#4E4542] border-[#EADED5] hover:border-[#85513f] hover:text-[#2B211E]'
+                                ? 'bg-[#3A2B35] text-[#FDF7FA] border-[#3A2B35] font-medium'
+                                : 'bg-[#FAF3F7] text-[#4E444B] border-[#E9DCE6] hover:border-[#C98DA0] hover:text-[#261E24]'
                             }`}
                           >
                             {topic}
@@ -391,16 +391,16 @@ export const ContactPage: React.FC = () => {
                         value={form.name}
                         onChange={handleChange}
                         placeholder="Elena Vance"
-                        className="w-full bg-[#FCF9F3] border border-[#E2D6CB] rounded-lg px-4 py-3 text-sm font-sans text-[#2B211E] placeholder-[#948882] focus:outline-none focus:border-[#2B211E] focus:bg-white transition-colors"
+                        className="w-full bg-[#FCF8FA] border border-[#E7DAE2] rounded-lg px-4 py-3 text-sm font-sans text-[#261E24] placeholder-[#9B8B95] focus:outline-none focus:border-[#3A2B35] focus:bg-white transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-sans font-medium text-[#2B211E]"
+                        className="block text-xs font-sans font-medium text-[#261E24]"
                       >
-                        Email Address <span className="text-[#85513f]">*</span>
+                        Email Address <span className="text-[#8C4B5E]">*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -412,7 +412,7 @@ export const ContactPage: React.FC = () => {
                         value={form.email}
                         onChange={handleChange}
                         placeholder="you@example.com"
-                        className="w-full bg-[#FCF9F3] border border-[#E2D6CB] rounded-lg px-4 py-3 text-sm font-sans text-[#2B211E] placeholder-[#948882] focus:outline-none focus:border-[#2B211E] focus:bg-white transition-colors"
+                        className="w-full bg-[#FCF8FA] border border-[#E7DAE2] rounded-lg px-4 py-3 text-sm font-sans text-[#261E24] placeholder-[#9B8B95] focus:outline-none focus:border-[#3A2B35] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -422,9 +422,9 @@ export const ContactPage: React.FC = () => {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-subject"
-                        className="block text-xs font-sans font-medium text-[#2B211E]"
+                        className="block text-xs font-sans font-medium text-[#261E24]"
                       >
-                        Subject <span className="text-[#85513f]">*</span>
+                        Subject <span className="text-[#8C4B5E]">*</span>
                       </label>
                       <input
                         id="contact-subject"
@@ -435,14 +435,14 @@ export const ContactPage: React.FC = () => {
                         value={form.subject}
                         onChange={handleChange}
                         placeholder="Shade guidance for warm olive undertone"
-                        className="w-full bg-[#FCF9F3] border border-[#E2D6CB] rounded-lg px-4 py-3 text-sm font-sans text-[#2B211E] placeholder-[#948882] focus:outline-none focus:border-[#2B211E] focus:bg-white transition-colors"
+                        className="w-full bg-[#FCF8FA] border border-[#E7DAE2] rounded-lg px-4 py-3 text-sm font-sans text-[#261E24] placeholder-[#9B8B95] focus:outline-none focus:border-[#3A2B35] focus:bg-white transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-company"
-                        className="block text-xs font-sans font-medium text-[#2B211E]"
+                        className="block text-xs font-sans font-medium text-[#261E24]"
                       >
                         Organization <span className="text-[#807571] font-normal">(Optional)</span>
                       </label>
@@ -455,7 +455,7 @@ export const ContactPage: React.FC = () => {
                         value={form.company}
                         onChange={handleChange}
                         placeholder="Publication, studio, or retailer"
-                        className="w-full bg-[#FCF9F3] border border-[#E2D6CB] rounded-lg px-4 py-3 text-sm font-sans text-[#2B211E] placeholder-[#948882] focus:outline-none focus:border-[#2B211E] focus:bg-white transition-colors"
+                        className="w-full bg-[#FCF8FA] border border-[#E7DAE2] rounded-lg px-4 py-3 text-sm font-sans text-[#261E24] placeholder-[#9B8B95] focus:outline-none focus:border-[#3A2B35] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -496,7 +496,7 @@ export const ContactPage: React.FC = () => {
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Share details about your skin undertone, order, editorial request, or partnership inquiry..."
-                      className="w-full bg-[#FCF9F3] border border-[#E2D6CB] rounded-lg px-4 py-3 text-sm font-sans text-[#2B211E] placeholder-[#948882] focus:outline-none focus:border-[#2B211E] focus:bg-white transition-colors resize-y min-h-[140px]"
+                      className="w-full bg-[#FCF8FA] border border-[#E7DAE2] rounded-lg px-4 py-3 text-sm font-sans text-[#261E24] placeholder-[#9B8B95] focus:outline-none focus:border-[#3A2B35] focus:bg-white transition-colors resize-y min-h-[140px]"
                     />
                   </div>
 
@@ -504,7 +504,7 @@ export const ContactPage: React.FC = () => {
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="p-4 rounded-xl bg-[#FDF2F0] border border-[#E8C5BE] flex items-start gap-3 text-xs sm:text-sm font-sans text-[#7D2E22]"
+                      className="p-4 rounded-xl bg-[#FDF2F4] border border-[#E8C5CE] flex items-start gap-3 text-xs sm:text-sm font-sans text-[#7D2E42]"
                     >
                       <AlertCircle size={17} className="shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{errorMessage}</span>
@@ -513,14 +513,14 @@ export const ContactPage: React.FC = () => {
 
                   {/* Submit Action */}
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <p className="text-xs font-sans text-[#6E625D] font-light">
+                    <p className="text-xs font-sans text-[#6B5B66] font-light">
                       Protected by server-side validation and Cloudflare Email Service.
                     </p>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="bg-[#2B211E] hover:bg-[#433430] disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-sans font-semibold tracking-[0.14em] uppercase px-7 py-3.5 rounded-lg transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="bg-[#3A2B35] hover:bg-[#523C4B] disabled:opacity-60 disabled:cursor-not-allowed text-[#FDF7FA] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-7 py-3.5 rounded-lg transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

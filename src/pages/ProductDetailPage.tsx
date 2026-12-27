@@ -82,7 +82,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   };
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 text-[#2B211E]">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 text-[#261E24]">
       <SectionSubNav
         ariaLabel="Shop categories"
         breadcrumbs={[
@@ -98,19 +98,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       <div
         role="status"
         aria-label="Open testing and formulation development notice"
-        className="bg-[#F5E8DC] border-b border-[#DFCBB8]"
+        className="bg-gradient-to-r from-[#F4EEFA] via-[#FDF1F5] to-[#FEF4EC] border-b border-[#E8D5E0]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div className="flex items-start sm:items-center gap-2.5 text-xs font-sans text-[#2B211E]">
-            <FlaskConical size={15} aria-hidden="true" className="text-[#85513f] shrink-0 mt-0.5 sm:mt-0" />
+          <div className="flex items-start sm:items-center gap-2.5 text-xs font-sans text-[#261E24]">
+            <FlaskConical size={15} aria-hidden="true" className="text-[#8C4B5E] shrink-0 mt-0.5 sm:mt-0" />
             <span>
-              <strong className="font-semibold text-[#85513f]">Formulation Phase · Open Testing:</strong>{' '}
+              <strong className="font-semibold text-[#8C4B5E]">Formulation Phase · Open Testing:</strong>{' '}
               This ZoeNude formulation is in open testing and active laboratory development prior to general release.
             </span>
           </div>
           <Link
             to="/about/contact"
-            className="text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] inline-flex items-center gap-1 whitespace-nowrap shrink-0 underline underline-offset-4 decoration-[#C8B29F]"
+            className="text-xs font-sans font-semibold text-[#261E24] hover:text-[#8C4B5E] inline-flex items-center gap-1 whitespace-nowrap shrink-0 underline underline-offset-4 decoration-[#D4B4C2]"
           >
             <span>Tester Inquiries</span>
             <ArrowRight size={12} />
@@ -123,7 +123,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left: Product Gallery */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="aspect-[4/4] sm:aspect-[16/14] rounded-2xl overflow-hidden bg-[#F2EAE0] border border-[#E6DACF]">
+            <div className="aspect-[4/4] sm:aspect-[16/14] rounded-2xl overflow-hidden bg-gradient-to-br from-[#FAF2F6] via-[#FCF8FA] to-[#F1F8F3] border border-[#E9DCE6]">
               <img
                 src={product.image}
                 alt={product.title}
@@ -231,7 +231,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         aria-pressed={isSelected}
                         className={`w-9 h-9 rounded-full transition-all border ${
                           isSelected
-                            ? 'ring-2 ring-[#2B211E] ring-offset-2 ring-offset-[#FCF9F3] border-[#2B211E] scale-105'
+                            ? 'ring-2 ring-[#3A2B35] ring-offset-2 ring-offset-[#FCF8FA] border-[#3A2B35] scale-105'
                             : 'border-black/15 hover:scale-105'
                         }`}
                         style={{ backgroundColor: shade.hex }}
@@ -240,7 +240,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   })}
                 </div>
 
-                <p className="text-xs font-sans text-[#6E625D] leading-relaxed">
+                <p className="text-xs font-sans text-[#6B5B66] leading-relaxed">
                   {activeShade.description}
                 </p>
               </div>
@@ -253,8 +253,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 onClick={handleAddToBag}
                 className={`w-full py-4 px-6 rounded-xl text-xs font-sans font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-2.5 ${
                   added
-                    ? 'bg-[#2F6B43] text-white'
-                    : 'bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3]'
+                    ? 'bg-[#3F6451] text-white'
+                    : 'bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA]'
                 }`}
               >
                 {added ? <Check size={15} /> : <ShoppingBag size={15} />}
@@ -349,8 +349,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </div>
 
             {relatedCodex.length > 0 && (
-              <div className="bg-[#FAF4EC] border border-[#E8DDD2] rounded-2xl p-5 sm:p-6 space-y-3">
-                <div className="text-[11px] font-sans font-semibold tracking-[0.14em] uppercase text-[#55715E]">
+              <div className="bg-[#EFF7F2] border border-[#D5E6DA] rounded-2xl p-5 sm:p-6 space-y-3">
+                <div className="text-[11px] font-sans font-semibold tracking-[0.14em] uppercase text-[#3F6451]">
                   Verified INCI Codex Dossiers for This Formula
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -358,7 +358,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     <Link
                       key={entry.id}
                       to={`/editorial/codex?ingredient=${encodeURIComponent(entry.id)}`}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#E2D6CA] hover:border-[#55715E] text-xs font-sans font-medium text-[#2B211E] hover:text-[#55715E] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#D5E6DA] hover:border-[#3F6451] text-xs font-sans font-medium text-[#261E24] hover:text-[#3F6451] transition-colors"
                     >
                       <span>{entry.commonName}</span>
                       <ArrowRight size={12} />

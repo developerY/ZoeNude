@@ -316,29 +316,29 @@ export const TechPackagingEngineeringPage: React.FC = () => {
   const currentMfg = mfgStages[selectedMfgStage];
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 animate-fadeIn">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 animate-fadeIn">
       <TechSubNav active="packaging-engineering" />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#F7F5EE] via-[#FAF7F1] to-[#F3F5EC] py-16 sm:py-20 border-b border-[#EADED5]">
+      <section className="bg-gradient-to-br from-[#EDF6F0] via-[#F4FAF6] to-[#EFF5FB] py-16 sm:py-20 border-b border-[#D5E6DA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-6">
             <Link
               to="/about/tech/packaging"
-              className="inline-flex items-center space-x-2 text-xs font-sans font-medium text-[#55715E] hover:text-[#2B211E] transition-colors"
+              className="inline-flex items-center space-x-2 text-xs font-sans font-medium text-[#3F6451] hover:text-[#261E24] transition-colors"
             >
               <ArrowLeft size={14} />
               <span>Back to Packaging Innovation Overview</span>
             </Link>
 
             <div className="space-y-2">
-              <span className="text-[11px] font-sans font-semibold tracking-[0.2em] text-[#55715E] uppercase block">
+              <span className="text-[11px] font-sans font-semibold tracking-[0.2em] text-[#3F6451] uppercase block">
                 Zoe · Nude Cosmetics · Materials &amp; Manufacturing Monograph
               </span>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B211E] font-normal leading-[1.08] text-balance">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#261E24] font-normal leading-[1.08] text-balance">
                 Engineering Biocompostable &amp; Reusable Cosmetic Packaging
               </h1>
-              <p className="font-serif italic text-lg sm:text-xl text-[#85513f]">
+              <p className="font-serif italic text-lg sm:text-xl text-[#8C4B5E]">
                 Resolving the Reusability–Compostability Paradox via Split-Lifecycle Architecture
               </p>
             </div>

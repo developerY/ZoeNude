@@ -9,7 +9,7 @@ export const TransformationsPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 animate-fadeIn">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 animate-fadeIn">
       <SectionSubNav
         ariaLabel="Complexion Studio pages"
         breadcrumbs={[
@@ -20,22 +20,22 @@ export const TransformationsPage: React.FC = () => {
         items={STUDIO_SUB_NAV}
       />
       {/* Page Banner */}
-      <section className="bg-[#FAF6F0] py-14 sm:py-20 border-b border-[#E8DFD5]">
+      <section className="bg-gradient-to-b from-[#F4EEFA] via-[#FDF1F5] to-[#FCF8FA] py-14 sm:py-20 border-b border-[#E9DCE6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <div className="inline-flex items-center space-x-2 text-[10px] font-sans font-semibold tracking-[0.2em] text-[#85513f] uppercase">
+          <div className="inline-flex items-center space-x-2 text-[10px] font-sans font-semibold tracking-[0.2em] text-[#5D4B7A] uppercase">
             <Sparkles size={14} />
             <span>AUTHENTIC TRANSFORMATIONS</span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B211E] font-normal">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#261E24] font-normal">
             Still You. In Every Light.
           </h1>
-          <p className="font-sans text-xs sm:text-sm text-[#4E4542] max-w-xl mx-auto leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#4E444B] max-w-xl mx-auto leading-relaxed">
             Real stories from clients who replaced heavy silicone masking with breathable biomimetic living skin harmony.
           </p>
           <div className="pt-3">
             <Link
               to="/studio"
-              className="inline-flex items-center space-x-2 text-xs font-semibold text-[#85513f] hover:text-[#2B211E] bg-[#FAF0E6] px-4 py-2 rounded-lg border border-[#d8a48f]/40 transition-colors"
+              className="inline-flex items-center space-x-2 text-xs font-semibold text-[#8C4B5E] hover:text-[#261E24] bg-white/90 px-4 py-2 rounded-lg border border-[#E8D5E0] transition-colors"
             >
               <span>Explore Interactive Before/After Studio &amp; Shade Finder</span>
               <ArrowRight size={13} />
@@ -110,11 +110,11 @@ export const TransformationsPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-6 rounded-2xl bg-[#FCF9F3] border border-[#E8DFD5] space-y-4">
+            <div className="p-6 rounded-2xl bg-[#FDF4F6] border border-[#EED8E1] space-y-4">
               <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#93000a] block">
                 Standard Polymer Foundation
               </span>
-              <ul className="space-y-3 text-xs font-sans text-[#4E4542]">
+              <ul className="space-y-3 text-xs font-sans text-[#4E444B]">
                 <li className="flex items-start space-x-2">
                   <span className="text-[#93000a] font-bold">✕</span>
                   <span><strong>Titanium dioxide opacity:</strong> creates a flat, chalky mask that hides bone structure and smiles.</span>
@@ -130,21 +130,21 @@ export const TransformationsPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#FAF6F0] border border-[#85513f] space-y-4">
-              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#2F6B43] block">
+            <div className="p-6 rounded-2xl bg-[#EFF7F2] border border-[#3F6451] space-y-4">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#3F6451] block">
                 ZOE Biomimetic Formula (Nude Cosmetics)
               </span>
-              <ul className="space-y-3 text-xs font-sans text-[#2B211E]">
+              <ul className="space-y-3 text-xs font-sans text-[#261E24]">
                 <li className="flex items-start space-x-2">
-                  <Check size={16} className="text-[#2F6B43] flex-shrink-0 mt-0.5" />
+                  <Check size={16} className="text-[#3F6451] flex-shrink-0 mt-0.5" />
                   <span><strong>Bio-identical squalane:</strong> dissolves onto contact, fusing with the living lipid mantle with zero white cast.</span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <Check size={16} className="text-[#2F6B43] flex-shrink-0 mt-0.5" />
+                  <Check size={16} className="text-[#3F6451] flex-shrink-0 mt-0.5" />
                   <span><strong>Tri-ceramide complex:</strong> reinforces epidermal moisture retention over 16 continuous hours.</span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <Check size={16} className="text-[#2F6B43] flex-shrink-0 mt-0.5" />
+                  <Check size={16} className="text-[#3F6451] flex-shrink-0 mt-0.5" />
                   <span><strong>Micro-ground mineral oxides:</strong> let authentic freckles, expressions, and living skin luminescence breathe.</span>
                 </li>
               </ul>
@@ -154,7 +154,7 @@ export const TransformationsPage: React.FC = () => {
           <div className="text-center pt-4">
             <Link
               to="/shade-finder"
-              className="bg-[#2B211E] hover:bg-[#433430] text-white text-xs font-semibold px-8 py-3.5 rounded tracking-wider uppercase transition-colors inline-flex items-center space-x-2"
+              className="bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-semibold px-8 py-3.5 rounded-lg tracking-wider uppercase transition-colors inline-flex items-center space-x-2"
             >
               <span>Find Your Living Match</span>
               <ArrowRight size={14} />

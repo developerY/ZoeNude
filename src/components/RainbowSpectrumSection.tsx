@@ -135,35 +135,35 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
   const activeShade = ALL_SHADES[selectedShadeIndex] || ALL_SHADES[4];
 
   return (
-    <section className="bg-gradient-to-b from-[#FCF9F3] via-[#FAF6F0] to-[#FCF9F3] py-20 border-b border-[#E8DFD5] relative overflow-hidden">
-      {/* Subtle chromatic background ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-[#E27D86]/10 via-[#E9B858]/10 via-[#689775]/10 to-[#8F79B2]/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="bg-gradient-to-b from-[#F7F2FB] via-[#FCF9FD] to-[#F1F8F3] py-20 border-b border-[#E6D9E7] relative overflow-hidden">
+      {/* Subtle soft-pastel prismatic ambient glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[740px] h-[360px] bg-gradient-to-r from-[#F0B7C9]/20 via-[#F5D1B0]/18 via-[#B6DBC4]/20 to-[#C6B5E2]/22 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center space-x-2 text-[10px] font-sans font-bold tracking-[0.22em] uppercase text-[#85513f]">
+          <div className="inline-flex items-center space-x-2 text-[10px] font-sans font-bold tracking-[0.22em] uppercase text-[#6D4E7E]">
             <span>ZOENUDE · CHROMATIC SPECTRUM</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#2B211E] font-normal leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl text-[#261E24] font-normal leading-tight">
             The Rainbow of Living Skin & Botanicals
           </h2>
 
-          <p className="font-sans text-xs sm:text-sm text-[#5C504A] leading-relaxed max-w-2xl mx-auto">
+          <p className="font-sans text-xs sm:text-sm text-[#564A52] leading-relaxed max-w-2xl mx-auto">
             Living skin is never a monochrome beige. It is a biological prism pulsing with vascular rose, solar amber, olive balancing greens, and rich earthen depth. Explore the full chromatic spectrum engineered by ZoeNude.
           </p>
 
           {/* Tab Switcher: Botanical Rainbow vs 24 Nude Depths */}
           <div className="pt-4 flex items-center justify-center">
-            <div className="bg-white p-1 rounded-full border border-[#E8DFD5] shadow-xs inline-flex">
+            <div className="bg-white/95 p-1 rounded-full border border-[#E5D7E6] shadow-xs inline-flex">
               <button
                 type="button"
                 onClick={() => setActiveTab('botanical')}
                 className={`px-5 py-2 rounded-full text-xs font-sans font-semibold tracking-wider uppercase transition-all ${
                   activeTab === 'botanical'
-                    ? 'bg-[#2B211E] text-white shadow-xs'
-                    : 'text-[#6E625D] hover:text-[#2B211E]'
+                    ? 'bg-[#3A2B35] text-white shadow-xs'
+                    : 'text-[#6B5B66] hover:text-[#261E24]'
                 }`}
               >
                 Chromatic Botanical Rainbow
@@ -173,8 +173,8 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
                 onClick={() => setActiveTab('shades')}
                 className={`px-5 py-2 rounded-full text-xs font-sans font-semibold tracking-wider uppercase transition-all ${
                   activeTab === 'shades'
-                    ? 'bg-[#2B211E] text-white shadow-xs'
-                    : 'text-[#6E625D] hover:text-[#2B211E]'
+                    ? 'bg-[#3A2B35] text-white shadow-xs'
+                    : 'text-[#6B5B66] hover:text-[#261E24]'
                 }`}
               >
                 24 Biomimetic Skin Depths
@@ -230,7 +230,7 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
             </div>
 
             {/* Active Hue Spotlight Card */}
-            <div className="bg-white rounded-3xl border border-[#E8DFD5] p-6 sm:p-10 shadow-sm">
+            <div className="bg-white/95 rounded-3xl border border-[#E7DAE6] p-6 sm:p-10 shadow-sm">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Left: Swatch Large Visual & Botanical Story */}
                 <div className="lg:col-span-7 space-y-4">
@@ -239,50 +239,50 @@ export const RainbowSpectrumSection: React.FC<RainbowSpectrumSectionProps> = ({
                       className="w-4 h-4 rounded-full shadow-xs border border-black/10"
                       style={{ backgroundColor: selectedHue.hex }}
                     />
-                    <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#85513f]">
+                    <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#8C4B5E]">
                       {selectedHue.frenchName} · {selectedHue.category}
                     </span>
-                    <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#FAF0E6] text-[#85513f] font-semibold">
+                    <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#F8ECF2] text-[#7D4457] font-semibold">
                       {selectedHue.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-3xl sm:text-4xl text-[#2B211E]">
+                  <h3 className="font-serif text-3xl sm:text-4xl text-[#261E24]">
                     {selectedHue.name}
                   </h3>
 
-                  <p className="font-sans text-xs sm:text-sm text-[#4E4542] leading-relaxed">
+                  <p className="font-sans text-xs sm:text-sm text-[#4E444B] leading-relaxed">
                     {selectedHue.description}
                   </p>
 
-                  <div className="p-4 bg-[#FAF6F0] rounded-2xl border border-[#E8DFD5] space-y-2">
-                    <div className="flex items-center space-x-2 text-[10px] font-sans font-bold uppercase tracking-wider text-[#85513f]">
+                  <div className="p-4 bg-[#FAF3F7] rounded-2xl border border-[#EEDCE5] space-y-2">
+                    <div className="flex items-center space-x-2 text-[10px] font-sans font-bold uppercase tracking-wider text-[#8C4B5E]">
                       <Sparkles size={13} />
                       <span>Biological Second-Skin Function:</span>
                     </div>
-                    <p className="font-sans text-xs text-[#2B211E] leading-relaxed">
+                    <p className="font-sans text-xs text-[#261E24] leading-relaxed">
                       {selectedHue.biologicalRole}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-4 text-xs font-sans text-[#6E625D] pt-2">
+                  <div className="flex flex-wrap gap-4 text-xs font-sans text-[#6B5B66] pt-2">
                     <span className="flex items-center space-x-1.5">
-                      <Droplets size={13} className="text-[#85513f]" />
+                      <Droplets size={13} className="text-[#8C4B5E]" />
                       <span>Bio-Lipid Soluble (Zero Flaking)</span>
                     </span>
                     <span className="flex items-center space-x-1.5">
-                      <Sun size={13} className="text-[#85513f]" />
+                      <Sun size={13} className="text-[#8E5240]" />
                       <span>Natural Daylight Calibrated</span>
                     </span>
                     <span className="flex items-center space-x-1.5">
-                      <ShieldCheck size={13} className="text-[#85513f]" />
+                      <ShieldCheck size={13} className="text-[#3F6451]" />
                       <span>Non-Comedogenic Grade 0</span>
                     </span>
                   </div>
                 </div>
 
                 {/* Right: Formulation Showcase Card */}
-                <div className="lg:col-span-5 bg-[#FAF6F0] rounded-2xl p-6 border border-[#E8DFD5] flex flex-col justify-between space-y-4">
+                <div className="lg:col-span-5 bg-gradient-to-br from-[#FBF4F7] via-[#F9F5FC] to-[#F2F8F4] rounded-2xl p-6 border border-[#E7DAE6] flex flex-col justify-between space-y-4">
                   <div className="flex space-x-4">
                     <img
                       src={activeProduct.image}

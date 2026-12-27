@@ -97,7 +97,7 @@ export const EditorialArticlesPage: React.FC = () => {
   });
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen text-[#2B211E]">
+    <div className="bg-[#FCF8FA] min-h-screen text-[#261E24]">
       <SectionSubNav
         ariaLabel="Editorial sections"
         breadcrumbs={[
@@ -109,12 +109,12 @@ export const EditorialArticlesPage: React.FC = () => {
       />
 
       {/* Archival Masthead */}
-      <section className="border-b border-[#E8DDD2] bg-gradient-to-b from-[#FAF3EA] to-[#FCF9F3]">
+      <section className="border-b border-[#E5D8EA] bg-gradient-to-br from-[#F4EEFA] via-[#FAF5FC] to-[#FCF8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-7 sm:pt-10 sm:pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-8 space-y-2.5">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-[#6E625D]">
-                <span className="font-semibold tracking-[0.18em] uppercase text-[#85513f] text-[11px]">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-[#6B5B66]">
+                <span className="font-semibold tracking-[0.18em] uppercase text-[#5D4B7A] text-[11px]">
                   The ZOE Editorial
                 </span>
                 <span aria-hidden="true" className="text-[#D4C5B9]">

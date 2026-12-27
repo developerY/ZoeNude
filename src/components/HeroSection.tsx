@@ -20,10 +20,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [isBadgeVisible, setIsBadgeVisible] = useState(true);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FDF7F2] via-[#FAF1E8] to-[#F7ECE1] pt-6 pb-16 lg:py-20 border-b border-[#EADED5]">
-      {/* Rainbow Skintone Ambient Multi-Glows */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-gradient-to-br from-[#E27D86]/10 via-[#F08060]/10 to-[#E9B858]/10 rounded-full blur-3xl pointer-events-none -z-0" />
-      <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-gradient-to-tr from-[#689775]/10 via-[#E9B858]/10 to-[#8F79B2]/10 rounded-full blur-3xl pointer-events-none -z-0" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#FDF1F5] via-[#FAF6FC] to-[#F0F7F3] pt-6 pb-16 lg:py-20 border-b border-[#E9DAE3]">
+      {/* Soft Couture Pastel Watercolor Glows */}
+      <div className="absolute -top-12 right-1/4 w-[520px] h-[520px] bg-gradient-to-br from-[#F2B8C9]/30 via-[#F8D3B8]/25 to-[#D5C4EB]/25 rounded-full blur-3xl pointer-events-none -z-0" />
+      <div className="absolute -bottom-16 left-6 w-[440px] h-[440px] bg-gradient-to-tr from-[#B7DAC3]/30 via-[#C2D8EC]/25 to-[#E9C1D2]/25 rounded-full blur-3xl pointer-events-none -z-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -31,28 +31,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-6 flex flex-col justify-center space-y-7 pr-0 lg:pr-6">
             {/* Brand & Category Hierarchy Eyebrow */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center space-x-2 px-3 py-1.5 text-[11px] font-sans font-semibold tracking-[0.14em] uppercase rounded-full bg-white/95 text-[#2B211E] border border-[#e8dfd5] shadow-2xs">
-                <span className="font-serif font-bold tracking-wider text-[#2B211E] text-xs">Zoe</span>
-                <span className="text-[#85513f] font-light">·</span>
-                <span className="text-[#85513f] tracking-[0.18em] text-[10px]">NUDE COSMETICS</span>
+              <div className="inline-flex items-center space-x-2 px-3 py-1.5 text-[11px] font-sans font-semibold tracking-[0.14em] uppercase rounded-full bg-white/95 text-[#261E24] border border-[#EADAE3] shadow-2xs">
+                <span className="font-serif font-bold tracking-wider text-[#261E24] text-xs">Zoe</span>
+                <span className="text-[#8C4B5E] font-light">·</span>
+                <span className="text-[#8C4B5E] tracking-[0.18em] text-[10px]">NUDE COSMETICS</span>
               </div>
-              <span className="inline-flex items-center px-2.5 py-1 text-[10px] font-sans font-semibold tracking-[0.12em] uppercase rounded-full bg-[#f4ece7] text-[#85513f] border border-[#e8dfd5]/80">
+              <span className="inline-flex items-center px-2.5 py-1 text-[10px] font-sans font-semibold tracking-[0.12em] uppercase rounded-full bg-[#F8ECF2] text-[#7D4457] border border-[#EBD6E0]">
                 BEAUTIFULLY YOU · NATURALLY FREE
               </span>
             </div>
 
             {/* Subhead with Concept Breakdown */}
-            <div className="flex items-center space-x-2 text-[11px] font-sans font-semibold tracking-[0.2em] text-[#6E625D] uppercase">
+            <div className="flex items-center space-x-2 text-[11px] font-sans font-semibold tracking-[0.2em] text-[#6B5B66] uppercase">
               <span>CELEBRATE YOUR NATURAL BEAUTY</span>
             </div>
 
             {/* Display Hero Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-[-0.02em] text-[#2B211E] font-normal">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-[-0.02em] text-[#261E24] font-normal">
               Feel Free and Comfortable in Your Own Skin.
             </h1>
 
             {/* Body Description */}
-            <p className="font-sans text-base sm:text-lg leading-relaxed text-[#4E4542] max-w-xl font-light">
+            <p className="font-sans text-base sm:text-lg leading-relaxed text-[#4E444B] max-w-xl font-light">
               Cosmetics should never make someone feel that their natural self isn&rsquo;t enough. Zoe &middot; Nude Cosmetics are crafted to enhance rather than hide who you are&mdash;formulated with breathable botanical lipids and living undertones so you feel free, confident, and beautiful.
             </p>
 
@@ -60,14 +60,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={onExploreComplexion}
-                className="bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-8 py-4 rounded-[4px] shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-8 py-4 rounded-[4px] shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
                 EXPLORE COMPLEXION
               </button>
 
               <button
                 onClick={onOpenQuiz}
-                className="group inline-flex items-center space-x-2 text-xs font-sans font-semibold tracking-[0.14em] uppercase text-[#2B211E] hover:text-[#85513f] px-4 py-4 transition-colors cursor-pointer"
+                className="group inline-flex items-center space-x-2 text-xs font-sans font-semibold tracking-[0.14em] uppercase text-[#261E24] hover:text-[#8C4B5E] px-4 py-4 transition-colors cursor-pointer"
               >
                 <span>FIND YOUR MATCH</span>
                 <ArrowRight
@@ -78,14 +78,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Mode Affirmations Row */}
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-sans text-[#5C4D47]">
-              <span className="inline-flex items-center bg-white/90 border border-[#E8DFD5] px-3 py-1 rounded-full shadow-2xs font-light">
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-sans text-[#4E444B]">
+              <span className="inline-flex items-center bg-[#FDF1F5]/95 border border-[#EED8E1] px-3 py-1 rounded-full shadow-2xs font-light">
                 ✨ Nothing to hide. Everything to love.
               </span>
-              <span className="inline-flex items-center bg-white/90 border border-[#E8DFD5] px-3 py-1 rounded-full shadow-2xs font-light">
+              <span className="inline-flex items-center bg-[#EFF7F1]/95 border border-[#D4E6D9] px-3 py-1 rounded-full shadow-2xs font-light">
                 🌿 Beauty that feels like you.
               </span>
-              <span className="inline-flex items-center bg-white/90 border border-[#E8DFD5] px-3 py-1 rounded-full shadow-2xs font-light">
+              <span className="inline-flex items-center bg-[#F4EFFA]/95 border border-[#E0D5EC] px-3 py-1 rounded-full shadow-2xs font-light">
                 💫 Less hiding. More shining.
               </span>
             </div>
@@ -95,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-6 relative">
             <div className="relative mx-auto max-w-lg lg:max-w-none">
               {/* Decorative Frame */}
-              <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(43,33,30,0.12)] border border-[#E8DFD5] bg-[#FAF6F0]">
+              <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(58,43,53,0.12)] border border-[#E8DAE3] bg-[#FCF7FA]">
                 {/* Main Hero Visual: Video (Default) or Official Cover Art */}
                 {heroView === 'video' ? (
                   <YouTubeCoverPlayer
@@ -105,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     className="relative w-full aspect-video overflow-hidden bg-black group"
                   />
                 ) : (
-                  <div className="aspect-[16/11] sm:aspect-[4/3.8] lg:aspect-[4/4.2] w-full overflow-hidden bg-[#e8dfd5] relative">
+                  <div className="aspect-[16/11] sm:aspect-[4/3.8] lg:aspect-[4/4.2] w-full overflow-hidden bg-[#F4E9EE] relative">
                     <img
                       src={`${import.meta.env.BASE_URL}assets/aistudio/image_3527ead4.png`}
                       alt="ZOE · Nude Cosmetics Official Cover Art - Beauty, Without The Evidence"
@@ -115,14 +115,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 )}
 
                 {/* View Switcher Controls on Top Right */}
-                <div className="absolute top-4 right-4 z-30 bg-[#FCF9F3]/95 backdrop-blur-md p-1 rounded-full border border-[#E8DFD5] flex items-center space-x-1 shadow-sm">
+                <div className="absolute top-4 right-4 z-30 bg-[#FDF9FB]/95 backdrop-blur-md p-1 rounded-full border border-[#E8DAE3] flex items-center space-x-1 shadow-sm">
                   <button
                     type="button"
                     onClick={() => setHeroView('cover')}
                     className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-wider uppercase transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       heroView === 'cover'
-                        ? 'bg-[#2B211E] text-white shadow-xs'
-                        : 'text-[#6E625D] hover:text-[#2B211E]'
+                        ? 'bg-[#3A2B35] text-white shadow-xs'
+                        : 'text-[#6B5B66] hover:text-[#261E24]'
                     }`}
                   >
                     Cover Art
@@ -132,8 +132,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onClick={() => setHeroView('video')}
                     className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-wider uppercase transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       heroView === 'video'
-                        ? 'bg-[#2B211E] text-white shadow-xs'
-                        : 'text-[#6E625D] hover:text-[#2B211E]'
+                        ? 'bg-[#3A2B35] text-white shadow-xs'
+                        : 'text-[#6B5B66] hover:text-[#261E24]'
                     }`}
                   >
                     Video

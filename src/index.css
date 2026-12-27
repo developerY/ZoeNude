@@ -1,11 +1,30 @@
 @import "tailwindcss";
 
+:root {
+  --zoe-canvas: #fcf8fa;
+  --zoe-ink: #261e24;
+  --zoe-ink-muted: #564a52;
+  --zoe-plum: #3a2b35;
+  --zoe-rose-accent: #8c4b5e;
+  --zoe-sage-accent: #3f6451;
+  --zoe-lavender-accent: #5d4b7a;
+  --zoe-peach-accent: #8e5240;
+  --zoe-sky-accent: #3e5a75;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: linear-gradient(180deg, #FDF7F2 0%, #FAF1E8 25%, #F7F3EB 50%, #FAF0E6 75%, #F8EDE3 100%);
+    background: linear-gradient(
+      180deg,
+      #fdf5f8 0%,
+      #fdf7f3 25%,
+      #f5f9f6 50%,
+      #f8f4fb 75%,
+      #f4f7fb 100%
+    );
     background-attachment: fixed;
-    color: #261D1A;
+    color: #261e24;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -19,72 +38,102 @@
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Rainbow Skintone Atmospheric Theme Gradients */
+/* Couture Botanical Soft-Pastel Surface Washes */
+.bg-pastel-blush {
+  background: linear-gradient(135deg, #fdf1f5 0%, #fbf6f9 55%, #f9edf2 100%);
+}
+
+.bg-pastel-peach {
+  background: linear-gradient(135deg, #fef4ec 0%, #fdf8f4 55%, #fbece0 100%);
+}
+
+.bg-pastel-sage {
+  background: linear-gradient(135deg, #eff7f1 0%, #f6faf7 55%, #e8f3eb 100%);
+}
+
+.bg-pastel-lavender {
+  background: linear-gradient(135deg, #f5f0fa 0%, #faf7fc 55%, #eee7f7 100%);
+}
+
+.bg-pastel-sky {
+  background: linear-gradient(135deg, #f0f6fb 0%, #f7fafd 55%, #e9f1f9 100%);
+}
+
+/* Legacy Skintone Atmospheric Theme Gradients (Elevated to Soft Couture Pastels) */
 .bg-skintone-spectrum {
   background: linear-gradient(
     135deg,
-    #FDF6F0 0%,
-    #FAF0E6 16%,
-    #FCEEE5 33%,
-    #F5E4C6 50%,
-    #EFF3EA 66%,
-    #F6EAE1 83%,
-    #F3E8EE 100%
+    #fdf1f5 0%,
+    #fef3ea 20%,
+    #fbf6e9 40%,
+    #eef7f1 60%,
+    #eef4fa 80%,
+    #f5effa 100%
   );
 }
 
 .bg-skintone-rose {
-  background: linear-gradient(135deg, #FDF7F4 0%, #FAF0EB 100%);
+  background: linear-gradient(135deg, #fdf1f5 0%, #f9e9ef 100%);
 }
 
 .bg-skintone-peach {
-  background: linear-gradient(135deg, #FCF5EE 0%, #FAF0E6 100%);
+  background: linear-gradient(135deg, #fef4ec 0%, #fbead9 100%);
 }
 
 .bg-skintone-gold {
-  background: linear-gradient(135deg, #FAF4E8 0%, #F5ECDB 100%);
+  background: linear-gradient(135deg, #fdf7ea 0%, #f7eed6 100%);
 }
 
 .bg-skintone-olive {
-  background: linear-gradient(135deg, #F6F8F3 0%, #EFF3EA 100%);
+  background: linear-gradient(135deg, #eff7f1 0%, #e6f2e9 100%);
 }
 
 .bg-skintone-terracotta {
-  background: linear-gradient(135deg, #FAF1EB 0%, #F5E5DC 100%);
+  background: linear-gradient(135deg, #fcefe9 0%, #f7e4dc 100%);
 }
 
 .bg-skintone-plum {
-  background: linear-gradient(135deg, #FAF4F7 0%, #F5EBF0 100%);
+  background: linear-gradient(135deg, #f5effa 0%, #ede4f6 100%);
 }
 
-/* Multi-Chromatic Skintone Rainbow Border & Glow Utilities */
+/* Soft Pastel Chromatic Hairline & Glow Utilities */
 .border-skintone-rainbow {
-  border-image: linear-gradient(to right, #E27D86, #F08060, #E9B858, #689775, #5E8DB8, #8F79B2, #C85A3E) 1;
+  border-image: linear-gradient(
+      to right,
+      #e8a5b8,
+      #f2c3a3,
+      #ebd9a0,
+      #a9ccb4,
+      #a8c4df,
+      #c2b1dc,
+      #e3a9a1
+    )
+    1;
 }
 
 .glow-skintone-rainbow {
-  box-shadow: 0 10px 40px -10px rgba(226, 125, 134, 0.15),
-              0 20px 50px -15px rgba(233, 184, 88, 0.12),
-              0 30px 60px -20px rgba(104, 151, 117, 0.1);
+  box-shadow: 0 10px 40px -10px rgba(232, 165, 184, 0.22),
+    0 20px 50px -15px rgba(194, 177, 220, 0.18),
+    0 30px 60px -20px rgba(169, 204, 180, 0.16);
 }
 
-/* Custom Scrollbar for Luxury Aesthetic */
+/* Custom Scrollbar for Soft Pastel Luxury Aesthetic */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF1E8;
+  background: #faf1f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #E27D86, #E9B858, #8F79B2);
+  background: linear-gradient(180deg, #e5a9ba, #c8b6e0, #a8cbb5);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #C85A3E, #E27D86, #689775);
+  background: linear-gradient(180deg, #d1899e, #ab96cc, #86b397);
 }
 
 /* Suppress all native browser/webkit on-screen video controls and center play/pause overlays */

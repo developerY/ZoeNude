@@ -358,7 +358,7 @@ export const UseCasesPage: React.FC = () => {
   const hasActiveFilters = focusFilter !== 'all' || envFilter !== 'all';
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 text-[#2B211E]">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 text-[#261E24]">
       <SectionSubNav
         ariaLabel="House & Use Cases navigation"
         breadcrumbs={[
@@ -369,24 +369,24 @@ export const UseCasesPage: React.FC = () => {
       />
 
       {/* Masthead */}
-      <section className="border-b border-[#E8DDD2] bg-gradient-to-b from-[#FAF3EA] to-[#FCF9F3]">
+      <section className="border-b border-[#E5D8E5] bg-gradient-to-br from-[#EFF5FB] via-[#FAF2F7] to-[#FCF8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-12 sm:pb-12">
           <div className="max-w-3xl space-y-3">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-[#6E625D]">
-              <span className="font-semibold tracking-[0.18em] uppercase text-[#85513f] text-[11px]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-[#6B5B66]">
+              <span className="font-semibold tracking-[0.18em] uppercase text-[#3E5A75] text-[11px]">
                 Formulation Scenarios
               </span>
-              <span aria-hidden="true" className="text-[#D4C5B9]">
+              <span aria-hidden="true" className="text-[#D4C5D3]">
                 ·
               </span>
               <span className="tabular-nums">{USE_CASES.length} Intended Applications</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#2B211E] font-normal leading-[1.08] tracking-tight text-balance">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#261E24] font-normal leading-[1.08] tracking-tight text-balance">
               Real-World Use Cases
             </h1>
 
-            <p className="font-sans text-sm sm:text-[15px] text-[#4E4542] leading-relaxed font-light max-w-2xl">
+            <p className="font-sans text-sm sm:text-[15px] text-[#4E444B] leading-relaxed font-light max-w-2xl">
               Practical formulation scenarios outlining the skin conditions, lighting environments, and climates ZOE bio-lipid products are engineered for—along with why conventional makeup often falls short and how to apply each formula.
             </p>
           </div>
@@ -397,7 +397,7 @@ export const UseCasesPage: React.FC = () => {
         {/* SECTION 1: Filterable Use Cases Directory */}
         <section aria-label="Formulation use cases directory" className="space-y-8">
           {/* Filter Bar */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 border-b border-[#E8DDD2]">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 border-b border-[#E9DCE4]">
             <div
               className="flex flex-wrap items-center gap-1.5"
               role="group"
@@ -415,16 +415,16 @@ export const UseCasesPage: React.FC = () => {
                     type="button"
                     onClick={() => setFocusFilter(item.key)}
                     aria-pressed={isSelected}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-sans transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85513f]/50 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-sans transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C4B5E]/50 ${
                       isSelected
-                        ? 'bg-[#2B211E] text-[#FCF9F3] font-medium'
-                        : 'bg-[#F8F2EA] text-[#4E4542] hover:bg-[#EFE6DA] border border-[#E8DDD2]'
+                        ? 'bg-[#3A2B35] text-[#FDF7FA] font-medium'
+                        : 'bg-[#FAF1F5] text-[#4E444B] hover:bg-[#F3E4EC] border border-[#EBD8E2]'
                     }`}
                   >
                     <span>{item.label}</span>
                     <span
                       className={`ml-1.5 font-mono text-[10px] tabular-nums ${
-                        isSelected ? 'text-[#DFB6A5]' : 'text-[#8C7A73]'
+                        isSelected ? 'text-[#EBBBC9]' : 'text-[#84747E]'
                       }`}
                     >
                       {count}
@@ -595,16 +595,16 @@ export const UseCasesPage: React.FC = () => {
         {/* SECTION 2: Daily Timing & Context Workflows */}
         <section
           aria-label="Daily routine workflows"
-          className="pt-12 border-t border-[#E8DDD2] space-y-8"
+          className="pt-12 border-t border-[#E6D9E3] space-y-8"
         >
           <div className="max-w-2xl space-y-2">
-            <p className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#85513f]">
+            <p className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#3F6451]">
               Routine Workflows
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#2B211E] font-normal">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#261E24] font-normal">
               Three Everyday Application Scenarios
             </h2>
-            <p className="font-sans text-sm text-[#4E4542] leading-relaxed">
+            <p className="font-sans text-sm text-[#4E444B] leading-relaxed">
               Practical step sequences matched to time available and daily environment.
             </p>
           </div>
@@ -613,38 +613,38 @@ export const UseCasesPage: React.FC = () => {
             {DAILY_SCENARIOS.map((item) => (
               <div
                 key={item.index}
-                className="group bg-[#FAF5EE] rounded-2xl border border-[#E8DDD2] overflow-hidden flex flex-col"
+                className="group bg-[#F3F9F5] rounded-2xl border border-[#D5E6DA] overflow-hidden flex flex-col"
               >
                 <UseCaseMedia
                   src={item.image}
                   alt={item.imageAlt}
                   fallbackLabel={item.context}
-                  borderClassName="border-b border-[#E8DDD2]"
+                  borderClassName="border-b border-[#D5E6DA]"
                 />
 
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-sans text-[#6E625D]">
-                      <span className="font-mono text-[11px] font-semibold text-[#85513f] tabular-nums">
+                    <div className="flex items-center gap-2 text-xs font-sans text-[#5A6B61]">
+                      <span className="font-mono text-[11px] font-semibold text-[#3F6451] tabular-nums">
                         {item.index}
                       </span>
-                      <span aria-hidden="true" className="text-[#D4C5B9]">
+                      <span aria-hidden="true" className="text-[#C2D7C8]">
                         ·
                       </span>
                       <span>{item.context}</span>
                     </div>
-                    <h3 className="font-serif text-xl text-[#2B211E] font-normal leading-snug">
+                    <h3 className="font-serif text-xl text-[#261E24] font-normal leading-snug">
                       {item.title}
                     </h3>
-                    <p className="font-sans text-xs sm:text-[13px] text-[#4E4542] leading-relaxed">
+                    <p className="font-sans text-xs sm:text-[13px] text-[#4E444B] leading-relaxed">
                       {item.summary}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E8DDD2]">
+                  <div className="pt-4 border-t border-[#D5E6DA]">
                     <Link
                       to={item.to}
-                      className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#261E24] hover:text-[#3F6451] transition-colors"
                     >
                       <span>{item.linkLabel}</span>
                       <ArrowRight size={13} />
@@ -657,15 +657,15 @@ export const UseCasesPage: React.FC = () => {
         </section>
 
         {/* SECTION 3: Formulation Guidance CTA */}
-        <section className="rounded-2xl bg-[#FAF4EC] border border-[#E8DDD2] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <section className="rounded-2xl bg-gradient-to-r from-[#F5EFFA] via-[#FDF2F6] to-[#FEF4EC] border border-[#E6D6E4] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#85513f]">
+            <p className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-[#6D4E7E]">
               Formulation Guidance
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#2B211E] font-normal">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#261E24] font-normal">
               Have a Specific Skin Condition or Climate Question?
             </h2>
-            <p className="font-sans text-sm text-[#4E4542] leading-relaxed">
+            <p className="font-sans text-sm text-[#4E444B] leading-relaxed">
               Explore our shade depth matrix or reach out directly to our Los Angeles and San Francisco formulation team with questions about ingredient compatibility.
             </p>
           </div>
@@ -673,14 +673,14 @@ export const UseCasesPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/studio/shade-finder"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3] text-xs font-sans font-semibold tracking-[0.12em] uppercase transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-sans font-semibold tracking-[0.12em] uppercase transition-colors whitespace-nowrap"
             >
               <span>Open Shade Finder</span>
               <ArrowRight size={14} />
             </Link>
             <Link
               to="/about/contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#DED0C3] hover:border-[#85513f] text-xs font-sans font-semibold text-[#2B211E] hover:text-[#85513f] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#E2D0DE] hover:border-[#8C4B5E] text-xs font-sans font-semibold text-[#261E24] hover:text-[#8C4B5E] transition-colors whitespace-nowrap"
             >
               <span>Ask the Lab</span>
               <ArrowRight size={14} />

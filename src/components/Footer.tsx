@@ -14,28 +14,28 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-[#FAF1E8] via-[#FAF6F0] to-[#F5ECE1] border-t border-[#EADED5] text-[#2B211E] relative">
-      {/* Top Living Skintone Spectrum Hairline */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#E27D86] via-[#E9B858] via-[#689775] via-[#5E8DB8] to-[#C85A3E]" />
+    <footer className="bg-gradient-to-b from-[#FAF0F4] via-[#F7F3FA] to-[#EFF6F2] border-t border-[#E6D9E2] text-[#261E24] relative">
+      {/* Top Soft Pastel Botanical Spectrum Hairline */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#E8A5B8] via-[#F2C3A3] via-[#A9CCB4] via-[#A8C4DF] to-[#C2B1DC]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-[#E8DFD5]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-[#E5D8E2]">
           {/* Newsletter Column */}
           <div className="lg:col-span-4 space-y-4">
-            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] text-[#85513f] uppercase block">
+            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] text-[#8C4B5E] uppercase block">
               NEWSLETTER
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#2B211E] font-normal">
+            <h3 className="font-serif text-2xl sm:text-3xl text-[#261E24] font-normal">
               Join The Circle
             </h3>
-            <p className="font-sans text-xs sm:text-sm text-[#4E4542] leading-relaxed">
+            <p className="font-sans text-xs sm:text-sm text-[#4E444B] leading-relaxed">
               Receive curated living-skin monographs, private shade consultations, and
               first allocation to small-batch bio-lipid formulations.
             </p>
 
             <form onSubmit={handleSubscribe} className="pt-2">
               {subscribed ? (
-                <div className="p-3.5 bg-[#EAF2EC] rounded-lg border border-[#D2E3D7] flex items-center space-x-2 text-xs text-[#2F6B43]">
+                <div className="p-3.5 bg-[#EAF4EE] rounded-lg border border-[#CBE1D3] flex items-center space-x-2 text-xs text-[#2F6346]">
                   <Check size={16} />
                   <span>Welcome to the Circle. Your bespoke atelier invitation is on its way.</span>
                 </div>
@@ -48,11 +48,11 @@ export const Footer: React.FC = () => {
                     placeholder="Enter your email address"
                     required
                     aria-label="Email address for newsletter"
-                    className="flex-1 bg-white border border-[#E2D6CA] rounded-lg px-4 py-3 text-xs font-sans placeholder-[#8C7A73] focus:outline-none focus:border-[#2B211E]"
+                    className="flex-1 bg-white/95 border border-[#E3D5DF] rounded-lg px-4 py-3 text-xs font-sans placeholder-[#8B7B85] focus:outline-none focus:border-[#8C4B5E]"
                   />
                   <button
                     type="submit"
-                    className="bg-[#2B211E] hover:bg-[#433430] text-white text-xs font-sans font-semibold tracking-wider uppercase px-5 py-3 rounded-lg transition-colors whitespace-nowrap"
+                    className="bg-[#3A2B35] hover:bg-[#523C4B] text-white text-xs font-sans font-semibold tracking-wider uppercase px-5 py-3 rounded-lg transition-colors whitespace-nowrap"
                   >
                     Subscribe
                   </button>
@@ -192,16 +192,16 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Brand Philosophy Line */}
-        <div className="py-8 border-b border-[#E8DFD5] text-center space-y-3">
-          <p className="font-serif italic text-sm sm:text-base text-[#4E4542] max-w-2xl mx-auto">
+        <div className="py-8 border-b border-[#E5D8E2] text-center space-y-3">
+          <p className="font-serif italic text-sm sm:text-base text-[#4E444B] max-w-2xl mx-auto">
             &ldquo;Cosmetics should never make someone feel that their natural self isn&rsquo;t enough. They should make someone feel even more comfortable, confident, and free to be themselves.&rdquo;
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.2em] text-[#85513f] uppercase">
-            <span>AI BIO-COSMETOLOGY</span>
-            <span className="text-[#D8C2B7]">·</span>
-            <span>ADVANCED BIOSCIENCE</span>
-            <span className="text-[#D8C2B7]">·</span>
-            <span>NATURAL BEAUTY</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.2em] uppercase">
+            <span className="text-[#8C4B5E]">AI BIO-COSMETOLOGY</span>
+            <span className="text-[#D4BCC8]">·</span>
+            <span className="text-[#5D4B7A]">ADVANCED BIOSCIENCE</span>
+            <span className="text-[#D4BCC8]">·</span>
+            <span className="text-[#3F6451]">NATURAL BEAUTY</span>
           </div>
         </div>
 

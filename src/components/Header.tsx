@@ -163,14 +163,14 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header ref={headerRef} className="sticky top-0 z-40 w-full">
-        {/* Signature Living Spectrum Chromatic Hairline */}
-        <div className="h-[2px] w-full bg-gradient-to-r from-[#E27D86] via-[#E9B858] via-[#689775] via-[#5E8DB8] to-[#C85A3E]" />
+        {/* Signature Soft Pastel Botanical Spectrum Hairline */}
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#E8A5B8] via-[#F2C3A3] via-[#A9CCB4] via-[#A8C4DF] to-[#C2B1DC]" />
 
-        {/* Slim Dismissible Editorial Ribbon (No pulsing status dots) */}
+        {/* Slim Dismissible Editorial Ribbon (Soft Velvet Plum & Rose Pearl) */}
         {!bannerDismissed && (
-          <div className="bg-[#2B211E] text-[#F7F1E8] text-[10px] sm:text-[11px] tracking-[0.14em] py-2 px-4 border-b border-[#3D312E]">
+          <div className="bg-gradient-to-r from-[#3A2B35] via-[#45323F] to-[#3A2B35] text-[#FDF4F7] text-[10px] sm:text-[11px] tracking-[0.14em] py-2 px-4 border-b border-[#533D4C]">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-              <span className="hidden lg:inline-block font-mono text-[10px] uppercase tracking-[0.18em] text-[#D8A48F] shrink-0">
+              <span className="hidden lg:inline-block font-mono text-[10px] uppercase tracking-[0.18em] text-[#EBBBC9] shrink-0">
                 Atelier Edition IV
               </span>
               <p className="mx-auto font-sans font-medium uppercase truncate text-center">
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() =>
                     setBannerIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length)
                   }
-                  className="hidden md:inline-block font-mono text-[10px] tracking-[0.14em] uppercase text-[#D8A48F] hover:text-white transition-colors"
+                  className="hidden md:inline-block font-mono text-[10px] tracking-[0.14em] uppercase text-[#EBBBC9] hover:text-white transition-colors"
                 >
                   Next →
                 </button>
@@ -190,7 +190,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={() => setBannerDismissed(true)}
                   aria-label="Dismiss announcement"
-                  className="text-[#B8A59C] hover:text-white transition-colors p-0.5"
+                  className="text-[#D2B9C3] hover:text-white transition-colors p-0.5"
                 >
                   <X size={12} />
                 </button>
@@ -203,32 +203,32 @@ export const Header: React.FC<HeaderProps> = ({
         <nav
           aria-label="Primary navigation"
           onMouseLeave={scheduleCloseMenu}
-          className={`w-full transition-colors duration-200 border-b border-[#E8DDD2] ${
+          className={`w-full transition-colors duration-200 border-b border-[#EADCE3] ${
             isScrolled || activeMenu
-              ? 'bg-[#FCF9F3]/98 backdrop-blur-md shadow-[0_6px_24px_rgba(43,33,30,0.05)]'
-              : 'bg-[#FCF9F3]'
+              ? 'bg-[#FDF9FB]/98 backdrop-blur-md shadow-[0_6px_24px_rgba(58,43,53,0.06)]'
+              : 'bg-gradient-to-r from-[#FDF7FA] via-[#FDF9FB] to-[#F6FAF7]'
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-[74px] gap-4">
               {/* Left: Mobile Drawer Trigger + Brand Wordmark */}
-              <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(true)}
                   aria-label="Open navigation menu"
                   aria-expanded={mobileDrawerOpen}
-                  className="lg:hidden p-2 -ml-2 rounded-lg text-[#2B211E] hover:bg-[#F3ECE2] transition-colors shrink-0"
+                  className="lg:hidden p-1.5 sm:p-2 -ml-1.5 sm:-ml-2 rounded-lg text-[#261E24] hover:bg-[#FAF0F4] transition-colors shrink-0"
                 >
-                  <Menu size={21} strokeWidth={1.75} />
+                  <Menu size={20} strokeWidth={1.75} />
                 </button>
 
                 <Link
                   to="/"
                   onClick={() => setMenuSync(null)}
-                  className="group flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85513f]/50 rounded-lg"
+                  className="group flex items-center gap-2 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98DA0]/60 rounded-lg"
                 >
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#D4C5B9] bg-[#F5EDE2] p-0.5 shrink-0 group-hover:border-[#85513f] transition-colors">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#E3CFD9] bg-[#FAF0F4] p-0.5 shrink-0 group-hover:border-[#C98DA0] transition-colors">
                     <img
                       src={`${import.meta.env.BASE_URL}assets/aistudio/image_3527ead4.png`}
                       alt="ZOE Nude Cosmetics Emblem"
@@ -237,21 +237,21 @@ export const Header: React.FC<HeaderProps> = ({
                     />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="font-serif text-xl sm:text-[26px] tracking-wider text-[#2B211E] font-medium leading-none group-hover:text-[#85513f] transition-colors">
+                    <div className="flex items-baseline gap-1 sm:gap-1.5">
+                      <span className="font-serif text-lg sm:text-[26px] tracking-wide sm:tracking-wider text-[#261E24] font-medium leading-none group-hover:text-[#8C4B5E] transition-colors">
                         ZOE
                       </span>
                       <span
-                        className="text-[#85513f] text-sm font-light select-none"
+                        className="text-[#8C4B5E] text-xs sm:text-sm font-light select-none"
                         aria-hidden="true"
                       >
                         ·
                       </span>
-                      <span className="font-serif text-[10px] sm:text-[13px] tracking-[0.14em] sm:tracking-[0.18em] text-[#5C4D47] uppercase whitespace-nowrap">
+                      <span className="font-serif text-[9px] sm:text-[13px] tracking-[0.08em] sm:tracking-[0.18em] text-[#5C4D57] uppercase whitespace-nowrap">
                         NUDE COSMETICS
                       </span>
                     </div>
-                    <span className="hidden sm:inline text-[8.5px] tracking-[0.22em] text-[#8C7A73] uppercase font-sans font-medium mt-0.5 whitespace-nowrap">
+                    <span className="hidden sm:inline text-[8.5px] tracking-[0.22em] text-[#7D6C76] uppercase font-sans font-medium mt-0.5 whitespace-nowrap">
                       Beautifully You · Naturally Free
                     </span>
                   </div>
@@ -272,19 +272,19 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => toggleMenuClick('shop')}
                     className={`px-3.5 py-2 rounded-lg text-[11px] font-sans font-semibold tracking-[0.14em] uppercase transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 relative ${
                       isShopActive || activeMenu === 'shop'
-                        ? 'text-[#2B211E] bg-[#F4ECE2]/80'
-                        : 'text-[#4E4542] hover:text-[#2B211E] hover:bg-[#F7F1E8]'
+                        ? 'text-[#7A3F53] bg-[#FBEFF3]'
+                        : 'text-[#4E444B] hover:text-[#7A3F53] hover:bg-[#FBEFF3]/70'
                     }`}
                   >
                     <span>Shop</span>
                     <ChevronDown
                       size={12}
                       className={`transition-transform duration-200 ${
-                        activeMenu === 'shop' ? 'rotate-180 text-[#85513f]' : 'text-[#8C7A73]'
+                        activeMenu === 'shop' ? 'rotate-180 text-[#8C4B5E]' : 'text-[#8C7A84]'
                       }`}
                     />
                     {isShopActive && (
-                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#2B211E]" />
+                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C97F96]" />
                     )}
                   </button>
                 </div>
@@ -301,19 +301,19 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => toggleMenuClick('studio')}
                     className={`px-3.5 py-2 rounded-lg text-[11px] font-sans font-semibold tracking-[0.14em] uppercase transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 relative ${
                       isStudioActive || activeMenu === 'studio'
-                        ? 'text-[#85513f] bg-[#FAF0E6]'
-                        : 'text-[#4E4542] hover:text-[#85513f] hover:bg-[#FAF0E6]/60'
+                        ? 'text-[#8E5240] bg-[#FEF2E9]'
+                        : 'text-[#4E444B] hover:text-[#8E5240] hover:bg-[#FEF2E9]/70'
                     }`}
                   >
                     <span>Complexion Studio</span>
                     <ChevronDown
                       size={12}
                       className={`transition-transform duration-200 ${
-                        activeMenu === 'studio' ? 'rotate-180 text-[#85513f]' : 'text-[#8C7A73]'
+                        activeMenu === 'studio' ? 'rotate-180 text-[#8E5240]' : 'text-[#8C7A84]'
                       }`}
                     />
                     {isStudioActive && (
-                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#85513f]" />
+                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#D99B78]" />
                     )}
                   </button>
                 </div>
@@ -330,19 +330,19 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => toggleMenuClick('editorial')}
                     className={`px-3.5 py-2 rounded-lg text-[11px] font-sans font-semibold tracking-[0.14em] uppercase transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 relative ${
                       isEditorialActive || activeMenu === 'editorial'
-                        ? 'text-[#2B211E] bg-[#F4ECE2]/80'
-                        : 'text-[#4E4542] hover:text-[#2B211E] hover:bg-[#F7F1E8]'
+                        ? 'text-[#5D4B7A] bg-[#F4EEF9]'
+                        : 'text-[#4E444B] hover:text-[#5D4B7A] hover:bg-[#F4EEF9]/70'
                     }`}
                   >
                     <span>Editorial</span>
                     <ChevronDown
                       size={12}
                       className={`transition-transform duration-200 ${
-                        activeMenu === 'editorial' ? 'rotate-180 text-[#85513f]' : 'text-[#8C7A73]'
+                        activeMenu === 'editorial' ? 'rotate-180 text-[#5D4B7A]' : 'text-[#8C7A84]'
                       }`}
                     />
                     {isEditorialActive && (
-                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#2B211E]" />
+                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#9E8AC2]" />
                     )}
                   </button>
                 </div>
@@ -359,19 +359,19 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => toggleMenuClick('house')}
                     className={`px-3.5 py-2 rounded-lg text-[11px] font-sans font-semibold tracking-[0.14em] uppercase transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 relative ${
                       isHouseActive || activeMenu === 'house'
-                        ? 'text-[#2B211E] bg-[#F4ECE2]/80'
-                        : 'text-[#4E4542] hover:text-[#2B211E] hover:bg-[#F7F1E8]'
+                        ? 'text-[#3F6451] bg-[#EDF6F0]'
+                        : 'text-[#4E444B] hover:text-[#3F6451] hover:bg-[#EDF6F0]/70'
                     }`}
                   >
                     <span>House &amp; Tech</span>
                     <ChevronDown
                       size={12}
                       className={`transition-transform duration-200 ${
-                        activeMenu === 'house' ? 'rotate-180 text-[#85513f]' : 'text-[#8C7A73]'
+                        activeMenu === 'house' ? 'rotate-180 text-[#3F6451]' : 'text-[#8C7A84]'
                       }`}
                     />
                     {isHouseActive && (
-                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#2B211E]" />
+                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#83B095]" />
                     )}
                   </button>
                 </div>
@@ -382,13 +382,13 @@ export const Header: React.FC<HeaderProps> = ({
                   onMouseEnter={() => setMenuSync(null)}
                   className={`px-3.5 py-2 rounded-lg text-[11px] font-sans font-semibold tracking-[0.14em] uppercase transition-colors whitespace-nowrap shrink-0 relative ${
                     isUseCasesActive
-                      ? 'text-[#2B211E] bg-[#F4ECE2]/80'
-                      : 'text-[#4E4542] hover:text-[#2B211E] hover:bg-[#F7F1E8]'
+                      ? 'text-[#3E5A75] bg-[#EEF4FA]'
+                      : 'text-[#4E444B] hover:text-[#3E5A75] hover:bg-[#EEF4FA]/70'
                   }`}
                 >
                   <span>Use Cases</span>
                   {isUseCasesActive && (
-                    <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#2B211E]" />
+                    <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#86AACB]" />
                   )}
                 </Link>
               </div>
@@ -399,11 +399,11 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Open global search and navigation (Cmd+K)"
-                  className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#E6DACF] bg-white hover:border-[#85513f] text-[#4E4542] hover:text-[#2B211E] transition-colors text-xs font-sans shrink-0"
+                  className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#E7D8E0] bg-white/95 hover:border-[#C58A9D] text-[#4E444B] hover:text-[#261E24] transition-colors text-xs font-sans shrink-0"
                 >
-                  <Search size={15} strokeWidth={1.75} className="text-[#85513f]" />
-                  <span className="hidden xl:inline text-[#6E625D]">Search</span>
-                  <kbd className="hidden xl:inline-block px-1.5 py-0.5 rounded bg-[#FAF4EC] border border-[#E8DDD2] font-mono text-[10px] text-[#7D6E68]">
+                  <Search size={15} strokeWidth={1.75} className="text-[#8C4B5E]" />
+                  <span className="hidden xl:inline text-[#6E6169]">Search</span>
+                  <kbd className="hidden xl:inline-block px-1.5 py-0.5 rounded bg-[#FAF1F5] border border-[#EADAE2] font-mono text-[10px] text-[#7D6C76]">
                     ⌘K
                   </kbd>
                 </button>
@@ -412,11 +412,11 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={onOpenCart}
                   aria-label={`Shopping bag with ${cartCount} items`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[#2B211E] hover:bg-[#F3ECE2] transition-colors relative shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[#261E24] hover:bg-[#F7ECF1] transition-colors relative shrink-0"
                 >
                   <ShoppingBag size={19} strokeWidth={1.75} />
                   {cartCount > 0 && (
-                    <span className="bg-[#2B211E] text-[#FCF9F3] font-mono text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center tabular-nums">
+                    <span className="bg-[#3A2B35] text-[#FDF6F9] font-mono text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center tabular-nums">
                       {cartCount}
                     </span>
                   )}
@@ -425,7 +425,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <Link
                   to="/manifesto"
                   aria-label="The Zoe Manifesto"
-                  className="hidden sm:block w-8 h-8 rounded-full overflow-hidden border border-[#D4C5B9] bg-[#F5EDE2] hover:border-[#85513f] transition-colors shrink-0"
+                  className="hidden sm:block w-8 h-8 rounded-full overflow-hidden border border-[#E2CED8] bg-[#FAF0F4] hover:border-[#C58A9D] transition-colors shrink-0"
                 >
                   <img
                     src={mermaidShellSealImg}
@@ -446,7 +446,7 @@ export const Header: React.FC<HeaderProps> = ({
               id={`mega-menu-${activeMenu}`}
               onMouseEnter={clearCloseTimer}
               onMouseLeave={scheduleCloseMenu}
-              className="hidden lg:block absolute left-0 right-0 top-full bg-[#FCF9F3] border-b border-[#E2D6CA] shadow-[0_24px_48px_rgba(43,33,30,0.12)] animate-fadeIn z-50"
+              className="hidden lg:block absolute left-0 right-0 top-full bg-gradient-to-b from-[#FDF9FB] to-[#F9F4F9] border-b border-[#E5D7E0] shadow-[0_24px_48px_rgba(58,43,53,0.12)] animate-fadeIn z-50"
             >
               <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
                 {/* MEGA MENU 1: SHOP */}

@@ -198,7 +198,7 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
   const currentCase = TRANSFORMATION_CASES[activeCaseIndex];
 
   return (
-    <div className="bg-gradient-to-b from-[#FDF7F2] via-[#FAF1E8] to-[#F7ECE1] min-h-screen animate-fadeIn text-[#2B211E] relative">
+    <div className="bg-gradient-to-b from-[#FEF6F2] via-[#FCF8FA] to-[#F3F8F5] min-h-screen animate-fadeIn text-[#261E24] relative">
       <SectionSubNav
         ariaLabel="Complexion Studio pages"
         breadcrumbs={[
@@ -217,18 +217,18 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
 
       {/* Editorial Hero Header with Seashell Mermaid Background */}
       <section
-        className="relative py-20 sm:py-28 border-b border-[#EADED5] overflow-hidden bg-cover bg-center bg-no-repeat"
+        className="relative py-20 sm:py-28 border-b border-[#E9DCE6] overflow-hidden bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url('${import.meta.env.BASE_URL}assets/aistudio/image_3527ead4.png')`,
         }}
       >
         {/* Editorial Ambient Scrim Overlay for optimal contrast and readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FDF7F2]/88 via-[#FAF1E8]/82 to-[#F7ECE1]/92 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FEF3EC]/88 via-[#FDF1F5]/84 to-[#F5F0FA]/92 backdrop-blur-[1px]" />
         <div className="absolute inset-0 bg-radial-at-c from-transparent via-white/20 to-white/60 pointer-events-none" />
 
         {/* Ambient color blooms */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#E27D86]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#E9B858]/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#E6A4B4]/20 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#B9D8C2]/22 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -249,16 +249,16 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <button
                 onClick={onOpenQuizModal}
-                className="bg-[#2B211E] hover:bg-[#433430] text-white text-xs font-semibold px-7 py-3.5 rounded tracking-wider uppercase transition-all shadow-sm flex items-center space-x-2 group"
+                className="bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-semibold px-7 py-3.5 rounded-lg tracking-wider uppercase transition-all shadow-sm flex items-center space-x-2 group"
               >
-                <Sparkle size={14} className="text-[#d8a48f]" />
+                <Sparkle size={14} className="text-[#F0B8C7]" />
                 <span>Launch 90-Sec Shade Diagnostic</span>
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </button>
 
               <a
                 href="#interactive-transformations"
-                className="bg-white/95 hover:bg-white text-[#2B211E] border border-[#E8DFD5] text-xs font-semibold px-6 py-3.5 rounded tracking-wider uppercase transition-colors shadow-xs"
+                className="bg-white/95 hover:bg-[#FAF0F4] text-[#261E24] border border-[#E7DAE2] text-xs font-semibold px-6 py-3.5 rounded-lg tracking-wider uppercase transition-colors shadow-xs"
               >
                 Inspect Transformations ↓
               </a>
@@ -292,7 +292,7 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
       </section>
 
       {/* Sticky Studio On-Page Jump Bar */}
-      <nav aria-label="On-page studio sections" className="sticky top-[76px] z-30 bg-[#FCF9F3]/95 backdrop-blur-md border-b border-[#E8DFD5] py-2.5">
+      <nav aria-label="On-page studio sections" className="sticky top-[76px] z-30 bg-[#FCF8FA]/95 backdrop-blur-md border-b border-[#E9DCE6] py-2.5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto scrollbar-none py-0.5">
             {[
@@ -305,7 +305,7 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-[11px] font-sans font-medium text-[#4E4542] hover:text-[#2B211E] hover:bg-[#FAF0E6] transition-colors border border-[#E8DFD5] hover:border-[#85513f]"
+                className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-[11px] font-sans font-medium text-[#4E444B] hover:text-[#261E24] hover:bg-[#FAF0F4] transition-colors border border-[#E9DCE6] hover:border-[#C98DA0]"
               >
                 {item.label}
               </a>
@@ -994,8 +994,8 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
               </ul>
             </div>
 
-            <div className="p-7 rounded-2xl bg-[#FCF9F3] border-2 border-[#85513f] space-y-4">
-              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#2F6B43] block">
+            <div className="p-7 rounded-2xl bg-[#EFF7F2] border-2 border-[#3F6451] space-y-4">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#3F6451] block">
                 ZOE Biomimetic Lipid Fusion (BLF™)
               </span>
               <ul className="space-y-3 text-xs font-sans text-[#2B211E]">
@@ -1064,28 +1064,28 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
         </section>
 
         {/* SECTION 7: FINAL CTA BANNER */}
-        <section className="bg-[#2B211E] text-[#FCF9F3] rounded-3xl p-8 sm:p-14 text-center space-y-5 relative overflow-hidden">
+        <section className="bg-gradient-to-br from-[#3A2B37] via-[#463445] to-[#342C3D] text-[#FDF7FA] rounded-3xl p-8 sm:p-14 text-center space-y-5 relative overflow-hidden">
           <div className="max-w-2xl mx-auto space-y-3 relative z-10">
-            <span className="text-[10px] font-sans font-semibold tracking-[0.25em] text-[#d8a48f] uppercase block">
+            <span className="text-[10px] font-sans font-semibold tracking-[0.25em] text-[#F0B8C7] uppercase block">
               BESPOKE CONCIERGE · EST. 2027
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">
               Begin Your Living Complexion Journey
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#E8DFD5] max-w-lg mx-auto leading-relaxed">
+            <p className="font-sans text-xs sm:text-sm text-[#EAE0EC] max-w-lg mx-auto leading-relaxed">
               Take the 90-second diagnostic or receive personal advice from our AI bio-cosmetology specialists. Free exchanges on every bottle.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <button
                 onClick={onOpenQuizModal}
-                className="bg-white hover:bg-[#F2EDE4] text-[#2B211E] text-xs font-semibold px-8 py-4 rounded tracking-wider uppercase transition-all shadow-md"
+                className="bg-white hover:bg-[#FAF0F4] text-[#261E24] text-xs font-semibold px-8 py-4 rounded-lg tracking-wider uppercase transition-all shadow-md"
               >
                 Launch Diagnostic Quiz →
               </button>
               <button
                 onClick={handleAddSampleTrio}
-                className="bg-transparent hover:bg-white/10 text-white border border-[#E8DFD5]/40 text-xs font-semibold px-6 py-4 rounded tracking-wider uppercase transition-colors"
+                className="bg-white/10 hover:bg-white/15 text-white border border-white/25 text-xs font-semibold px-6 py-4 rounded-lg tracking-wider uppercase transition-colors"
               >
                 Order $12 Swatch Trio
               </button>
@@ -1096,8 +1096,8 @@ export const ComplexionStudioPage: React.FC<ComplexionStudioPageProps> = ({
       </div>
 
       {/* Naturally Nude. Thoughtfully Packaged. Section (Placed just above Join The Circle Footer) */}
-      <section className="mt-20 bg-gradient-to-br from-[#F6F5EE] via-[#FAF7F1] to-[#F3F5EC] py-14 sm:py-18 border-t border-[#EADED5] relative overflow-hidden">
-        <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-[#689775]/8 rounded-full blur-3xl pointer-events-none" />
+      <section className="mt-20 bg-gradient-to-br from-[#EDF6F0] via-[#F4FAF6] to-[#EFF5FB] py-14 sm:py-18 border-t border-[#D5E6DA] relative overflow-hidden">
+        <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-[#9FC5AE]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left: Packaging Video (Or0n2PGVh14) */}

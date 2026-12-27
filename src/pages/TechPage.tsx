@@ -7,35 +7,35 @@ import nfcDispenserImg from '../assets/images/nfc_beauty_dispenser_1794515736580
 
 export const TechPage: React.FC = () => {
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 animate-fadeIn">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 animate-fadeIn">
       <TechSubNav active="overview" />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-[#FAF1E8] via-[#FCF7F1] to-[#FCF9F3] py-16 sm:py-24 border-b border-[#EADED5]">
+      <section className="bg-gradient-to-b from-[#EDF6F0] via-[#F2F7FB] to-[#FCF8FA] py-16 sm:py-24 border-b border-[#DCE6E2]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="text-xs font-sans font-medium tracking-[0.18em] text-[#85513f] uppercase">
+          <div className="text-xs font-sans font-medium tracking-[0.18em] text-[#3F6451] uppercase">
             Zoe · Nude Cosmetics · Technology &amp; Infrastructure
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B211E] font-normal leading-[1.12] max-w-4xl mx-auto text-balance">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#261E24] font-normal leading-[1.12] max-w-4xl mx-auto text-balance">
             A Technology Company That Formulates Living Beauty.
           </h1>
 
-          <p className="font-sans text-base text-[#4E4542] max-w-2xl mx-auto leading-relaxed font-light">
+          <p className="font-sans text-base text-[#4E444B] max-w-2xl mx-auto leading-relaxed font-light">
             Our innovation extends beyond the formula. Zoe Nude combines responsible packaging engineering with an app-first, cloud-managed automated retail network—removing unnecessary waste, storefronts, and shipping friction between product and skin.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/about/tech/packaging"
-              className="bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-6 py-3.5 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
+              className="bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-6 py-3.5 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
             >
               <span>Explore Packaging</span>
               <ArrowRight size={14} />
             </Link>
             <Link
               to="/about/tech/distribution"
-              className="bg-white hover:bg-[#FAF1E8] text-[#2B211E] border border-[#DFD2C7] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-6 py-3.5 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
+              className="bg-white hover:bg-[#EFF5FB] text-[#261E24] border border-[#D8E2EC] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-6 py-3.5 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
             >
               <span>Explore Distribution</span>
               <ArrowRight size={14} />
@@ -162,35 +162,35 @@ export const TechPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-[#FAF4EC] rounded-xl p-6 border border-[#EADED5] space-y-2">
-              <div className="text-xs font-sans font-medium text-[#85513f]">01. Formulation</div>
-              <h3 className="font-serif text-xl text-[#2B211E]">Clean Cosmetics</h3>
-              <p className="text-xs text-[#5C4D47] leading-relaxed font-light">
+            <div className="bg-[#FDF4F7] rounded-xl p-6 border border-[#EED9E2] space-y-2">
+              <div className="text-xs font-sans font-medium text-[#8C4B5E]">01. Formulation</div>
+              <h3 className="font-serif text-xl text-[#261E24]">Clean Cosmetics</h3>
+              <p className="text-xs text-[#5C4D57] leading-relaxed font-light">
                 Bio-identical skincare-grade cosmetics formulated in Los Angeles and San Francisco without synthetic baggage.
               </p>
             </div>
 
-            <div className="bg-[#FAF4EC] rounded-xl p-6 border border-[#EADED5] space-y-2">
-              <div className="text-xs font-sans font-medium text-[#55715E]">02. Vessels</div>
-              <h3 className="font-serif text-xl text-[#2B211E]">Bamboo Packaging</h3>
-              <p className="text-xs text-[#5C4D47] leading-relaxed font-light">
+            <div className="bg-[#EFF7F2] rounded-xl p-6 border border-[#D4E7DA] space-y-2">
+              <div className="text-xs font-sans font-medium text-[#3F6451]">02. Vessels</div>
+              <h3 className="font-serif text-xl text-[#261E24]">Bamboo Packaging</h3>
+              <p className="text-xs text-[#5C4D57] leading-relaxed font-light">
                 Refillable structures and compostable bamboo components built for a lighter environmental footprint.
               </p>
             </div>
 
-            <div className="bg-[#FAF4EC] rounded-xl p-6 border border-[#EADED5] space-y-2">
-              <div className="text-xs font-sans font-medium text-[#85513f]">03. Intelligence</div>
-              <h3 className="font-serif text-xl text-[#2B211E]">Zoe App &amp; Cloud</h3>
-              <p className="text-xs text-[#5C4D47] leading-relaxed font-light">
-                <Cloud size={12} className="inline mr-1 text-[#85513f]" />
+            <div className="bg-[#F5F0FA] rounded-xl p-6 border border-[#E2D6EE] space-y-2">
+              <div className="text-xs font-sans font-medium text-[#5D4B7A]">03. Intelligence</div>
+              <h3 className="font-serif text-xl text-[#261E24]">Zoe App &amp; Cloud</h3>
+              <p className="text-xs text-[#5C4D57] leading-relaxed font-light">
+                <Cloud size={12} className="inline mr-1 text-[#5D4B7A]" />
                 Centralized catalog, diagnostics, single-use dispense authorization, and demand analytics.
               </p>
             </div>
 
-            <div className="bg-[#FAF4EC] rounded-xl p-6 border border-[#EADED5] space-y-2">
-              <div className="text-xs font-sans font-medium text-[#85513f]">04. Access</div>
-              <h3 className="font-serif text-xl text-[#2B211E]">NFC Dispensers</h3>
-              <p className="text-xs text-[#5C4D47] leading-relaxed font-light">
+            <div className="bg-[#EFF5FB] rounded-xl p-6 border border-[#D7E3F0] space-y-2">
+              <div className="text-xs font-sans font-medium text-[#3E5A75]">04. Access</div>
+              <h3 className="font-serif text-xl text-[#261E24]">NFC Dispensers</h3>
+              <p className="text-xs text-[#5C4D57] leading-relaxed font-light">
                 Low-energy physical endpoints in hotels, campuses, gyms, and offices with zero storefront overhead.
               </p>
             </div>

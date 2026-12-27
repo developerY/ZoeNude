@@ -45,10 +45,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const productPath = `/product/${product.id}`;
 
   return (
-    <article className="group bg-[#FFFFFF] rounded-xl border border-[#E8DFD5] hover:border-[#85513f] overflow-hidden shadow-[0_4px_20px_rgba(43,33,30,0.03)] hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+    <article className="group bg-[#FFFFFF] rounded-xl border border-[#EADCE3] hover:border-[#C98DA0] overflow-hidden shadow-[0_4px_20px_rgba(58,43,53,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
       <div>
         {/* Top Image Container linking to real Product Detail Page */}
-        <div className="relative aspect-[1/1] w-full overflow-hidden bg-[#FAF6F0] border-b border-[#F0EEE8]">
+        <div className="relative aspect-[1/1] w-full overflow-hidden bg-gradient-to-br from-[#FAF2F5] via-[#FDF9FA] to-[#F3F8F5] border-b border-[#EFE3EA]">
           <Link
             to={productPath}
             aria-label={`Inspect ${product.title}`}
@@ -64,7 +64,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {product.badge && (
             <div className="absolute top-3 left-3 pointer-events-none">
-              <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.14em] uppercase rounded bg-[#FFFFFF]/92 text-[#2B211E] border border-[#E8DFD5] backdrop-blur-xs">
+              <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.14em] uppercase rounded bg-[#FFFFFF]/92 text-[#7D4457] border border-[#EBD7E0] backdrop-blur-xs">
                 {product.badge}
               </span>
             </div>
@@ -74,7 +74,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <button
             type="button"
             onClick={handleQuickViewClick}
-            className="absolute bottom-3 right-3 bg-[#FFFFFF]/95 hover:bg-[#2B211E] text-[#2B211E] hover:text-[#FCF9F3] text-[10px] font-sans font-semibold tracking-[0.12em] uppercase px-3 py-1.5 rounded-lg border border-[#E8DFD5] shadow-sm flex items-center space-x-1.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all"
+            className="absolute bottom-3 right-3 bg-[#FFFFFF]/95 hover:bg-[#3A2B35] text-[#261E24] hover:text-[#FDF7FA] text-[10px] font-sans font-semibold tracking-[0.12em] uppercase px-3 py-1.5 rounded-lg border border-[#E7D8E0] shadow-sm flex items-center space-x-1.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all"
           >
             <Eye size={12} />
             <span>Quick View</span>
@@ -84,11 +84,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Content Section */}
         <div className="p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-sans font-semibold tracking-[0.16em] uppercase text-[#6E625D]">
+            <span className="text-[10px] font-sans font-semibold tracking-[0.16em] uppercase text-[#73626D]">
               {product.category}
             </span>
-            <div className="flex items-center space-x-1 text-[#2B211E]">
-              <Star size={12} className="fill-[#85513f] text-[#85513f]" />
+            <div className="flex items-center space-x-1 text-[#261E24]">
+              <Star size={12} className="fill-[#C57D93] text-[#C57D93]" />
               <span className="text-[11px] font-sans font-medium text-[#2B211E] tabular-nums">
                 {product.rating}
               </span>
@@ -145,8 +145,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Bottom Bar: Price & Add Button */}
-      <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#F0EEE8] flex items-center justify-between">
-        <span className="font-sans font-medium text-base text-[#2B211E] tabular-nums">
+      <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#F0E5EC] flex items-center justify-between">
+        <span className="font-sans font-medium text-base text-[#261E24] tabular-nums">
           ${product.price}
         </span>
 
@@ -155,8 +155,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           onClick={handleAdd}
           className={`text-xs font-sans font-semibold tracking-wider uppercase px-4 py-2 rounded-lg transition-all duration-200 flex items-center space-x-1.5 ${
             isAdded
-              ? 'bg-[#2F6B43] text-white'
-              : 'bg-[#F6F3ED] hover:bg-[#2B211E] text-[#2B211E] hover:text-white border border-[#E8DFD5] hover:border-[#2B211E]'
+              ? 'bg-[#3F6451] text-white'
+              : 'bg-[#FAF0F4] hover:bg-[#3A2B35] text-[#261E24] hover:text-white border border-[#EBD7E0] hover:border-[#3A2B35]'
           }`}
         >
           {isAdded ? (

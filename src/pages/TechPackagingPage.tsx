@@ -101,41 +101,41 @@ export const TechPackagingPage: React.FC = () => {
   const activeSpec = layerDetails[activeLayer];
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 animate-fadeIn">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 animate-fadeIn">
       <TechSubNav active="packaging" />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#F7F5EE] via-[#FAF7F1] to-[#F3F5EC] py-16 sm:py-20 border-b border-[#EADED5]">
+      <section className="bg-gradient-to-br from-[#EDF6F0] via-[#F4FAF6] to-[#EFF5FB] py-16 sm:py-20 border-b border-[#D5E6DA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-1">
-                <span className="font-serif text-lg tracking-wider text-[#2B211E] block">Zoe</span>
-                <span className="text-[11px] font-sans font-semibold tracking-[0.2em] text-[#55715E] uppercase block">
+                <span className="font-serif text-lg tracking-wider text-[#261E24] block">Zoe</span>
+                <span className="text-[11px] font-sans font-semibold tracking-[0.2em] text-[#3F6451] uppercase block">
                   NUDE COSMETICS · PACKAGING INNOVATION
                 </span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B211E] font-normal leading-[1.1] text-balance">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#261E24] font-normal leading-[1.1] text-balance">
                 Nude by Nature. Kind to Nature.
               </h1>
 
-              <p className="text-xs font-sans font-semibold tracking-[0.18em] text-[#85513f] uppercase">
+              <p className="text-xs font-sans font-semibold tracking-[0.18em] text-[#8C4B5E] uppercase">
                 Beauty With a Lighter Footprint
               </p>
 
-              <p className="font-sans text-sm sm:text-base text-[#4E4542] leading-relaxed font-light max-w-xl">
+              <p className="font-sans text-sm sm:text-base text-[#4E444B] leading-relaxed font-light max-w-xl">
                 Our packaging direction connects the true meaning of <em>Nude</em>—natural, authentic, uncomplicated—with a clear commitment to more responsible materials. From refillable exterior vessels to compostable bamboo packaging components, nothing stands between formulation purity and environmental care.
               </p>
 
-              <p className="text-xs font-sans text-[#5C4D47] bg-white/90 border border-[#E4DDD4] rounded-xl p-4 leading-relaxed">
+              <p className="text-xs font-sans text-[#4E444B] bg-white/90 border border-[#D5E6DA] rounded-xl p-4 leading-relaxed">
                 <strong>Material Precision Standard:</strong> We use the term <em>compostable bamboo packaging</em> strictly where the actual packaging components meet the relevant compostability requirements—keeping every sustainability claim verifiable as our materials scale.
               </p>
 
               <div className="pt-1 flex flex-wrap gap-3">
                 <Link
                   to="/about/tech/packaging/engineering"
-                  className="bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
+                  className="bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
                 >
                   <span>Materials &amp; Manufacturing Monograph</span>
                   <ArrowRight size={14} />
@@ -194,8 +194,8 @@ export const TechPackagingPage: React.FC = () => {
                     onClick={() => setActiveLayer(tab.id)}
                     className={`text-left px-4 py-3 rounded-xl border text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#2B211E] text-[#FCF9F3] border-[#2B211E]'
-                        : 'bg-white text-[#4E4542] border-[#E4DDD4] hover:border-[#85513f] hover:text-[#2B211E]'
+                        ? 'bg-[#3A2B35] text-[#FDF7FA] border-[#3A2B35]'
+                        : 'bg-white text-[#4E444B] border-[#E4DAE6] hover:border-[#3F6451] hover:text-[#261E24]'
                     }`}
                   >
                     {tab.label}
@@ -256,21 +256,21 @@ export const TechPackagingPage: React.FC = () => {
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 to="/about/tech/packaging/engineering"
-                className="bg-[#2B211E] hover:bg-[#433430] text-[#FCF9F3] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
+                className="bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
               >
                 <span>Engineering Monograph</span>
                 <ArrowRight size={14} />
               </Link>
               <Link
                 to="/shop"
-                className="bg-white hover:bg-[#FAF1E8] text-[#2B211E] border border-[#DFD2C7] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
+                className="bg-white hover:bg-[#FAF0F4] text-[#261E24] border border-[#E7DAE2] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
               >
                 <span>Shop Formulations</span>
                 <ArrowRight size={14} />
               </Link>
               <Link
                 to="/about/tech/distribution"
-                className="bg-white hover:bg-[#FAF1E8] text-[#2B211E] border border-[#DFD2C7] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
+                className="bg-white hover:bg-[#EFF5FB] text-[#261E24] border border-[#DCE4EE] text-xs font-sans font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-lg transition-colors inline-flex items-center space-x-2 whitespace-nowrap shrink-0"
               >
                 <span>Next: Distribution Network</span>
                 <ArrowRight size={14} />
@@ -283,11 +283,11 @@ export const TechPackagingPage: React.FC = () => {
       {/* Ten Packaging Ethos Principles */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
         <div className="max-w-2xl mb-10 space-y-2">
-          <div className="flex items-center space-x-2 text-xs font-sans text-[#85513f] uppercase tracking-[0.16em]">
+          <div className="flex items-center space-x-2 text-xs font-sans text-[#8C4B5E] uppercase tracking-[0.16em]">
             <ShieldCheck size={14} />
             <span>Zoe Nude Packaging Language</span>
           </div>
-          <h2 className="font-serif text-3xl text-[#2B211E] font-normal text-balance">
+          <h2 className="font-serif text-3xl text-[#261E24] font-normal text-balance">
             Ten Expressions of Beauty Without the Excess
           </h2>
         </div>
@@ -298,20 +298,20 @@ export const TechPackagingPage: React.FC = () => {
               key={item.num}
               className={`rounded-xl p-6 border transition-colors ${
                 item.featured
-                  ? 'bg-[#2B211E] text-[#FCF9F3] border-[#2B211E]'
-                  : 'bg-white text-[#2B211E] border-[#E4DDD4]'
+                  ? 'bg-gradient-to-br from-[#3A2B37] via-[#463445] to-[#342C3D] text-[#FDF7FA] border-[#57455A]'
+                  : 'bg-white text-[#261E24] border-[#E7DAE2]'
               }`}
             >
               <div className="flex items-baseline justify-between gap-4 mb-2">
                 <span
                   className={`font-mono tabular-nums text-xs ${
-                    item.featured ? 'text-[#d8a48f]' : 'text-[#85513f]'
+                    item.featured ? 'text-[#F0B8C7]' : 'text-[#8C4B5E]'
                   }`}
                 >
                   {item.num}.
                 </span>
                 {item.featured && (
-                  <span className="text-[11px] font-sans font-medium text-[#d8a48f]">
+                  <span className="text-[11px] font-sans font-medium text-[#F0B8C7]">
                     Flagship Brand Direction
                   </span>
                 )}

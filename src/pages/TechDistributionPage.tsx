@@ -167,47 +167,47 @@ export const TechDistributionPage: React.FC = () => {
   const currentStep = purchaseSteps[activeStep];
 
   return (
-    <div className="bg-[#FCF9F3] min-h-screen pb-24 animate-fadeIn">
+    <div className="bg-[#FCF8FA] min-h-screen pb-24 animate-fadeIn">
       <TechSubNav active="distribution" />
 
       {/* Hero Section: Brand Positioning */}
-      <section className="bg-gradient-to-br from-[#FAF2EB] via-[#FDF6F0] to-[#F5ECE1] py-16 sm:py-20 border-b border-[#EADED5]">
+      <section className="bg-gradient-to-br from-[#EFF5FB] via-[#F5F0FA] to-[#FDF2F6] py-16 sm:py-20 border-b border-[#E3DCE8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-1">
-                <span className="font-serif text-lg tracking-wider text-[#2B211E] block">Zoe</span>
-                <span className="text-[11px] font-sans font-semibold tracking-[0.2em] text-[#85513f] uppercase block">
+                <span className="font-serif text-lg tracking-wider text-[#261E24] block">Zoe</span>
+                <span className="text-[11px] font-sans font-semibold tracking-[0.2em] text-[#3E5A75] uppercase block">
                   NUDE COSMETICS · DISTRIBUTION ARCHITECTURE
                 </span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B211E] font-normal leading-[1.1] text-balance">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#261E24] font-normal leading-[1.1] text-balance">
                 Beauty. Without the Baggage.
               </h1>
 
-              <p className="font-serif italic text-lg sm:text-xl text-[#85513f]">
+              <p className="font-serif italic text-lg sm:text-xl text-[#8C4B5E]">
                 No stores. No shipping. No unnecessary overhead.
               </p>
 
-              <p className="font-sans text-sm sm:text-base text-[#4E4542] leading-relaxed font-light max-w-xl">
+              <p className="font-sans text-sm sm:text-base text-[#4E444B] leading-relaxed font-light max-w-xl">
                 We are building a new distribution model for cosmetics—combining a beauty brand, a mobile commerce platform, and a cloud-managed network of localized automated dispensers. <strong>The app is the store. The machine is fulfillment.</strong>
               </p>
 
-              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-[#E6D9CE]">
+              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-[#E3DCE8]">
                 <div>
-                  <span className="text-xs font-sans font-semibold text-[#2B211E] block">No Individual Shipping</span>
-                  <span className="text-xs text-[#6E625D] font-light">Direct local collection</span>
+                  <span className="text-xs font-sans font-semibold text-[#261E24] block">No Individual Shipping</span>
+                  <span className="text-xs text-[#6B5B66] font-light">Direct local collection</span>
                 </div>
                 <div>
-                  <span className="text-xs font-sans font-semibold text-[#2B211E] block">No Traditional Checkouts</span>
-                  <span className="text-xs text-[#6E625D] font-light">24/7 app-authorized access</span>
+                  <span className="text-xs font-sans font-semibold text-[#261E24] block">No Traditional Checkouts</span>
+                  <span className="text-xs text-[#6B5B66] font-light">24/7 app-authorized access</span>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border border-[#E4DDD4] bg-white shadow-lg">
+              <div className="rounded-2xl overflow-hidden border border-[#E3DCE8] bg-white shadow-lg">
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={nfcDispenserImg}
@@ -216,8 +216,8 @@ export const TechDistributionPage: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-5 flex items-center justify-between text-xs text-[#5C4D47] bg-[#FAF6F0] border-t border-[#EADED5]">
-                  <span className="font-medium text-[#2B211E]">Zoe Nude Simple Dispenser Endpoint</span>
+                <div className="p-5 flex items-center justify-between text-xs text-[#5C4D57] bg-[#F7F3FA] border-t border-[#E3DCE8]">
+                  <span className="font-medium text-[#261E24]">Zoe Nude Simple Dispenser Endpoint</span>
                   <span>NFC Authorized · Mechanical Release</span>
                 </div>
               </div>

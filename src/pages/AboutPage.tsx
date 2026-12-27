@@ -123,7 +123,7 @@ export const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-gradient-to-b from-[#FDF7F2] via-[#FAF1E8] to-[#F7ECE1] min-h-screen pb-24 animate-fadeIn">
+    <div className="bg-gradient-to-b from-[#F7F2FB] via-[#FCF8FA] to-[#F1F8F4] min-h-screen pb-24 animate-fadeIn">
       <SectionSubNav
         ariaLabel="House & Labs navigation"
         breadcrumbs={[
@@ -133,71 +133,71 @@ export const AboutPage: React.FC = () => {
         ]}
         items={HOUSE_SUB_NAV}
       />
-      {/* Editorial Hero Banner with Rainbow Skintone Ambient Multi-Glow */}
-      <section className="bg-gradient-to-r from-[#FAF2EB] via-[#FDF6F0] to-[#F5ECE1] py-16 sm:py-24 border-b border-[#EADED5] relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#E27D86]/8 rounded-full blur-3xl pointer-events-none" />
+      {/* Editorial Hero Banner with Soft Couture Pastel Wash */}
+      <section className="bg-gradient-to-r from-[#F4EEFA] via-[#FDF1F5] to-[#EFF5FB] py-16 sm:py-24 border-b border-[#E8DCE8] relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#E6A4B4]/18 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Column: Story Header */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              <div className="inline-flex items-center space-x-2 text-[11px] font-sans font-semibold tracking-[0.2em] text-[#85513f] uppercase">
+              <div className="inline-flex items-center space-x-2 text-[11px] font-sans font-semibold tracking-[0.2em] text-[#5D4B7A] uppercase">
                 <Compass size={14} />
                 <span>AI-POWERED BIO-COSMETOLOGY LAB · LOS ANGELES & SAN FRANCISCO</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B211E] font-normal leading-[1.15]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#261E24] font-normal leading-[1.15]">
                 The Future of Beauty Is Being Formulated.
               </h1>
 
-              <p className="font-serif text-lg sm:text-xl text-[#85513f] italic font-normal">
+              <p className="font-serif text-lg sm:text-xl text-[#8C4B5E] italic font-normal">
                 Where Artificial Intelligence Meets the Science of Beauty.
               </p>
 
               {/* The Core Brand Philosophy Callout */}
-              <div className="p-5 bg-white/95 rounded-2xl border border-[#85513f]/30 space-y-2 shadow-xs">
+              <div className="p-5 bg-white/95 rounded-2xl border border-[#E7D8E4] space-y-2 shadow-xs">
                 <div className="flex items-center space-x-2">
-                  <span className="font-serif font-bold text-sm tracking-wide text-[#2B211E]">THE UNDERLYING PHILOSOPHY</span>
-                  <span className="text-[#85513f] font-light text-base">·</span>
-                  <span className="font-sans font-semibold text-[10.5px] uppercase tracking-wider text-[#85513f]">CELEBRATE YOUR NATURAL BEAUTY</span>
+                  <span className="font-serif font-bold text-sm tracking-wide text-[#261E24]">THE UNDERLYING PHILOSOPHY</span>
+                  <span className="text-[#8C4B5E] font-light text-base">·</span>
+                  <span className="font-sans font-semibold text-[10.5px] uppercase tracking-wider text-[#8C4B5E]">CELEBRATE YOUR NATURAL BEAUTY</span>
                 </div>
-                <p className="font-serif italic text-sm sm:text-base text-[#2B211E] leading-relaxed">
+                <p className="font-serif italic text-sm sm:text-base text-[#261E24] leading-relaxed">
                   &ldquo;Cosmetics should never make someone feel that their natural self isn&rsquo;t enough. They should make someone feel even more comfortable, confident, and free to be themselves.&rdquo;
                 </p>
-                <div className="pt-2 flex flex-wrap gap-2 text-[10.5px] font-sans text-[#6E625D]">
-                  <span className="bg-[#FAF2EB] px-2.5 py-0.5 rounded-full">Feel free. Feel beautiful. Feel like you.</span>
-                  <span className="bg-[#FAF2EB] px-2.5 py-0.5 rounded-full">Enhance your beauty. Never hide it.</span>
-                  <span className="bg-[#FAF2EB] px-2.5 py-0.5 rounded-full">Nothing to hide. Everything to love.</span>
+                <div className="pt-2 flex flex-wrap gap-2 text-[10.5px] font-sans text-[#4E444B]">
+                  <span className="bg-[#FDF1F5] border border-[#EED8E1] px-2.5 py-0.5 rounded-full">Feel free. Feel beautiful. Feel like you.</span>
+                  <span className="bg-[#EDF6F0] border border-[#D4E7DA] px-2.5 py-0.5 rounded-full">Enhance your beauty. Never hide it.</span>
+                  <span className="bg-[#F4EEFA] border border-[#E2D6EE] px-2.5 py-0.5 rounded-full">Nothing to hide. Everything to love.</span>
                 </div>
               </div>
 
-              <p className="font-sans text-sm sm:text-base text-[#4E4542] leading-relaxed max-w-2xl font-light">
+              <p className="font-sans text-sm sm:text-base text-[#4E444B] leading-relaxed max-w-2xl font-light">
                 Zoe – Nude Cosmetics is an AI-powered Bio-Cosmetology Lab redefining the science of beauty. At the intersection of artificial intelligence, advanced bioscience, and cosmetic innovation, we are pioneering a new approach to cosmetic research and formulation. Every formulation begins with AI-driven R&D, leveraging cutting-edge biological science and computational intelligence to explore new possibilities.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
                   to="/shop"
-                  className="bg-[#2B211E] hover:bg-[#433430] text-white text-xs font-semibold px-7 py-3.5 rounded tracking-wider uppercase transition-colors inline-flex items-center space-x-2"
+                  className="bg-[#3A2B35] hover:bg-[#523C4B] text-[#FDF7FA] text-xs font-semibold px-7 py-3.5 rounded-lg tracking-wider uppercase transition-colors inline-flex items-center space-x-2"
                 >
                   <span>Explore The Formulations</span>
                   <ArrowRight size={14} />
                 </Link>
                 <Link
                   to="/about/tech"
-                  className="bg-white hover:bg-[#FAF0E6] text-[#2B211E] border border-[#2B211E] text-xs font-semibold px-7 py-3.5 rounded tracking-wider uppercase transition-colors inline-flex items-center space-x-2"
+                  className="bg-white hover:bg-[#EDF6F0] text-[#261E24] border border-[#C9DBD0] text-xs font-semibold px-7 py-3.5 rounded-lg tracking-wider uppercase transition-colors inline-flex items-center space-x-2"
                 >
                   <span>Tech &amp; Infrastructure</span>
                   <ArrowRight size={14} />
                 </Link>
                 <Link
                   to="/shade-finder"
-                  className="bg-transparent hover:bg-[#FAF0E6] text-[#2B211E] border border-[#2B211E] text-xs font-semibold px-7 py-3.5 rounded tracking-wider uppercase transition-colors"
+                  className="bg-white/75 hover:bg-[#FAF0F4] text-[#261E24] border border-[#E2D2DD] text-xs font-semibold px-7 py-3.5 rounded-lg tracking-wider uppercase transition-colors"
                 >
                   Find Your Match
                 </Link>
                 <Link
                   to="/about/contact"
-                  className="text-xs font-sans font-semibold tracking-[0.14em] uppercase text-[#85513f] hover:text-[#2B211E] transition-colors inline-flex items-center space-x-1.5 whitespace-nowrap shrink-0 px-2 py-2"
+                  className="text-xs font-sans font-semibold tracking-[0.14em] uppercase text-[#8C4B5E] hover:text-[#261E24] transition-colors inline-flex items-center space-x-1.5 whitespace-nowrap shrink-0 px-2 py-2"
                 >
                   <span>Contact Us</span>
                   <ArrowRight size={14} />
@@ -208,7 +208,7 @@ export const AboutPage: React.FC = () => {
             {/* Right Column: Handcrafted Brand Crest Artwork */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-sm sm:max-w-md">
-                <div className="rounded-3xl overflow-hidden border-2 border-[#E8DFD5] shadow-2xl bg-[#F5EDE2] p-2 group hover:shadow-3xl transition-shadow duration-500">
+                <div className="rounded-3xl overflow-hidden border-2 border-[#E9DCE6] shadow-2xl bg-gradient-to-br from-[#FAF0F4] via-[#F7F2FB] to-[#EFF7F2] p-2 group hover:shadow-3xl transition-shadow duration-500">
                   <img
                     src={`${import.meta.env.BASE_URL}assets/aistudio/image_1f17fb6c.png`}
                     alt="Zoe · Nude Cosmetics Embossed Insignia - Beautifully You. Naturally Free."
@@ -260,27 +260,27 @@ export const AboutPage: React.FC = () => {
       <NudeMagicSection />
 
       {/* The Atelier Origin Film: The Birth of Living Beauty */}
-      <section className="bg-gradient-to-b from-[#2B211E] via-[#352824] to-[#2B211E] text-white py-20 border-b border-[#4A3832] relative overflow-hidden">
+      <section className="bg-gradient-to-b from-[#2E2636] via-[#372D41] to-[#2B3140] text-white py-20 border-b border-[#4A3E57] relative overflow-hidden">
         {/* Subtle iridescent chromatic glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-r from-[#E27D86]/10 via-[#E9B858]/10 via-[#689775]/10 to-[#8F79B2]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-r from-[#E8A5B8]/16 via-[#A9CCB4]/14 to-[#C2B1DC]/16 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-            <div className="inline-flex items-center space-x-2 text-[10px] font-sans font-semibold tracking-[0.25em] text-[#d8a48f] uppercase bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10">
-              <Film size={13} className="text-[#d8a48f]" />
+            <div className="inline-flex items-center space-x-2 text-[10px] font-sans font-semibold tracking-[0.25em] text-[#F0B8C7] uppercase bg-white/8 px-3.5 py-1.5 rounded-full border border-white/15">
+              <Film size={13} className="text-[#F0B8C7]" />
               <span>ATELIER CINÉMA · ORIGIN FILM</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl text-[#FAF6F0] font-normal leading-tight">
+            <h2 className="font-serif text-3xl sm:text-5xl text-[#FDF7FA] font-normal leading-tight">
               The Birth of Living Beauty
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#D1C7BD] leading-relaxed max-w-2xl mx-auto">
+            <p className="font-sans text-xs sm:text-sm text-[#DFD5E3] leading-relaxed max-w-2xl mx-auto">
               Like Aphrodite emerging from the oceanic foam, ZOE celebrates the vital living force born from water, sunlight, and raw skin. Unadorned, unmasked, and defining the category of Nude Cosmetics.
             </p>
           </div>
 
           {/* Cinema Frame */}
           <div className="max-w-5xl mx-auto relative group">
-            <div className="relative rounded-3xl overflow-hidden border-2 border-[#52413C] shadow-[0_25px_60px_rgba(0,0,0,0.5)] bg-black aspect-[16/9]">
+            <div className="relative rounded-3xl overflow-hidden border-2 border-[#594B66] shadow-[0_25px_60px_rgba(0,0,0,0.45)] bg-black aspect-[16/9]">
               <video
                 ref={videoRef}
                 src="/assets/aistudio/Mermaid_emerging_from_seashell_20261022111320_e18bee16.mp4"

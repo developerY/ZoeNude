@@ -186,10 +186,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen bg-[#FCF9F3] text-[#1C1C18] font-sans selection:bg-[#d8a48f]/30 selection:text-[#2B211E] flex flex-col justify-between">
+      <div className="min-h-screen bg-[#FCF8FA] text-[#261E24] font-sans selection:bg-[#E7B5C4]/35 selection:text-[#261E24] flex flex-col justify-between">
         {toastMessage && (
-          <div className="fixed bottom-6 right-6 z-50 bg-[#2B211E] text-[#FCF9F3] px-5 py-3 rounded-lg shadow-2xl border border-[#4E4542] flex items-center space-x-2 text-xs font-sans tracking-wide animate-slideUp">
-            <Check size={14} className="text-[#d8a48f]" />
+          <div className="fixed bottom-6 right-6 z-50 bg-[#352630] text-[#FDF8FA] px-5 py-3 rounded-lg shadow-2xl border border-[#5B4554] flex items-center space-x-2 text-xs font-sans tracking-wide animate-slideUp">
+            <Check size={14} className="text-[#EAB8C6]" />
             <span>{toastMessage}</span>
           </div>
         )}

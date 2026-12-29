@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SectionSubNav } from '../components/navigation/SectionSubNav';
+import { MinimalYouTubePlayer } from '../components/MinimalYouTubePlayer';
 import { HOUSE_SUB_NAV } from '../utils/navigation';
 import imgCheekWarmth from '../assets/images/usecase_cheek_warmth_1798330585267.jpg';
 import imgOliveGolden from '../assets/images/usecase_olive_golden_daylight_1798330586052.jpg';
@@ -371,24 +372,36 @@ export const UseCasesPage: React.FC = () => {
       {/* Masthead */}
       <section className="border-b border-[#E5D8E5] bg-gradient-to-br from-[#EFF5FB] via-[#FAF2F7] to-[#FCF8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-12 sm:pb-12">
-          <div className="max-w-3xl space-y-3">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-[#6B5B66]">
-              <span className="font-semibold tracking-[0.18em] uppercase text-[#3E5A75] text-[11px]">
-                Formulation Scenarios
-              </span>
-              <span aria-hidden="true" className="text-[#D4C5D3]">
-                ·
-              </span>
-              <span className="tabular-nums">{USE_CASES.length} Intended Applications</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left: Masthead Copy */}
+            <div className="lg:col-span-6 space-y-3.5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-sans text-[#6B5B66]">
+                <span className="font-semibold tracking-[0.18em] uppercase text-[#3E5A75] text-[11px]">
+                  Formulation Scenarios
+                </span>
+                <span aria-hidden="true" className="text-[#D4C5D3]">
+                  ·
+                </span>
+                <span className="tabular-nums">{USE_CASES.length} Intended Applications</span>
+              </div>
+
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#261E24] font-normal leading-[1.08] tracking-tight text-balance">
+                Real-World Use Cases
+              </h1>
+
+              <p className="font-sans text-sm sm:text-[15px] text-[#4E444B] leading-relaxed font-light max-w-xl">
+                Practical formulation scenarios outlining the skin conditions, lighting environments, and climates ZOE bio-lipid products are engineered for—along with why conventional makeup often falls short and how to apply each formula.
+              </p>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#261E24] font-normal leading-[1.08] tracking-tight text-balance">
-              Real-World Use Cases
-            </h1>
-
-            <p className="font-sans text-sm sm:text-[15px] text-[#4E444B] leading-relaxed font-light max-w-2xl">
-              Practical formulation scenarios outlining the skin conditions, lighting environments, and climates ZOE bio-lipid products are engineered for—along with why conventional makeup often falls short and how to apply each formula.
-            </p>
+            {/* Right: Distraction-Free Featured Video (Play / Stop Only) */}
+            <div className="lg:col-span-6">
+              <MinimalYouTubePlayer
+                videoId="7FI9H68_urE"
+                title="Zoe Nude Cosmetics Use Cases Film"
+                enableEnglishCaptions
+              />
+            </div>
           </div>
         </div>
       </section>

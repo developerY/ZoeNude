@@ -1,5 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Play, Square } from 'lucide-react';
+import {
+  isTrackAlreadyEnglish,
+  resolveCaptionModules,
+  selectEnglishCaptionTrack,
+  type YouTubeCaptionTrack,
+  type YouTubeTranslationLanguage,
+} from '../utils/youtubeCaptions';
 
 interface MinimalYouTubePlayerProps {
   videoId: string;
@@ -8,16 +15,102 @@ interface MinimalYouTubePlayerProps {
   className?: string;
 }
 
+interface YTPlayerInstance {
+  playVideo?: () => void;
+  pauseVideo?: () => void;
+  stopVideo?: () => void;
+  seekTo?: (seconds: number, allowSeekAhead?: boolean) => void;
+  unMute?: () => void;
+  setVolume?: (volume: number) => void;
+  loadModule?: (moduleName: string) => void;
+  unloadModule?: (moduleName: string) => void;
+  getOptions?: (moduleName?: string) => string[];
+  getOption?: (moduleName: string, option: string) => unknown;
+  setOption?: (moduleName: string, option: string, value: unknown) => void;
+}
+
+interface YTNamespace {
+  Player: new (
+    elementId: string | HTMLElement,
+    options: {
+      host?: string;
+      events?: {
+        onReady?: (event: { target: YTPlayerInstance }) => void;
+        onStateChange?: (event: { target: YTPlayerInstance; data: number }) => void;
+        onApiChange?: (event: { target: YTPlayerInstance }) => void;
+      };
+    }
+  ) => YTPlayerInstance;
+}
+
+declare global {
+  interface Window {
+    YT?: YTNamespace;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let ytApiPromise: Promise<YTNamespace | null> | null = null;
+
+function loadYouTubeIframeApi(): Promise<YTNamespace | null> {
+  if (typeof window === 'undefined') {
+    return Promise.resolve(null);
+  }
+  if (window.YT?.Player) {
+    return Promise.resolve(window.YT);
+  }
+  if (ytApiPromise) {
+    return ytApiPromise;
+  }
+
+  ytApiPromise = new Promise((resolve) => {
+    const previousCallback = window.onYouTubeIframeAPIReady;
+    const timeoutId = window.setTimeout(() => {
+      resolve(window.YT?.Player ? window.YT : null);
+    }, 6000);
+
+    window.onYouTubeIframeAPIReady = () => {
+      window.clearTimeout(timeoutId);
+      if (typeof previousCallback === 'function') {
+        previousCallback();
+      }
+      resolve(window.YT?.Player ? window.YT : null);
+    };
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.youtube.com/iframe_api"]'
+    );
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      script.onerror = () => {
+        window.clearTimeout(timeoutId);
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    }
+  });
+
+  return ytApiPromise;
+}
+
 export const MinimalYouTubePlayer: React.FC<MinimalYouTubePlayerProps> = ({
   videoId,
   title,
   enableEnglishCaptions = true,
   className,
 }) => {
+  const reactId = useId().replace(/:/g, '');
+  const iframeId = `minimal-yt-${reactId}`;
+
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<YTPlayerInstance | null>(null);
+  const playerReadyRef = useRef(false);
   const iframeLoadedRef = useRef(false);
   const pendingPlayRef = useRef(false);
   const revealTimeoutRef = useRef<number | null>(null);
+  const captionRetryTimeoutsRef = useRef<number[]>([]);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isVideoVisible, setIsVideoVisible] = useState(false);
@@ -53,6 +146,13 @@ export const MinimalYouTubePlayer: React.FC<MinimalYouTubePlayerProps> = ({
     }
   };
 
+  const clearCaptionRetries = () => {
+    for (const id of captionRetryTimeoutsRef.current) {
+      window.clearTimeout(id);
+    }
+    captionRetryTimeoutsRef.current = [];
+  };
+
   const scheduleRevealFallback = () => {
     clearRevealTimeout();
     revealTimeoutRef.current = window.setTimeout(() => {
@@ -60,16 +160,186 @@ export const MinimalYouTubePlayer: React.FC<MinimalYouTubePlayerProps> = ({
     }, 550);
   };
 
-  const applyCaptionPreference = () => {
-    if (enableEnglishCaptions) {
-      postCommand('loadModule', ['captions']);
-      postCommand('setOption', ['captions', 'track', { languageCode: 'en' }]);
-      postCommand('setOption', ['cc', 'track', { languageCode: 'en' }]);
-    } else {
-      postCommand('unloadModule', ['captions']);
-      postCommand('setOption', ['captions', 'track', {}]);
+  const applyCaptionPreference = (playerOverride?: YTPlayerInstance | null): boolean => {
+    const player = playerOverride ?? playerRef.current;
+
+    if (!enableEnglishCaptions) {
+      if (player) {
+        try {
+          player.unloadModule?.('captions');
+          player.setOption?.('captions', 'track', {});
+        } catch {
+          // Ignore YouTube module errors
+        }
+      } else {
+        postCommand('unloadModule', ['captions']);
+        postCommand('setOption', ['captions', 'track', {}]);
+      }
+      return true;
+    }
+
+    if (player && playerReadyRef.current) {
+      try {
+        const availableModules = player.getOptions?.();
+        const captionModules = resolveCaptionModules(availableModules);
+        let englishConfirmed = false;
+
+        for (const mod of captionModules) {
+          player.loadModule?.(mod);
+
+          const currentTrack = player.getOption?.(mod, 'track') as
+            | YouTubeCaptionTrack
+            | undefined;
+          if (isTrackAlreadyEnglish(currentTrack)) {
+            englishConfirmed = true;
+            continue;
+          }
+
+          const tracklist = player.getOption?.(mod, 'tracklist') as
+            | YouTubeCaptionTrack[]
+            | undefined;
+          const translationLanguages = player.getOption?.(mod, 'translationLanguages') as
+            | YouTubeTranslationLanguage[]
+            | undefined;
+
+          const targetTrack = selectEnglishCaptionTrack(
+            tracklist,
+            translationLanguages,
+            currentTrack
+          );
+          player.setOption?.(mod, 'track', targetTrack);
+
+          const updatedTrack = player.getOption?.(mod, 'track') as
+            | YouTubeCaptionTrack
+            | undefined;
+          if (isTrackAlreadyEnglish(updatedTrack)) {
+            englishConfirmed = true;
+          }
+        }
+
+        return englishConfirmed;
+      } catch {
+        // Fall through to postMessage fallback
+      }
+    }
+
+    postCommand('loadModule', ['captions']);
+    postCommand('setOption', [
+      'captions',
+      'track',
+      {
+        languageCode: 'en',
+        translationLanguage: { languageCode: 'en', languageName: 'English' },
+      },
+    ]);
+    return false;
+  };
+
+  const scheduleCaptionSyncRetries = (playerOverride?: YTPlayerInstance | null) => {
+    clearCaptionRetries();
+    if (!enableEnglishCaptions) {
+      return;
+    }
+
+    const delays = [350, 950, 2000, 3500];
+    for (const delay of delays) {
+      const id = window.setTimeout(() => {
+        if (applyCaptionPreference(playerOverride)) {
+          clearCaptionRetries();
+        }
+      }, delay);
+      captionRetryTimeoutsRef.current.push(id);
     }
   };
+
+  const handleStateUpdate = (state: number, player?: YTPlayerInstance | null) => {
+    if (state === 1) {
+      clearRevealTimeout();
+      setIsPlaying(true);
+      setIsVideoVisible(true);
+      if (!applyCaptionPreference(player)) {
+        scheduleCaptionSyncRetries(player);
+      }
+    } else if (state === 3) {
+      applyCaptionPreference(player);
+    } else if (state === 0 || state === 2 || state === 5) {
+      clearRevealTimeout();
+      clearCaptionRetries();
+      setIsPlaying(false);
+      setIsVideoVisible(false);
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+
+    loadYouTubeIframeApi().then((YT) => {
+      if (cancelled || !YT?.Player || !iframeRef.current) {
+        return;
+      }
+
+      try {
+        playerRef.current = new YT.Player(iframeRef.current, {
+          host: 'https://www.youtube-nocookie.com',
+          events: {
+            onReady: ({ target }) => {
+              if (cancelled) return;
+              playerRef.current = target;
+              playerReadyRef.current = true;
+              applyCaptionPreference(target);
+              target.unMute?.();
+              target.setVolume?.(100);
+
+              if (pendingPlayRef.current) {
+                pendingPlayRef.current = false;
+                target.playVideo?.();
+                scheduleRevealFallback();
+                scheduleCaptionSyncRetries(target);
+              }
+            },
+            onApiChange: ({ target }) => {
+              if (cancelled) return;
+              playerRef.current = target;
+              applyCaptionPreference(target);
+            },
+            onStateChange: ({ target, data }) => {
+              if (cancelled) return;
+              playerRef.current = target;
+              handleStateUpdate(data, target);
+            },
+          },
+        });
+      } catch {
+        // Fallback postMessage transport remains active
+      }
+    });
+
+    const handleMessage = (e: MessageEvent) => {
+      if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) {
+        return;
+      }
+      try {
+        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (data?.event === 'infoDelivery' && data.info) {
+          if (typeof data.info.playerState === 'number') {
+            handleStateUpdate(data.info.playerState, playerRef.current);
+          }
+        }
+      } catch {
+        // Ignore non-JSON postMessage payloads
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => {
+      cancelled = true;
+      clearRevealTimeout();
+      clearCaptionRetries();
+      window.removeEventListener('message', handleMessage);
+      playerReadyRef.current = false;
+      playerRef.current = null;
+    };
+  }, [enableEnglishCaptions, videoId]);
 
   const handleIframeLoad = () => {
     iframeLoadedRef.current = true;
@@ -84,57 +354,33 @@ export const MinimalYouTubePlayer: React.FC<MinimalYouTubePlayerProps> = ({
 
       if (pendingPlayRef.current) {
         pendingPlayRef.current = false;
-        postCommand('playVideo');
+        if (playerRef.current && playerReadyRef.current) {
+          playerRef.current.playVideo?.();
+        } else {
+          postCommand('playVideo');
+        }
         scheduleRevealFallback();
+        scheduleCaptionSyncRetries();
       }
     }
   };
 
-  useEffect(() => {
-    const handleMessage = (e: MessageEvent) => {
-      if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) {
-        return;
-      }
-      try {
-        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-        if (data?.event === 'infoDelivery' && data.info) {
-          if (typeof data.info.playerState === 'number') {
-            if (data.info.playerState === 1) {
-              clearRevealTimeout();
-              setIsPlaying(true);
-              setIsVideoVisible(true);
-              applyCaptionPreference();
-            } else if (
-              data.info.playerState === 0 ||
-              data.info.playerState === 2 ||
-              data.info.playerState === 5
-            ) {
-              clearRevealTimeout();
-              setIsPlaying(false);
-              setIsVideoVisible(false);
-            }
-          }
-        }
-      } catch {
-        // Ignore non-JSON postMessage payloads
-      }
-    };
-
-    window.addEventListener('message', handleMessage);
-    return () => {
-      clearRevealTimeout();
-      window.removeEventListener('message', handleMessage);
-    };
-  }, [enableEnglishCaptions]);
-
   const handlePlay = () => {
     setIsPlaying(true);
-    if (iframeLoadedRef.current) {
+    if (playerRef.current && playerReadyRef.current) {
+      applyCaptionPreference(playerRef.current);
+      playerRef.current.unMute?.();
+      playerRef.current.setVolume?.(100);
+      playerRef.current.playVideo?.();
+      scheduleRevealFallback();
+      scheduleCaptionSyncRetries(playerRef.current);
+    } else if (iframeLoadedRef.current) {
       applyCaptionPreference();
       postCommand('unMute');
       postCommand('setVolume', [100]);
       postCommand('playVideo');
       scheduleRevealFallback();
+      scheduleCaptionSyncRetries();
     } else {
       pendingPlayRef.current = true;
     }
@@ -143,9 +389,16 @@ export const MinimalYouTubePlayer: React.FC<MinimalYouTubePlayerProps> = ({
   const handleStop = () => {
     pendingPlayRef.current = false;
     clearRevealTimeout();
-    postCommand('stopVideo');
-    postCommand('seekTo', [0, true]);
-    postCommand('pauseVideo');
+    clearCaptionRetries();
+    if (playerRef.current && playerReadyRef.current) {
+      playerRef.current.stopVideo?.();
+      playerRef.current.seekTo?.(0, true);
+      playerRef.current.pauseVideo?.();
+    } else {
+      postCommand('stopVideo');
+      postCommand('seekTo', [0, true]);
+      postCommand('pauseVideo');
+    }
     setIsPlaying(false);
     setIsVideoVisible(false);
   };
@@ -166,6 +419,7 @@ export const MinimalYouTubePlayer: React.FC<MinimalYouTubePlayerProps> = ({
       }
     >
       <iframe
+        id={iframeId}
         ref={iframeRef}
         src={embedUrl}
         title={title}

@@ -19,6 +19,7 @@ import {
   INGREDIENT_CODEX,
 } from '../../data/journalData';
 import { BLOG_POSTS } from '../../data/blogData';
+import { SKINCARE_TUTORIAL_PAGES } from '../../data/skincareTutorialData';
 import {
   CommandSearchGroup,
   CommandSearchItem,
@@ -34,6 +35,7 @@ const FILTER_GROUPS: ('ALL' | CommandSearchGroup)[] = [
   'ALL',
   'Pages',
   'Formulations',
+  'Tutorials',
   'Articles',
   'Beauty Tips',
   'Science Blog',
@@ -43,6 +45,7 @@ const FILTER_GROUPS: ('ALL' | CommandSearchGroup)[] = [
 const GROUP_ICONS: Record<CommandSearchGroup, React.ReactNode> = {
   Pages: <Compass size={14} className="text-[#85513f]" />,
   Formulations: <ShoppingBag size={14} className="text-[#85513f]" />,
+  Tutorials: <BookOpen size={14} className="text-[#8C4B5E]" />,
   Articles: <BookOpen size={14} className="text-[#85513f]" />,
   'Beauty Tips': <Sparkles size={14} className="text-[#85513f]" />,
   'Science Blog': <GraduationCap size={14} className="text-[#85513f]" />,
@@ -69,6 +72,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           tips: QUICK_BEAUTY_TIPS,
           blogPosts: BLOG_POSTS,
           codex: INGREDIENT_CODEX,
+          tutorials: SKINCARE_TUTORIAL_PAGES,
         },
         activeGroup === 'ALL' ? 4 : 12
       ),

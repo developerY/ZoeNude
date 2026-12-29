@@ -5,6 +5,7 @@ import {
   Product,
   QuickBeautyTip,
 } from '../types';
+import type { TutorialChapter } from '../data/skincareTutorialData';
 
 export interface ShopCategoryMeta {
   slug: string;
@@ -122,6 +123,7 @@ export function getEditorialSubNav(counts: {
   tips: number;
   codex: number;
   science: number;
+  tutorials?: number;
 }): SectionNavItem[] {
   return [
     {
@@ -130,6 +132,12 @@ export function getEditorialSubNav(counts: {
       end: true,
       activePrefix: '/editorial/articles',
       meta: `${counts.articles}`,
+    },
+    {
+      label: 'Tutorials',
+      to: '/editorial/tutorials',
+      activePrefix: '/editorial/tutorials',
+      meta: `${counts.tutorials ?? 6} Pages`,
     },
     { label: 'Beauty Tips', to: '/editorial/tips', meta: `${counts.tips} Rules` },
     { label: 'INCI Codex', to: '/editorial/codex', meta: `${counts.codex}` },
@@ -174,6 +182,7 @@ export function resolveLegacyJournalRedirect(
 export type CommandSearchGroup =
   | 'Pages'
   | 'Formulations'
+  | 'Tutorials'
   | 'Articles'
   | 'Beauty Tips'
   | 'Science Blog'
@@ -245,6 +254,14 @@ export const SITE_PAGES: SitePageEntry[] = [
     subtitle: 'In-depth guides on Epidermal Melt, undertone matching & skin prep',
     to: '/editorial',
     keywords: ['articles', 'monographs', 'guides', 'editorial', 'journal'],
+    meta: 'Editorial',
+  },
+  {
+    id: 'page-tutorials',
+    title: 'Skincare Tutorials (6-Page Complete Guide)',
+    subtitle: 'The Complete Science of Youthful Skin: hydration, workouts, diet & K-beauty',
+    to: '/editorial/tutorials',
+    keywords: ['tutorial', 'tutorials', 'youthful skin', 'hydration', 'workouts', 'diet', 'korean skincare', 'sunscreen', 'retinoids'],
     meta: 'Editorial',
   },
   {
@@ -343,6 +360,7 @@ export interface SiteIndexData {
   tips: QuickBeautyTip[];
   blogPosts: BlogPost[];
   codex: IngredientCodexEntry[];
+  tutorials?: TutorialChapter[];
 }
 
 export function searchSiteIndex(
@@ -356,7 +374,7 @@ export function searchSiteIndex(
     // Curated quick-launch destinations when query is empty
     return [
       ...SITE_PAGES.filter((p) =>
-        ['page-shop', 'page-studio', 'page-editorial', 'page-tips', 'page-codex', 'page-science'].includes(p.id)
+        ['page-shop', 'page-studio', 'page-editorial', 'page-tutorials', 'page-tips', 'page-codex', 'page-science'].includes(p.id)
       ).map((p) => ({
         id: p.id,
         group: 'Pages' as const,
@@ -417,6 +435,29 @@ export function searchSiteIndex(
       to: `/product/${prod.id}`,
       meta: `$${prod.price}`,
       image: prod.image,
+    });
+  }
+
+  const matchedTutorials = (data.tutorials ?? [])
+    .filter(
+      (tut) =>
+        tut.title.toLowerCase().includes(q) ||
+        tut.shortTitle.toLowerCase().includes(q) ||
+        tut.subtitle.toLowerCase().includes(q) ||
+        tut.excerpt.toLowerCase().includes(q) ||
+        tut.pillarLabel.toLowerCase().includes(q) ||
+        `page ${tut.pageNumber}`.includes(q)
+    )
+    .slice(0, maxPerGroup);
+
+  for (const tut of matchedTutorials) {
+    results.push({
+      id: `tut-${tut.id}`,
+      group: 'Tutorials',
+      title: tut.title,
+      subtitle: `${tut.pillarLabel} · ${tut.readTime}`,
+      to: `/editorial/tutorials/${tut.slug}`,
+      meta: `Page ${String(tut.pageNumber).padStart(2, '0')}`,
     });
   }
 

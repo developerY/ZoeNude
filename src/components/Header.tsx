@@ -18,6 +18,7 @@ import {
   INGREDIENT_CODEX,
 } from '../data/journalData';
 import { BLOG_POSTS } from '../data/blogData';
+import { SKINCARE_TUTORIAL_PAGES } from '../data/skincareTutorialData';
 import { SHOP_CATEGORIES } from '../utils/navigation';
 
 interface HeaderProps {
@@ -147,6 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
     location.pathname.startsWith('/transformations');
   const isEditorialActive =
     location.pathname.startsWith('/editorial') ||
+    location.pathname.startsWith('/tutorial') ||
     location.pathname.startsWith('/journal') ||
     location.pathname.startsWith('/blog');
   const isHouseActive =
@@ -687,6 +689,12 @@ export const Header: React.FC<HeaderProps> = ({
                             meta: `${JOURNAL_ARTICLES.length} Guides`,
                           },
                           {
+                            title: 'Skincare Tutorials',
+                            desc: 'Complete 6-page guide to youthful skin, hydration & K-beauty',
+                            to: '/editorial/tutorials',
+                            meta: `${SKINCARE_TUTORIAL_PAGES.length} Pages`,
+                          },
+                          {
                             title: 'Beauty Tips Playbook',
                             desc: 'Illustrated daily rules for breathable wear',
                             to: '/editorial/tips',
@@ -1102,6 +1110,11 @@ export const Header: React.FC<HeaderProps> = ({
                         label: 'Atelier Articles',
                         meta: `${JOURNAL_ARTICLES.length}`,
                         to: '/editorial',
+                      },
+                      {
+                        label: 'Skincare Tutorials',
+                        meta: `${SKINCARE_TUTORIAL_PAGES.length} Pages`,
+                        to: '/editorial/tutorials',
                       },
                       {
                         label: 'Beauty Tips Playbook',

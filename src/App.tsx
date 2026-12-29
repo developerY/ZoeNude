@@ -37,6 +37,8 @@ import { BeautyTipsPage } from './pages/BeautyTipsPage';
 import { IngredientCodexPage } from './pages/IngredientCodexPage';
 import { ScienceBlogPage } from './pages/ScienceBlogPage';
 import { SciencePostDetailPage } from './pages/SciencePostDetailPage';
+import { TutorialsPage } from './pages/TutorialsPage';
+import { TutorialDetailPage } from './pages/TutorialDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PRODUCTS, ALL_SHADES } from './data/cosmeticsData';
@@ -274,6 +276,11 @@ export default function App() {
             />
             <Route path="/editorial/tips" element={<BeautyTipsPage />} />
             <Route path="/editorial/codex" element={<IngredientCodexPage />} />
+            <Route path="/editorial/tutorials" element={<TutorialsPage />} />
+            <Route
+              path="/editorial/tutorials/:slug"
+              element={<TutorialDetailPage onAddToCart={handleAddToCart} />}
+            />
             <Route path="/editorial/science" element={<ScienceBlogPage />} />
             <Route
               path="/editorial/science/:slug"
@@ -303,6 +310,8 @@ export default function App() {
             <Route path="/journal" element={<LegacyJournalRedirect />} />
             <Route path="/blog" element={<LegacyBlogRedirect />} />
             <Route path="/beauty-tips" element={<Navigate to="/editorial/tips" replace />} />
+            <Route path="/tutorials" element={<Navigate to="/editorial/tutorials" replace />} />
+            <Route path="/tutorial" element={<Navigate to="/editorial/tutorials" replace />} />
             <Route path="/community" element={<Navigate to="/use-cases" replace />} />
             <Route path="/the-collective" element={<Navigate to="/use-cases" replace />} />
             <Route path="/collective" element={<Navigate to="/use-cases" replace />} />

@@ -4,14 +4,19 @@ export type TutorialImageKey =
   | 'workouts'
   | 'nutrition'
   | 'korean-actives'
-  | 'blueprints';
+  | 'blueprints'
+  | 'personalization-safety'
+  | 'barrier-calm-care'
+  | 'budget-chemistry'
+  | 'dermatology-vigilance';
 
 export type TutorialPillar =
   | 'ALL'
   | 'BIOLOGY_HYDRATION'
   | 'FITNESS_NUTRITION'
   | 'KBEAUTY_ACTIVES'
-  | 'PROCEDURES_ROUTINES';
+  | 'PROCEDURES_ROUTINES'
+  | 'PERSONALIZATION_SAFETY';
 
 export interface TutorialBulletItem {
   lead?: string;
@@ -24,10 +29,26 @@ export interface TutorialTable {
   rows: string[][];
 }
 
+export interface TutorialFigure {
+  imageKey: TutorialImageKey;
+  alt: string;
+  caption: string;
+}
+
+export interface TutorialSubsection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: TutorialBulletItem[];
+  secondaryParagraphs?: string[];
+  secondaryBullets?: TutorialBulletItem[];
+}
+
 export interface TutorialSection {
   id: string;
   heading: string;
+  figure?: TutorialFigure;
   paragraphs?: string[];
+  subsections?: TutorialSubsection[];
   bullets?: TutorialBulletItem[];
   ordered?: TutorialBulletItem[];
   table?: TutorialTable;
@@ -51,16 +72,17 @@ export interface TutorialChapter {
   keyTakeaway: string;
   introParagraphs: string[];
   sections: TutorialSection[];
+  disclaimer?: string;
   relatedProductIds: string[];
 }
 
 export const TUTORIAL_SERIES_META = {
   seriesTitle: 'The Complete Science of Youthful Skin',
   seriesSubtitle:
-    'Hydration, Workouts, Diet, and South Korean Skincare Insights',
-  totalPages: 6,
+    'Hydration, Workouts, Diet, South Korean Skincare, Personalization & Safety',
+  totalPages: 7,
   summary:
-    'An evidence-calibrated, six-part reference tutorial integrating peer-reviewed dermatology, exercise physiology, nutritional biochemistry, and South Korean barrier science into a practical blueprint for lifelong skin resilience.',
+    'An evidence-calibrated, seven-part reference tutorial integrating peer-reviewed dermatology, exercise physiology, nutritional biochemistry, South Korean barrier science, phototype personalization, budget chemistry, and clinical red-flag vigilance.',
 };
 
 export const TUTORIAL_PILLARS: {
@@ -68,7 +90,7 @@ export const TUTORIAL_PILLARS: {
   label: string;
   range: string;
 }[] = [
-  { id: 'ALL', label: 'All 6 Pages', range: 'P01–P06' },
+  { id: 'ALL', label: 'All 7 Pages', range: 'P01–P07' },
   {
     id: 'BIOLOGY_HYDRATION',
     label: 'Aging & Hydration',
@@ -88,6 +110,11 @@ export const TUTORIAL_PILLARS: {
     id: 'PROCEDURES_ROUTINES',
     label: 'Procedures & Blueprints',
     range: 'P06',
+  },
+  {
+    id: 'PERSONALIZATION_SAFETY',
+    label: 'Personalization & Safety',
+    range: 'P07',
   },
 ];
 
@@ -750,5 +777,346 @@ export const SKINCARE_TUTORIAL_PAGES: TutorialChapter[] = [
       },
     ],
     relatedProductIds: ['bio-lipid-restorative-primer', 'skin-veil-luminous-tint', 'alabaster-silk-finishing-powder'],
+  },
+
+  // =========================================================================
+  // PAGE 07
+  // =========================================================================
+  {
+    id: 'tutorial-07',
+    slug: 'personalization-budget-dermatology-red-flags',
+    pageNumber: 7,
+    shortTitle: 'Personalization & Safety',
+    title: 'Personalization, Budget & Dermatology Red-Flags Guide',
+    subtitle:
+      'Calibrating routines by Fitzpatrick phototype, chronic conditions, and decade—plus where to save vs. splurge and when to seek clinical care',
+    pillar: 'PERSONALIZATION_SAFETY',
+    pillarLabel: 'Personalization, Budget & Safety',
+    readTime: '8–9 min read',
+    imageKey: 'personalization-safety',
+    imageAlt:
+      'Six natural mineral pigment swatches spanning Fitzpatrick skin tones from pale alabaster to deep espresso arranged on warm cream travertine stone beside a frosted mineral sunscreen bottle and a brass optical lens',
+    imageCaption:
+      'Fig. 07 — Evidence-based skincare succeeds through context: tailoring photoprotection, active intensity, and procedural choices across Fitzpatrick Types I–VI, chronic conditions, and every decade of life.',
+    excerpt:
+      'Apply skin-longevity science through three final filters: calibrating by phototype, skin condition, and decade; investing strictly where formulation chemistry justifies the price; and recognizing toxic products, skin-cancer signs, and urgent dermatology red flags.',
+    keyTakeaway:
+      'Respect your phototype’s pigment biology, calm underlying inflammation before chasing potent anti-aging actives, put your budget into high-compliance sunscreen and clinically validated medicine rather than prestige jars, and treat persistent symptoms or changing spots with timely dermatologic care.',
+    introParagraphs: [
+      'Even the strongest clinical skincare science fails when applied without context. A high-strength glycolic acid serum that brightens resilient, photoaged skin can trigger weeks of burning erythema in a rosacea patient; an ablative resurfacing laser that smooths wrinkles safely on fair skin carries a steep risk of persistent hyperpigmentation on brown or Black skin; and a $180 luxury moisturizer rarely outperforms a fragrance-free drugstore formula built around proven barrier lipids.',
+      'Turning skin-longevity principles into lifelong results requires three final filters: calibrating routines to your phototype, skin condition, and stage of life; spending money only where formulation chemistry genuinely justifies the price; and recognizing the toxic products, skin-cancer warning signs, and urgent symptoms that call for stepping away from home routines and consulting a board-certified dermatologist.',
+    ],
+    sections: [
+      {
+        id: 'fitzpatrick-phototype-personalization',
+        heading: 'Personalizing by Phototype: Fitzpatrick Skin Types I–VI',
+        paragraphs: [
+          'Developed by dermatologist Dr. Thomas Fitzpatrick in 1975, the Fitzpatrick Skin Type (FST) scale classifies skin from Type I (pale skin that always burns and never tans) through Type VI (deeply pigmented skin that rarely or never burns and tans deeply). Clinicians emphasize that FST measures ultraviolet (UV) reactivity, not race or ancestry. Self-reporting also has well-documented limitations across diverse populations, because people with melanin-rich skin experience fewer classic sunburns and interpret tanning differently—leading modern clinical research to rely on reflectance spectrophotometers (which distinguish baseline pigment from hemoglobin redness) and population-specific tools such as the Japanese Skin Type scale.',
+        ],
+        subsections: [
+          {
+            heading: "Melanin's Double-Edged Biology",
+            paragraphs: [
+              'Differences in melanin amount, melanosome size, and pigment ratio directly shape how skin ages and responds to treatment. Darker skin tones contain larger melanocytes with a higher ratio of brown-black eumelanin to yellow-red pheomelanin, distributed throughout the upper epidermis where it degrades more slowly. In classic photobiology measurements by Kaidbey et al. (1979), Black epidermis demonstrated an intrinsic UVB sun protection factor of roughly SPF 13.4 compared with SPF 3.4 in White epidermis—cutting UVB transmission to the dermis by nearly 75% and UVA transmission by nearly 70%. Darker skin also exhibits tighter stratum corneum cohesion, requiring an average of 16.6 tape strips to disrupt the barrier versus 10.3 strips in fair skin.',
+              'That built-in photoprotection delays coarse photoaging wrinkles and reduces overall skin-cancer incidence, yet it creates three distinct clinical vulnerabilities:',
+            ],
+            bullets: [
+              {
+                lead: 'Visible Light & Stubborn Pigment:',
+                text: 'Intrinsic SPF 13.4 does not stop cumulative UV DNA damage or skin cancer. Moreover, epidermal melanin acts as a mediator of pigmentation triggered by visible light (400–600 nm), particularly high-energy blue-violet light (400–450 nm) activating opsin-3 receptors on melanocytes—driving refractory melasma and uneven tone in Fitzpatrick Types IV–VI.',
+              },
+              {
+                lead: 'Masked Inflammation & Post-Inflammatory Hyperpigmentation (PIH):',
+                text: 'Classic pink or red erythema is often muted or invisible on richly pigmented skin, appearing instead as subtle darkening, warmth, contour swelling, or more prominent pores. Even mild acne, eczema, or irritating anti-aging actives can stimulate excess melanocyte activity, leaving dark marks that linger for months or years.',
+              },
+              {
+                lead: 'Keloid Susceptibility & Procedural Pigment Risk:',
+                text: 'Darker skin tones contain larger, more numerous dermal fibroblasts and mount stronger inflammatory wound-healing responses, skewing keloid formation heavily toward Skin of Color. Energy-based treatments demand conservative settings: fractional laser PIH rates rose sharply by phototype in clinical cohorts—from 0.26% in FST II to 2.6% in FST III, 11.6% in FST IV, and 33% in FST V—while ablative CO2 resurfacing caused hyperpigmentation in 37% of treated patients overall (predominantly darker phototypes) and 30–50% of FST IV–V patients in split-face trials. By contrast, non-thermal microneedling, insulated radiofrequency microneedling (MNRF), and FDA-studied biostimulatory fillers (calcium hydroxylapatite and poly-L-lactic acid) show markedly lower pigment and scarring risks in FST IV–VI.',
+              },
+            ],
+          },
+        ],
+        table: {
+          caption: 'Clinical photoprotection, topical, and procedural calibration across Fitzpatrick Skin Types I–VI.',
+          headers: [
+            'Phototype Group',
+            'Primary Aging & Safety Priorities',
+            'Daily Photoprotection & Topicals',
+            'In-Office Procedural Caution',
+          ],
+          rows: [
+            [
+              'FST I–II (Fair; burns easily, tans minimally)',
+              'High sunburn, photoaging, and non-melanoma/melanoma skin cancer risk.',
+              'Broad-spectrum SPF 50+ daily; classic retinoids, L-ascorbic acid, and glycolic/lactic acids generally tolerated with standard titration.',
+              'Broad procedural compatibility (lasers, IPL, medium peels), still requiring diligent pre- and post-care SPF.',
+            ],
+            [
+              'FST III–IV (Medium to olive/light brown)',
+              'Mixed photoaging and high susceptibility to solar lentigines, melasma, and PIH.',
+              'Broad-spectrum SPF 30–50+ with strong UVA1/PA++++ defense; iron-oxide tinted SPF for melasma; layer 2–5% niacinamide, azelaic acid, or tranexamic acid alongside retinoids.',
+              'Moderate PIH risk with ablative lasers and IPL; favor low-fluence 1064 nm laser toning, RF microneedling, or gentle superficial peels.',
+            ],
+            [
+              'FST V–VI (Brown to deeply pigmented)',
+              'Hyperpigmentation (PIH, melasma), keloid tendency, and delayed detection of acral skin cancers.',
+              'SPF 30–50+ prioritizing zero-white-cast chemical/bemotrizinol or shade-matched iron-oxide tinted filters (or strong UVA1 + anti-pigment topical if tints are unsuitable); choose gentler PHAs, azelaic acid, 2–5% niacinamide, alpha-arbutin, and slow retinoid titration.',
+              'Avoid aggressive ablative resurfacing and uncalibrated IPL/532 nm lasers due to high PIH/hypopigmentation risk; seek clinicians experienced in Skin of Color for RF microneedling, tailored superficial peels, or fillers.',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'chronic-skin-conditions-allergies',
+        heading: 'Adapting Anti-Aging for Chronic Skin Conditions and Allergies',
+        figure: {
+          imageKey: 'barrier-calm-care',
+          alt: 'Fragrance-free triple-lipid ceramide cream swirl beside translucent white petrolatum balm droplets, clear hyaluronic gel, and a ceramic bowl of lukewarm water on honed pale limestone',
+          caption:
+            'Fig. 07b — Controlling inflammation and restoring barrier lipids comes first in rosacea, eczema, acne, and contact-allergy-prone skin before introducing potent anti-aging actives.',
+        },
+        paragraphs: [
+          'Standard anti-aging protocols assume an intact, calm stratum corneum. When underlying inflammation or barrier dysfunction is present, controlling the condition comes first—because chronic inflammation itself accelerates dermal breakdown and dyspigmentation.',
+        ],
+        subsections: [
+          {
+            heading: 'Rosacea-Prone Skin',
+            paragraphs: [
+              'Rosacea causes hyperreactive vasculature and a fragile moisture barrier, making aggressive exfoliation counterproductive. Sun exposure is the most frequent flare trigger—cited by over 81% of patients—alongside hot weather, wind, emotional stress, strenuous exercise, hot beverages, spicy foods, and alcohol (especially red wine). In National Rosacea Society patient surveys, top cosmetic irritants included alcohol (66%), witch hazel (30%), fragrance (30%), menthol (21%), peppermint oil (14%), and eucalyptus oil (13%). The American Academy of Dermatology (AAD) similarly advises avoiding camphor, glycolic acid, lactic acid, sodium lauryl sulfate, urea, astringents, toners, scrubs, and heavy waterproof foundations.',
+            ],
+            bullets: [
+              {
+                lead: 'How to adapt:',
+                text: 'Cleanse twice daily with lukewarm water (never hot or icy), fingertips only, and a mild fragrance-free non-soap wash. Let skin dry completely before applying prescribed rosacea therapies (such as azelaic acid, metronidazole, or ivermectin) and wait 5–10 minutes before sealing with a fragrance-free cream (less likely to sting than gels or lotions) rich in ceramides, hyaluronic acid, and niacinamide. Finish mornings with a fragrance-free mineral sunscreen (zinc oxide or titanium dioxide, tinted if desired). Track personal triggers in a 2-to-3-week diary, and introduce low-dose retinoids only cautiously with a dermatologist’s guidance—remembering that stinging or flushing signals barrier distress, not an active "working".',
+              },
+            ],
+          },
+          {
+            heading: 'Eczema (Atopic Dermatitis) and Chronically Dry Skin',
+            paragraphs: [
+              'Atopic dermatitis (AD) is driven by filaggrin deficiency, ceramide depletion, elevated surface pH, and Staphylococcus aureus colonization (present in 70–90% of lesions), which ignite immune cascades that further suppress lipid synthesis. Anti-aging care must center on structural lipid replacement: pH-balanced syndet cleansers, lukewarm washing, and ceramide-dominant triple-lipid moisturizers combining ceramides, cholesterol, and free fatty acids—clinical reviews show physiologic 3:1:1 triple-lipid therapy restores barrier integrity and calms inflammation comparably to mid-potency topical steroids. During dry, non-infected flares, the dermatologic soak-and-smear technique (soaking in plain water for 20 minutes followed immediately by plain white petrolatum) traps moisture, curbs transepidermal water loss (TEWL), and upregulates antimicrobial peptides and filaggrin, achieving 90–100% clearance in 90% of evaluated patients. Introduce anti-aging actives only on calm, non-flaring skin, favoring gentle niacinamide (2–5%), PHAs, or heavily moisturized low-strength retinoids.',
+            ],
+          },
+          {
+            heading: 'Oily and Acne-Prone Skin',
+            paragraphs: [
+              'Stripping oily skin with harsh foaming detergents backfires by injuring the barrier without curbing sebaceous gland biology. Use a lightweight, non-comedogenic hyaluronic-acid or glycerin gel-lotion alongside 2–5% niacinamide to balance oil and reinforce barrier lipids. For dual acne control and photoaging defense, adapalene (available over the counter at 0.1% and by prescription at 0.3%, where it matched tretinoin 0.05% for photoaging over 24 weeks) offers photostability, intrinsic anti-inflammatory activity, selective nuclear receptor binding (RAR-beta and RAR-gamma), and roughly half the irritation-related discontinuation rate of tretinoin (1.3% vs. 2.4%). Pairing acne treatments such as adapalene/benzoyl peroxide with a ceramide cleanser and moisturizer significantly cuts TEWL, dryness, and redness without blunting acne clearance (97.8% patient satisfaction in a randomized trial). If using benzoyl peroxide, stick to 2.5% (matching higher concentrations with less irritation) and keep it separated from tretinoin, retinol, and L-ascorbic acid to avoid chemical oxidation.',
+            ],
+          },
+          {
+            heading: 'Navigating Hidden Contact Allergens',
+            paragraphs: [
+              'When skin persistently burns or develops itchy patches despite "gentle" products, allergic contact dermatitis (ACD) is a prime suspect. The AAD notes that fragrances trigger more allergic contact dermatitis than any other skincare ingredient. Look strictly for fragrance-free labels—not "unscented" (which may hide masking fragrances) and not "hypoallergenic" (an unregulated marketing term).',
+              'Large-scale North American Contact Dermatitis Group (NACDG) patch-testing data offer surprising consumer takeaways. Across 50,799 tested patients (1994–2016), 22.3% reacted to at least one preservative, led by methylisothiazolinone (MI, 12.2%), formaldehyde (7.8%), and quaternium-15 (7.7%)—whereas widely demonized parabens (1.0%), benzyl alcohol (0.3%), and phenoxyethanol (0.2%) ranked among the least allergenic preservatives. Following the European Commission’s 2015 ban on MCI/MI in leave-on products and gradual industry reformulation, the 2023–2024 NACDG patch-test report documented declining isothiazolinone allergy in North America—but rising positivity to "mild, plant-derived" alkyl glucoside surfactants and the lanolin marker Amerchol L101. Because natural or "clean" branding offers no shield against sensitization, introduce only one new product every 1–2 weeks and patch-test it on the inner forearm, neck, or jawline for several days first.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'decade-by-decade-calibration',
+        heading: 'Decade-by-Decade Calibration: 20s Through 70s and Beyond',
+        paragraphs: [
+          "Your skin's lipid output, hormonal signaling, and repair speed evolve continuously, so an optimal regimen shifts from lightweight prevention in early adulthood to lipid-rich barrier stewardship later in life.",
+        ],
+        bullets: [
+          {
+            lead: 'Your 20s — Lock In Prevention:',
+            text: 'Dermal collagen begins declining roughly 1% per year in early adulthood even before visible lines appear. Anchor a low-friction baseline: gentle cleansing (especially at bedtime and after sweating), a lightweight non-comedogenic moisturizer as needed, daily broad-spectrum SPF 30+, and early treatment of persistent acne (salicylic acid, 2.5% benzoyl peroxide, or OTC adapalene 0.1%) to avoid permanent scarring and PIH. Aggressive multi-acid anti-aging stacks are unnecessary here.',
+          },
+          {
+            lead: 'Your 30s — Defend Collagen and Early Tone Shifts:',
+            text: 'Fine expression lines, subtle texture changes, early eye-area volume changes, and adult hormonal acne often emerge. Add a morning vitamin C antioxidant serum beneath sunscreen, start an evening retinoid (adapalene 0.1%, stabilized retinol, or retinaldehyde), and incorporate optional gentle exfoliation once or twice weekly if your barrier stays calm.',
+          },
+          {
+            lead: 'Your 40s and 50s — Target Cumulative Pigment and Menopausal Thinning:',
+            text: 'Decades of UV exposure surface as dark spots and uneven tone, while perimenopause and menopause trigger steep estrogen loss—driving roughly 30% dermal collagen depletion in the first 5 postmenopausal years and a 2.1% annual decline thereafter, alongside thinning skin and dropping ceramide quality. Switch to creamy, alcohol-free, fragrance-free cleansers; upgrade to a cholesterol-inclusive triple-lipid moisturizer paired with glycerin and hyaluronic acid (cholesterol-dominant 3:1:1 lipid blends specifically accelerated barrier recovery in chronologically aged human skin); commit to twice-weekly progressive resistance training to counteract dermal thinning; and discuss systemic HRT (when indicated for broader menopausal symptoms) or localized prescription topical estrogens with a physician.',
+          },
+          {
+            lead: 'Your 60s, 70s, and Beyond — Preserve Barrier Lipids and Whole-Body Exposure Zones:',
+            text: 'Chronologically mature skin loses oil, thins noticeably, and dries easily across the face, ears, neck, chest, and hands. Follow AAD mature-skin adjustments: keep showers or baths to 5–10 minutes with warm (never hot) water; wash with gentle moisturizing cleansers (cleansing the face once in the evening is often enough for very dry skin); apply a rich fragrance-free cream or ointment within 3 minutes of bathing while skin is damp; run a regularly cleaned humidifier in dry indoor air; wear gloves for gardening or household chemicals; continue daily SPF across every exposed surface; keep tolerable retinoids in rotation (reducing frequency if irritation occurs); and stay attentive to new or changing spots.',
+          },
+          {
+            lead: 'Life-Stage Pause — Pregnancy and Breastfeeding:',
+            text: 'Discontinue all topical and oral retinoids and hydroquinone, and check salicylic acid above 2% or benzoyl peroxide with your clinician. Rely on mineral sunscreen (ideally iron-oxide tinted to curb pregnancy melasma), vitamin C, niacinamide (2–5%), azelaic acid, glycolic acid (10% or lower), and fragrance-free barrier moisturizers, confirming gentle alternatives such as bakuchiol with your obstetrician.',
+          },
+        ],
+      },
+      {
+        id: 'skincare-budget-blueprint',
+        heading: 'The Skincare Budget Blueprint: Where to Save vs. Where to Splurge',
+        figure: {
+          imageKey: 'budget-chemistry',
+          alt: 'Opaque dark amber airless pump bottle, minimalist brushed-aluminum pharmacy ointment tube, frosted daily sunscreen bottle, and clear borosilicate glass beaker on cream travertine stone in morning sunlight',
+          caption:
+            'Fig. 07c — Spend selectively where formulation chemistry justifies the price: airless stability for labile antioxidants and cosmetic elegance for daily sunscreen, while saving on cleansers, petrolatum, and regulated retinoids.',
+        },
+        paragraphs: [
+          'Dermatology evidence reveals an uncomfortable truth for prestige beauty marketing: price and clinical efficacy rarely move together. In independent Consumer Reports and dermatologic comparisons, luxury-priced wrinkle creams failed to outperform drugstore formulas—including a 12-week wrinkle evaluation in which a roughly $19 cream beat far pricier jars—largely because luxury labels frequently use the exact same cosmetic active concentrations as affordable lines while charging for packaging, fragrance, and brand prestige.',
+          'Nowhere is this value inversion starker than in retinoids. Since its 2016 U.S. OTC switch, adapalene 0.1% gel retails for roughly $12–$15 for a multi-month supply, and generic prescription tretinoin averages $16–$25 per month with pharmacy discount coupons—delivering decades of randomized clinical proof for dermal collagen synthesis that eclipses $150–$200 prestige "retinol" serums.',
+          'What happens when a gold-standard luxury formula loses patent protection? The expiration of SkinCeuticals C E Ferulic’s 20-year U.S. patent (US 7,179,841) on March 22, 2025 created a real-world test case. Although the original serum still retails near $182, dozens of lower-cost L-ascorbic acid + vitamin E + ferulic acid lookalikes entered the market. As University of Cincinnati cosmetic chemist Kelly Dobos cautions, matching a published ingredient list does not automatically replicate clinical performance, because patents rarely disclose exact raw-material grades, manufacturing tolerances, or stability controls. Even so, budget-conscious buyers do not need $180 vitamin C: look for reasonably priced 10–15% L-ascorbic acid serums formulated below pH 3.5 in opaque or airless packaging (discarding any bottle that oxidizes dark orange-brown), or choose stable, budget-friendly derivatives like ethyl ascorbyl ether or ascorbyl tetraisopalmitate.',
+          'Note also that "medical-grade" is not a regulated FDA drug category. True FDA-regulated prescription medicines (tretinoin, prescription azelaic acid 15–20%, supervised hydroquinone) offer verified drug potency, whereas physician-dispensed OTC cosmetics vary widely and should be judged on ingredient stability and published trials rather than clinic-only distribution.',
+        ],
+        table: {
+          caption: 'Evidence-based allocation across skincare categories: where to save, splurge selectively, or reallocate to clinical care.',
+          headers: [
+            'Skincare Category',
+            'Budget Strategy',
+            'Clinical Rationale & Benchmark',
+          ],
+          rows: [
+            [
+              'Cleansers',
+              'Save',
+              'Short contact time before rinsing means an affordable fragrance-free pH-balanced syndet wash preserves the acid mantle just as effectively as luxury cleansers.',
+            ],
+            [
+              'Occlusives & "Slugging" Balms',
+              'Save',
+              'Plain white petrolatum ($1–$5 tub) cuts TEWL by over 98% and accelerates barrier repair with lower allergy risk than expensive multi-ingredient balms.',
+            ],
+            [
+              'Day, Night, Eye & Neck Creams',
+              'Save (Consolidate)',
+              'Separate jars are mostly marketing; one well-formulated fragrance-free barrier cream (glycerin + ceramides + cholesterol + fatty acids) covers face, eyelids, neck, and chest unless your face cream carries strong acids or retinoids.',
+            ],
+            [
+              'Retinoids',
+              'Save via Medicine',
+              'OTC adapalene 0.1% (~$12–$15) or generic Rx tretinoin (~$16–$25/month) provides vastly stronger dermal remodeling evidence than luxury cosmetic retinol creams.',
+            ],
+            [
+              'Daily Sunscreen',
+              'Splurge Selectively',
+              'Worth spending slightly more strictly for cosmetic elegance—weightless PA++++, bemotrizinol, or shade-matched iron-oxide tinted formulas you enjoy applying thickly (2.0 mg/cm²) and reapplying every 2 hours.',
+            ],
+            [
+              'Unstable Antioxidants & Retinaldehyde',
+              'Splurge Selectively',
+              'Low-pH L-ascorbic acid and retinaldehyde oxidize rapidly in air and light; moderate investment in opaque, airless, stability-tested formulations prevents paying for degraded actives.',
+            ],
+            [
+              'Deep Wrinkles, Scars & Volume Loss',
+              'Reallocate to Clinic',
+              'Skip $300 "lifting" creams; redirecting luxury cosmetic budgets toward vetted in-office treatments (RF microneedling, laser toning, peels, or biostimulators) delivers structural remodeling topicals cannot match.',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'dermatology-red-flags',
+        heading: 'Dermatology Red Flags: Toxic Products, Skin Cancer Signs, and When to Stop DIY Care',
+        figure: {
+          imageKey: 'dermatology-vigilance',
+          alt: 'Brushed stainless steel handheld clinical dermatoscope resting beside a frameless circular hand mirror on unbleached woven linen and alabaster stone with dappled botanical eucalyptus light',
+          caption:
+            'Fig. 07d — Monthly head-to-toe self-checks (including palms, soles, and nails) paired with risk-stratified dermatology evaluations turn early detection into a lifesaving habit.',
+        },
+        paragraphs: [
+          'An evidence-based skincare philosophy knows its limits. Certain products carry severe systemic toxicity, certain skin marks require urgent biopsy, and certain rashes signal underlying medical illness that no serum can fix.',
+        ],
+        subsections: [
+          {
+            heading: 'Red Flag 1: Illegal and Toxic Skin-Lightening Products',
+            paragraphs: [
+              'Pursuing rapid dark-spot removal through unregulated online marketplaces or imported "skin bleaching" creams carries documented medical harm, prompting the U.S. FDA’s Skin Facts! consumer safety campaign:',
+            ],
+            bullets: [
+              {
+                lead: 'Unapproved OTC Hydroquinone:',
+                text: 'Under the 2020 CARES Act OTC monograph reform, there are no legally marketed over-the-counter hydroquinone products in the United States; hydroquinone is strictly prescription-only under physician oversight. Unsupervised or high-strength OTC use has led to severe rashes, facial swelling, and permanent blue-black pigment deposition called exogenous ochronosis.',
+              },
+              {
+                lead: 'Hidden Mercury Poisoning:',
+                text: 'Mercury is banned in skin lighteners, yet FDA laboratory analyses continue to identify illegal imported creams containing thousands of parts per million of mercury. Chronic cutaneous absorption allows mercury to accumulate internally, causing kidney damage and potential rapid kidney failure, neurological injury (tremors, numbness, tingling, headaches, fatigue, mood and cognitive disturbances), and immune, lung, or eye damage.',
+              },
+              {
+                lead: 'Label Red Flags to Avoid:',
+                text: 'Immediately reject skin lighteners with handmade labels, missing ingredient lists, labels lacking English (legally required on imported U.S. products), OTC hydroquinone claims, or mercury aliases such as mercurous chloride, calomel, mercuric, mercurio, or Hg. Rely instead on regulated brighteners (2–5% niacinamide, azelaic acid, vitamin C, alpha-arbutin, tranexamic acid, cysteamine) or short, clinician-supervised prescription therapy.',
+              },
+            ],
+          },
+          {
+            heading: 'Red Flag 2: Skin Cancer Warning Signs Across Every Skin Tone',
+            paragraphs: [
+              'Early detection is lifesaving. According to SEER registry data, localized melanoma caught before spreading has a 5-year relative survival rate exceeding 99%, dropping to 76% once it reaches regional lymph nodes and 36% with distant metastasis. Perform a monthly head-to-toe self-exam in a well-lit room using a full-length and hand mirror—checking your back, scalp, mouth, palms, soles, and nails, and photographing questionable spots to track evolution—guided by four clinical tools:',
+            ],
+            bullets: [
+              {
+                lead: 'ABCDE + Ugly Duckling (Classic Cutaneous Melanoma):',
+                text: 'Have a clinician evaluate any mole or spot displaying Asymmetry (one half does not match the other), Border irregularity (uneven, ragged, notched, or blurred edges), Color variation (multiple shades of brown, tan, or black, or patches of red, white, or blue), Diameter greater than 6 mm (roughly a pencil eraser, though melanomas can be smaller) or unusually Dark, or Evolving features (any change in size, shape, color, elevation, itching, crusting, or bleeding)—as well as any "Ugly Duckling" lesion that stands out from surrounding moles.',
+              },
+              {
+                lead: 'EFG (Nodular Melanoma):',
+                text: 'Aggressive nodular melanomas often bypass the flat early phase and carry lower 5-year survival (roughly 75–77%). Seek prompt evaluation for any spot that is Elevated above surrounding skin, Firm to the touch, and Growing rapidly over days to weeks.',
+              },
+              {
+                lead: 'Acral & Nail Melanoma — Essential Vigilance for Skin of Color:',
+                text: 'While melanoma overall is about 30 times more common in White than Black persons, acral lentiginous melanoma (ALM) accounts for 35–70% of melanomas in Black, Hispanic, and Asian patients (36% of melanomas in Black U.S. patients). Because ALM arises on non-sun-exposed palms, soles, and under nails and is frequently diagnosed late, its 5-year melanoma-specific survival sits near 78–81%—and subungual (nail) melanoma fares even worse. Screen palms and soles using CUBED (Colored lesion, Uncertain diagnosis, Bleeding or oozing, Enlargement or worsening despite care, Delay in healing beyond 2 months), and evaluate dark vertical nail bands using the Nail ABCDEF criteria (peak Age 50s–70s and African American, Asian, or Native American ancestry; dark/wide Band; Change; Digit such as thumb or great toe; Extension of pigment onto the cuticle or nail fold—known as Hutchinson’s sign; and Family or personal history of melanoma).',
+              },
+              {
+                lead: 'Non-Melanoma Skin Cancers (Basal & Squamous Cell Carcinoma):',
+                text: 'Much more prevalent than melanoma, these frequently do not resemble moles. Watch for a pearly or waxy bump (especially on the face, ears, or neck), a flat flesh-colored or brown scar-like mark, a bleeding or scabbing sore that heals and returns, a firm red nodule, or a persistent rough, scaly, crusty patch.',
+              },
+            ],
+          },
+          {
+            heading: 'Understanding Professional Skin-Cancer Screening Guidelines',
+            paragraphs: [
+              'Does every adult need a routine annual full-body clinician skin exam? In April 2023 (JAMA), the U.S. Preventive Services Task Force (USPSTF) reaffirmed an I statement, concluding that current evidence is insufficient to weigh the benefits and harms of routine clinician visual skin screening in asymptomatic adolescents and adults with no history of skin cancer. Crucially, both the USPSTF and the American Academy of Dermatology stress two caveats: an I statement is not a recommendation against screening, and it does not apply to anyone who has a new, changing, or suspicious lesion, a personal or family history of skin cancer, familial atypical mole syndrome, heavy prior sunburn or tanning-bed exposure, more than 50 moles, or immune suppression. Pair daily UV prevention and monthly self-checks with risk-stratified dermatology visits, and always have any suspicious or evolving spot checked promptly.',
+            ],
+          },
+          {
+            heading: 'Red Flag 3: Urgent Rashes and Non-Cancer Dermatology Referrals',
+            paragraphs: [
+              'Stop experimenting with over-the-counter creams and seek prompt medical attention for any of the AAD’s urgent rash warning signs:',
+            ],
+            bullets: [
+              {
+                text: 'A rash spreading rapidly or covering most of your body',
+              },
+              {
+                text: 'A rash that blisters, oozes, or turns into open sores or raw skin',
+              },
+              {
+                text: 'Any rash accompanied by fever or systemic illness',
+              },
+              {
+                text: 'A painful rash, or any rash involving the eyes, lips, mouth, or genital area',
+              },
+            ],
+            secondaryParagraphs: [
+              'Schedule a standard evaluation with a board-certified dermatologist when facing persistent issues that outstrip home skincare:',
+            ],
+            secondaryBullets: [
+              {
+                text: 'Painful nodular or cystic acne, stubborn breakouts failing OTC therapy, or acne leaving indented scars or persistent dark marks',
+              },
+              {
+                text: 'Recurrent facial flushing, burning, or bumps suggestive of rosacea',
+              },
+              {
+                text: 'Chronic dry, intensely itchy, cracked, or flaring rashes unresponsive to bland fragrance-free moisturizers (potential eczema, psoriasis, or infection)',
+              },
+              {
+                text: 'Repeated reactions to gentle cosmetics—where formal diagnostic patch testing identifies the exact allergen to eliminate',
+              },
+              {
+                text: 'Unexplained hair shedding, nail discoloration or thickening, or painful, enlarging cysts and growths',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'bringing-section-07-together',
+        heading: 'Bringing Section 07 Together',
+        closingParagraphs: [
+          "Truly youthful skin is built on personalization, discipline, and restraint—not overflowing shelves or luxury price tags. Respect your phototype's pigment biology, calm underlying inflammation before chasing potent anti-aging actives, shift toward richer barrier lipids as hormones and decades change, put your budget into high-compliance sunscreen and clinically validated medicine rather than prestige jars, and treat persistent symptoms or changing spots with timely professional dermatologic care.",
+        ],
+      },
+    ],
+    disclaimer:
+      'This is for informational purposes only. For medical advice or diagnosis, consult a professional.',
+    relatedProductIds: ['bio-lipid-restorative-primer', 'skin-veil-luminous-tint'],
   },
 ];

@@ -33,11 +33,19 @@ export function filterTutorialChapters(
       ...chapter.sections.flatMap((section) => [
         section.heading,
         ...(section.paragraphs ?? []),
+        ...(section.subsections ?? []).flatMap((sub) => [
+          sub.heading,
+          ...(sub.paragraphs ?? []),
+          ...(sub.bullets ?? []).flatMap((b) => [b.lead ?? '', b.text]),
+          ...(sub.secondaryParagraphs ?? []),
+          ...(sub.secondaryBullets ?? []).flatMap((b) => [b.lead ?? '', b.text]),
+        ]),
         ...(section.bullets ?? []).flatMap((b) => [b.lead ?? '', b.text]),
         ...(section.ordered ?? []).flatMap((o) => [o.lead ?? '', o.text]),
         ...(section.table ? section.table.rows.flat() : []),
         ...(section.closingParagraphs ?? []),
       ]),
+      chapter.disclaimer ?? '',
     ]
       .join(' ')
       .toLowerCase();

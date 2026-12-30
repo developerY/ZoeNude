@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -44,9 +44,17 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
     chapter?.sections[0]?.id || ''
   );
   const [copiedLink, setCopiedLink] = useState(false);
+  const activeChapterRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
     setActiveSectionId(chapter?.sections[0]?.id || '');
+    if (activeChapterRef.current) {
+      activeChapterRef.current.scrollIntoView({
+        behavior: 'auto',
+        block: 'nearest',
+        inline: 'center',
+      });
+    }
   }, [chapter?.id]);
 
   useEffect(() => {
@@ -84,7 +92,8 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
   }
 
   const paddedPage = String(chapter.pageNumber).padStart(2, '0');
-  const totalPadded = String(SKINCARE_TUTORIAL_PAGES.length).padStart(2, '0');
+  const totalPages = SKINCARE_TUTORIAL_PAGES.length;
+  const totalPadded = String(totalPages).padStart(2, '0');
   const relatedProducts = PRODUCTS.filter((p) =>
     chapter.relatedProductIds.includes(p.id)
   );
@@ -133,19 +142,20 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
 
       {/* Multi-Page Tutorial Chapter Switcher */}
       <div className="border-b border-[#EADED5] bg-[#FAF4EC]/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <nav
-            aria-label="Tutorial pages 1 to 6"
-            className="flex items-center gap-1.5 overflow-x-auto scrollbar-none"
+            aria-label={`Tutorial pages 1 to ${totalPages}`}
+            className="flex items-center lg:justify-between gap-1 overflow-x-auto scrollbar-none"
           >
             {SKINCARE_TUTORIAL_PAGES.map((item) => {
               const isCurrent = item.slug === chapter.slug;
               return (
                 <Link
                   key={item.id}
+                  ref={isCurrent ? activeChapterRef : undefined}
                   to={`/editorial/tutorials/${item.slug}`}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-sans transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-sans transition-colors whitespace-nowrap shrink-0 ${
                     isCurrent
                       ? 'bg-[#2B211E] text-[#FCF9F3] font-medium'
                       : 'text-[#5C4D47] hover:bg-[#EFE6DA] hover:text-[#2B211E]'
@@ -302,7 +312,7 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#85513f] hover:text-[#2B211E]"
               >
                 <ArrowLeft size={13} />
-                <span>All 6 Tutorial Pages</span>
+                <span>All {totalPages} Tutorial Pages</span>
               </Link>
             </div>
           </aside>
@@ -373,6 +383,21 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
                   </h2>
                 </div>
 
+                {section.figure && (
+                  <figure className="my-6">
+                    <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-[#F0E8DE] border border-[#EADED5]">
+                      <EditorialImage
+                        src={TUTORIAL_IMAGES[section.figure.imageKey]}
+                        alt={section.figure.alt}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
+                    <figcaption className="mt-2.5 font-serif italic text-xs text-[#7D6E68] leading-relaxed">
+                      {section.figure.caption}
+                    </figcaption>
+                  </figure>
+                )}
+
                 {section.paragraphs?.map((para, pIdx) => (
                   <p
                     key={pIdx}
@@ -381,6 +406,80 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
                     {para}
                   </p>
                 ))}
+
+                {section.subsections && section.subsections.length > 0 && (
+                  <div className="space-y-7 pt-2">
+                    {section.subsections.map((sub, subIdx) => (
+                      <div key={subIdx} className="space-y-4">
+                        <h3 className="font-serif text-xl sm:text-[22px] text-[#2B211E] font-normal leading-snug">
+                          {sub.heading}
+                        </h3>
+                        {sub.paragraphs?.map((subPara, spIdx) => (
+                          <p
+                            key={spIdx}
+                            className="font-sans text-[15px] sm:text-base text-[#362C29] leading-[1.82]"
+                          >
+                            {subPara}
+                          </p>
+                        ))}
+                        {sub.bullets && sub.bullets.length > 0 && (
+                          <ul className="space-y-3.5 pt-1">
+                            {sub.bullets.map((item, sbIdx) => (
+                              <li
+                                key={sbIdx}
+                                className="flex items-start space-x-3 font-sans text-[15px] text-[#362C29] leading-[1.78]"
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#85513f] shrink-0"
+                                />
+                                <span>
+                                  {item.lead && (
+                                    <strong className="font-semibold text-[#2B211E] mr-1.5">
+                                      {item.lead}
+                                    </strong>
+                                  )}
+                                  {item.text}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {sub.secondaryParagraphs?.map((secPara, sspIdx) => (
+                          <p
+                            key={sspIdx}
+                            className="font-sans text-[15px] sm:text-base text-[#362C29] leading-[1.82] pt-2"
+                          >
+                            {secPara}
+                          </p>
+                        ))}
+                        {sub.secondaryBullets && sub.secondaryBullets.length > 0 && (
+                          <ul className="space-y-3.5 pt-1">
+                            {sub.secondaryBullets.map((item, ssbIdx) => (
+                              <li
+                                key={ssbIdx}
+                                className="flex items-start space-x-3 font-sans text-[15px] text-[#362C29] leading-[1.78]"
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#85513f] shrink-0"
+                                />
+                                <span>
+                                  {item.lead && (
+                                    <strong className="font-semibold text-[#2B211E] mr-1.5">
+                                      {item.lead}
+                                    </strong>
+                                  )}
+                                  {item.text}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {section.bullets && section.bullets.length > 0 && (
                   <ul className="space-y-4 pt-1">
@@ -489,6 +588,14 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
               </section>
             ))}
 
+            {chapter.disclaimer && (
+              <div className="pt-6 border-t border-[#EAE0D5]">
+                <p className="font-serif italic text-xs sm:text-[13px] text-[#6E625D] leading-relaxed bg-[#FAF4EC]/70 border border-[#EAE0D5] rounded-xl px-5 py-4">
+                  {chapter.disclaimer}
+                </p>
+              </div>
+            )}
+
             {/* Compatible Atelier Formulations */}
             {relatedProducts.length > 0 && (
               <section className="pt-10 border-t border-[#EADED5] space-y-5">
@@ -581,7 +688,7 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
                     <span>Tutorial Index</span>
                   </div>
                   <div className="font-serif text-base text-[#2B211E] leading-snug">
-                    View All 6 Tutorial Pages
+                    View All {totalPages} Tutorial Pages
                   </div>
                 </Link>
               )}
@@ -606,8 +713,10 @@ export const TutorialDetailPage: React.FC<TutorialDetailPageProps> = ({
                   to="/editorial/tutorials"
                   className="text-left sm:text-right p-5 rounded-xl bg-[#2B211E] border border-[#2B211E] hover:bg-[#433430] transition-colors group space-y-1.5"
                 >
-                  <div className="flex items-center sm:justify-end space-x-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-[#DFB6A5]">
-                    <span>Completed · 6 of 6 Pages</span>
+                  <div className="flex items-center sm:justify-end space-x-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-[#DFB6A5] tabular-nums">
+                    <span>
+                      Completed · {totalPages} of {totalPages} Pages
+                    </span>
                     <ArrowRight size={12} />
                   </div>
                   <div className="font-serif text-base text-[#FCF9F3] leading-snug">

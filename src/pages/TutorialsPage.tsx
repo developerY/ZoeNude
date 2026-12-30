@@ -41,6 +41,8 @@ export const TutorialsPage: React.FC = () => {
   });
 
   const firstPage = SKINCARE_TUTORIAL_PAGES[0];
+  const totalPages = SKINCARE_TUTORIAL_PAGES.length;
+  const totalPadded = String(totalPages).padStart(2, '0');
 
   return (
     <div className="bg-[#FCF8FA] min-h-screen text-[#261E24] pb-24">
@@ -60,8 +62,8 @@ export const TutorialsPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-8 space-y-2.5">
               <div className="flex flex-wrap items-center gap-x-2.5 text-xs font-sans text-[#6B5B64]">
-                <span className="font-semibold tracking-[0.18em] uppercase text-[#8C4B5E] text-[11px]">
-                  Complete Skincare Tutorial · 6 Pages
+                <span className="font-semibold tracking-[0.18em] uppercase text-[#8C4B5E] text-[11px] tabular-nums">
+                  Complete Skincare Tutorial · {totalPages} Pages
                 </span>
                 <span aria-hidden="true" className="text-[#D4C5B9]">
                   ·
@@ -92,7 +94,7 @@ export const TutorialsPage: React.FC = () => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search hydration, workouts, SPF, retinoids..."
+                  placeholder="Search hydration, SPF, Fitzpatrick, budget, safety..."
                   className="w-full bg-white border border-[#E2D6CA] rounded-xl pl-9 pr-8 py-2.5 text-xs font-sans text-[#2B211E] placeholder-[#9A8A83] focus:outline-none focus:border-[#85513f]"
                 />
                 {searchQuery && (
@@ -140,7 +142,7 @@ export const TutorialsPage: React.FC = () => {
               <div className="space-y-4">
                 <div className="text-xs font-sans text-[#6E625D] flex flex-wrap items-center gap-x-2">
                   <span className="font-mono text-[11px] font-semibold text-[#85513f] tabular-nums">
-                    Page 01 of 06
+                    Page 01 of {totalPadded}
                   </span>
                   <span aria-hidden="true" className="text-[#D4C5B9]">
                     ·
@@ -149,7 +151,7 @@ export const TutorialsPage: React.FC = () => {
                   <span aria-hidden="true" className="text-[#D4C5B9]">
                     ·
                   </span>
-                  <span className="tabular-nums">45 min full curriculum</span>
+                  <span className="tabular-nums">54 min full curriculum</span>
                 </div>
 
                 <h2 className="font-serif text-2xl sm:text-[32px] text-[#2B211E] font-normal leading-[1.18] text-balance">
@@ -162,7 +164,7 @@ export const TutorialsPage: React.FC = () => {
                 </h2>
 
                 <p className="font-sans text-[15px] text-[#4E4542] leading-[1.72]">
-                  Read sequentially from aging biology and moisture barrier math through muscle-to-skin myokines, low-glycation nutrition, South Korean MFDS actives, and daily morning/evening routines—or jump straight to any chapter below.
+                  Read sequentially from aging biology and moisture barrier math through muscle-to-skin myokines, low-glycation nutrition, South Korean MFDS actives, daily blueprints, and phototype, budget &amp; dermatology red flags—or jump straight to any chapter below.
                 </p>
 
                 <ol className="pt-3 border-t border-[#ECE2D7] space-y-2">
@@ -235,7 +237,7 @@ export const TutorialsPage: React.FC = () => {
           })}
         </div>
 
-        {/* 6-Page Tutorial Directory Grid */}
+        {/* 7-Page Tutorial Directory Grid */}
         {filteredPages.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             {filteredPages.map((chapter) => {
@@ -259,7 +261,7 @@ export const TutorialsPage: React.FC = () => {
 
                     <div className="text-xs font-sans text-[#6E625D] flex items-center flex-wrap gap-x-2 pt-1">
                       <span className="font-mono text-[11px] font-semibold text-[#85513f] tabular-nums">
-                        Page {padded} of 06
+                        Page {padded} of {totalPadded}
                       </span>
                       <span aria-hidden="true" className="text-[#D4C5B9]">
                         ·

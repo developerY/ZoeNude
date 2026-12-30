@@ -690,7 +690,7 @@ export const Header: React.FC<HeaderProps> = ({
                           },
                           {
                             title: 'Skincare Tutorials',
-                            desc: 'Complete 6-page guide to youthful skin, hydration & K-beauty',
+                            desc: `Complete ${SKINCARE_TUTORIAL_PAGES.length}-page guide to youthful skin, K-beauty, budget & safety`,
                             to: '/editorial/tutorials',
                             meta: `${SKINCARE_TUTORIAL_PAGES.length} Pages`,
                           },

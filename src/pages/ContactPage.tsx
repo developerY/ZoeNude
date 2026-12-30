@@ -11,6 +11,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { SectionSubNav } from '../components/navigation/SectionSubNav';
+import { MinimalYouTubePlayer } from '../components/MinimalYouTubePlayer';
 import { HOUSE_SUB_NAV } from '../utils/navigation';
 
 const INQUIRY_TOPICS = [
@@ -148,24 +149,35 @@ export const ContactPage: React.FC = () => {
         items={HOUSE_SUB_NAV}
       />
       {/* Editorial Header */}
-      <section className="bg-gradient-to-b from-[#EFF5FB] via-[#FAF2F7] to-[#FCF8FA] border-b border-[#E9DCE6] py-16 sm:py-20">
+      <section className="bg-gradient-to-b from-[#EFF5FB] via-[#FAF2F7] to-[#FCF8FA] border-b border-[#E9DCE6] py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-sans text-[#3E5A75]">
-              <Link to="/about" className="hover:text-[#261E24] transition-colors">
-                About
-              </Link>
-              <span aria-hidden="true" className="text-[#A89AA4]">/</span>
-              <span className="text-[#261E24] font-medium">Contact the Atelier</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left: Distraction-Free Featured Video (Play / Stop Only) */}
+            <div className="lg:col-span-6">
+              <MinimalYouTubePlayer
+                videoId="oB6c59Mw4KM"
+                title="ZOE Nude Cosmetics California Laboratories Film"
+              />
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] text-[#261E24] font-normal leading-[1.1] text-balance">
-              Speak Directly With Our California Laboratories.
-            </h1>
+            {/* Right: Contact Editorial Header Copy */}
+            <div className="lg:col-span-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-sans text-[#3E5A75]">
+                <Link to="/about" className="hover:text-[#261E24] transition-colors">
+                  About
+                </Link>
+                <span aria-hidden="true" className="text-[#A89AA4]">/</span>
+                <span className="text-[#261E24] font-medium">Contact the Atelier</span>
+              </div>
 
-            <p className="font-sans text-sm sm:text-base text-[#4E444B] leading-relaxed font-light max-w-2xl">
-              Whether you need a private shade consultation, have a question about our biomimetic formulations, or are inquiring about press and distribution partnerships, your note goes straight to our team.
-            </p>
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-[#261E24] font-normal leading-[1.1] text-balance">
+                Speak Directly With Our California Laboratories.
+              </h1>
+
+              <p className="font-sans text-sm sm:text-base text-[#4E444B] leading-relaxed font-light max-w-xl">
+                Whether you need a private shade consultation, have a question about our biomimetic formulations, or are inquiring about press and distribution partnerships, your note goes straight to our team.
+              </p>
+            </div>
           </div>
         </div>
       </section>
